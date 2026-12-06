@@ -60,7 +60,7 @@
             "type": "list",
             "description": "接收群聊（可多选）",
             "default": [],
-            "hint": "选择一个或多个接收群。群列表来自已连接的OneBot，每轮检查刷新。",
+            "hint": "选择接收群；也可填写“平台ID:GroupMessage:群号或群OpenID”。在群内发送“学校通知 订阅”可直接添加当前群。",
             "options": []
           },
           "message_template": {
