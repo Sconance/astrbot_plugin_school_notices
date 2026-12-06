@@ -38,7 +38,7 @@ https://github.com/Sconance/astrbot_plugin_school_notices
 
 ### 通过 ZIP 安装
 
-下载 [插件 ZIP](https://github.com/Sconance/astrbot_plugin_school_notices/archive/refs/heads/main.zip)，在 **安装插件（+）→ 从文件安装** 中选择下载的文件。
+下载 [插件 ZIP](https://github.com/Sconance/astrbot_plugin_school_notices/releases/download/v1.2.2/astrbot_plugin_school_notices-v1.2.2.zip)，在 **安装插件（+）→ 从文件安装** 中选择下载的文件。
 
 更新插件后重载即可。更多操作见 [AstrBot 插件安装说明](https://docs.astrbot.app/use/plugin.html#从仓库或文件安装)。
 
