@@ -23,6 +23,25 @@ https://bksy.cug.edu.cn/info/1460/29044.htm
 
 每条订阅都可以使用不同的来源名称和消息模板。
 
+## 安装
+
+### 通过仓库链接安装
+
+1. 打开 AstrBot 管理面板，进入 **插件 → 已安装 → 安装插件（+）**。
+2. 选择 **从链接安装**，填写下面的仓库地址并安装：
+
+```text
+https://github.com/Sconance/astrbot_plugin_school_notices
+```
+
+3. 安装完成后，在 **已安装** 中找到 **网站通知订阅**，打开设置添加栏目和接收群。
+
+### 通过 ZIP 安装
+
+下载 [插件 ZIP](https://github.com/Sconance/astrbot_plugin_school_notices/archive/refs/heads/main.zip)，在 **安装插件（+）→ 从文件安装** 中选择下载的文件。
+
+更新插件后重载即可。更多操作见 [AstrBot 插件安装说明](https://docs.astrbot.app/use/plugin.html#从仓库或文件安装)。
+
 ## 快速开始
 
 1. 在 AstrBot 插件管理中打开 **网站通知订阅 → 设置**。
@@ -144,9 +163,7 @@ https://bksy.cug.edu.cn/info/1460/29044.htm
 
 发送 `学校通知 状态`，或在 AstrBot 日志中搜索 `[学校通知]`。检查时会沿下一页补查，直到列表末尾出现已记录文章，默认最多 10 页；可在设置中调整到 1～50 页。
 
-## 安装与迁移
-
-在 AstrBot 插件管理中通过 ZIP 安装，更新后重载插件即可。
+## 迁移
 
 迁移时保留：
 
