@@ -1,0 +1,36 @@
+{
+  "subscriptions": [
+    {
+      "__template_key": "column",
+      "name": "体育学院体质健康测试",
+      "enabled": true,
+      "url": "https://ty.cug.edu.cn/xwzx/tzgg.htm",
+      "selector": "a.news-title",
+      "keywords": [
+        "体质健康测试"
+      ],
+      "exclude": [],
+      "targets": [],
+      "source": "体育学院",
+      "message_template": "【{source}】{title}\n{url}"
+    },
+    {
+      "__template_key": "column",
+      "name": "本科生院通知公告",
+      "enabled": true,
+      "url": "https://bksy.cug.edu.cn/tzgg.htm",
+      "selector": "ul.listul a[href]",
+      "keywords": [
+        "在线开放",
+        "早锻炼",
+        "我把地大带回家",
+        "四、六级",
+        "普通话"
+      ],
+      "exclude": [],
+      "targets": [],
+      "source": "本科生院",
+      "message_template": "【{source}】{title}\n{url}"
+    }
+  ]
+}

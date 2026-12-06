@@ -1,0 +1,94 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "启用持续检查",
+    "default": true
+  },
+  "interval_seconds": {
+    "type": "int",
+    "description": "检查间隔秒数（最低60，默认180）",
+    "default": 180
+  },
+  "subscriptions": {
+    "type": "template_list",
+    "description": "栏目订阅：每条可独立配置关键词与多个接收群",
+    "default": [],
+    "templates": {
+      "column": {
+        "name": "网站栏目",
+        "display_item": "name",
+        "items": {
+          "name": {
+            "type": "string",
+            "description": "订阅名称",
+            "default": "新订阅"
+          },
+          "enabled": {
+            "type": "bool",
+            "description": "启用这条订阅",
+            "default": true
+          },
+          "source": {
+            "type": "string",
+            "description": "推送文章来源名称",
+            "default": "",
+            "hint": "例如：本科生院、体育学院；留空使用订阅名称。"
+          },
+          "url": {
+            "type": "string",
+            "description": "栏目地址",
+            "default": ""
+          },
+          "selector": {
+            "type": "string",
+            "description": "文章链接选择器",
+            "default": "a[href]",
+            "hint": "填写文章链接的 CSS 选择器，例如 a.news-title。内置示例已填写，可先用预览检查。"
+          },
+          "keywords": {
+            "type": "list",
+            "description": "标题关键词（任意命中）",
+            "default": [],
+            "hint": "标题包含任意关键词就推送；留空订阅全部新文章。"
+          },
+          "exclude": {
+            "type": "list",
+            "description": "标题排除词",
+            "default": []
+          },
+          "targets": {
+            "type": "list",
+            "description": "接收群聊（可多选）",
+            "default": [],
+            "hint": "选择一个或多个接收群。群列表来自已连接的OneBot，每轮检查刷新。",
+            "options": []
+          },
+          "message_template": {
+            "type": "text",
+            "description": "推送消息模板（可自定义）",
+            "default": "【{source}】{title}\n{url}",
+            "hint": "支持 {source} 来源、{title} 标题、{url} 原文链接、{date} 日期、{subscription} 订阅名称。可用换行；QQ纯文本直接显示可点击网址。"
+          },
+          "id": {
+            "type": "string",
+            "description": "订阅标识（自动生成）",
+            "default": "",
+            "hint": "用于保持改名后的推送任务关联，通常无需修改。"
+          }
+        }
+      }
+    }
+  },
+  "max_pages": {
+    "type": "int",
+    "description": "更新补查最多页数",
+    "default": 10,
+    "hint": "从首页沿下一页检查，遇到已记录文章后停止；范围1～50页。首次只记录首页。"
+  },
+  "pending_expiry_hours": {
+    "type": "int",
+    "description": "待发通知保留小时数",
+    "default": 168,
+    "hint": "默认7天。取消订阅、移除接收群或不再符合关键词的待发通知会自动清理。"
+  }
+}
