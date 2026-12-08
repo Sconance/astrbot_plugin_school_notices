@@ -84,7 +84,7 @@ def official_origins(rule: dict) -> set[str]:
     return {f'{platform_id}:GroupMessage:{value}' for value in openids}
 
 
-@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.3.0")
+@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.3.1")
 class SchoolNotices(Star):
     def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
@@ -128,22 +128,67 @@ class SchoolNotices(Star):
         temporary.replace(self.path)
 
     def rules(self):
-        valid = []
-        self.config_errors = {}
-        for rule in self.config.get('subscriptions', []):
-            if not rule.get('enabled', True):
+        # 接收群逐个校验；一个无效群不应停用整个栏目。
+        return [r for r in self.config.get('subscriptions', []) if r.get('enabled', True)]
+
+    def resolve_target(self, value):
+        """所有添加入口共用：群号/OpenID、旧标签和旧会话统一解析。"""
+        value = str(value).strip()
+        origin = self.group_choices.get(value, value)
+        if len(origin.split(':', 2)) == 3:
+            return origin
+        if not re.fullmatch(r'[A-Za-z0-9_-]{1,128}', origin):
+            raise ValueError(f'接收群格式不正确：{value}')
+        known = {v for v in self.group_choices.values()
+                 if v.split(':', 2)[-1] == origin}
+        if len(known) == 1:
+            return next(iter(known))
+        if len(known) > 1:
+            raise ValueError(f'有多个机器人连接群 {origin}，请在目标群发送 学校通知 订阅')
+        manager = getattr(self.context, 'platform_manager', None)
+        platforms = getattr(manager, 'platform_insts', [])
+        kind = 'aiocqhttp' if origin.isdigit() else 'qq_official'
+        candidates = [p for p in platforms if p.meta().name == kind]
+        if len(candidates) != 1:
+            raise ValueError(f'无法确定群 {origin} 对应的机器人，请在目标群发送 学校通知 订阅')
+        return f'{candidates[0].meta().id}:GroupMessage:{origin}'
+
+    def normalized_targets(self, values):
+        labels = {origin: label for label, origin in self.active_groups.items()}
+        result = set()
+        for value in values:
+            if not str(value).strip():
                 continue
             try:
-                official_origins(rule)
-                valid.append(rule)
+                origin = self.resolve_target(value)
+                result.add(labels.get(origin, origin))
+            except ValueError:
+                result.add(str(value).strip())  # 保留输入，供用户修正。
+        return sorted(result)
+
+    def target_details(self, rule):
+        targets, errors = set(), []
+        for value in rule.get('targets', []):
+            if not value:
+                continue
+            try:
+                targets.add(self.resolve_target(value))
             except ValueError as exc:
-                self.config_errors[rule['name']] = str(exc)
-        return valid
+                errors.append(str(exc))
+        try:
+            targets.update(official_origins(rule))
+        except ValueError as exc:
+            errors.append(str(exc))
+        return targets, errors
 
     def targets(self, rule):
-        targets = {self.group_choices.get(t, t) for t in rule.get("targets", []) if t}
-        targets.update(official_origins(rule))
-        return targets
+        return self.target_details(rule)[0]
+
+    def target_is(self, value, origin):
+        try:
+            return self.resolve_target(value) == origin
+        except ValueError:
+            return False
 
     async def refresh_groups(self):
         """从已连接的 OneBot 读取群名和群号，给原生设置页提供多选项。"""
@@ -178,9 +223,11 @@ class SchoolNotices(Star):
         by_origin = {origin: label for label, origin in active.items()}
         changed = False
         for rule in self.config.get('subscriptions', []):
-            # 统一保存各平台的接收会话；已知群名优先显示名称。
-            origins = {self.group_choices.get(t, t) for t in rule.get('targets', []) if t}
-            targets = sorted({by_origin.get(origin, origin) for origin in origins})
+            try:
+                targets = self.normalized_targets(rule.get('targets', []))
+            except ValueError:
+                # 无法唯一确定时保留输入，在状态中说明，不猜测发送对象。
+                continue
             if targets != rule.get('targets', []):
                 rule['targets'] = targets
                 changed = True
@@ -199,6 +246,23 @@ class SchoolNotices(Star):
         return hashlib.sha256((rule["url"] + "|" + rule.get("selector", "a[href]")).encode()).hexdigest()
 
     async def fetch_page(self, url):
+        """仅重试暂时性网络错误；解析与普通HTTP错误直接交给上层报告。"""
+        for attempt in range(1, 4):
+            try:
+                raw = await self._fetch_page_once(url)
+                if attempt > 1:
+                    logger.info(f"[学校通知] 网站请求已恢复：{url}，第{attempt}次尝试成功")
+                return raw
+            except (asyncio.TimeoutError, aiohttp.ClientConnectionError, aiohttp.ClientPayloadError, aiohttp.ClientResponseError) as exc:
+                if isinstance(exc, aiohttp.ClientResponseError) and exc.status not in (408, 429, 500, 502, 503, 504):
+                    raise
+                reason = '请求超过25秒未完成' if isinstance(exc, asyncio.TimeoutError) else f'{type(exc).__name__}: {exc}'
+                if attempt == 3:
+                    raise RuntimeError(f'网站暂时无法访问：{url}；{reason}；已尝试3次，下轮自动重试，原有记录保留') from exc
+                logger.debug(f"[学校通知] 网站请求暂时失败：{url}；{reason}；准备第{attempt + 1}次尝试")
+                await asyncio.sleep(attempt)
+
+    async def _fetch_page_once(self, url):
         if urlsplit(url).scheme not in ("http", "https"):
             raise ValueError("栏目地址必须是 HTTP 或 HTTPS")
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=25), trust_env=False) as session:
@@ -264,7 +328,7 @@ class SchoolNotices(Star):
         ttl = max(1, int(self.config.get('pending_expiry_hours', 168))) * 3600
         for key, item in list(self.state['pending'].items()):
             owners = [rid for rid in item.get('rule_ids', []) if rid in rules
-                      and item['target'] in self.targets(rules[rid])
+                      and (item['target'] in self.targets(rules[rid]) or self.target_details(rules[rid])[1])
                       and matches(item['article']['title'], rules[rid])]
             if not owners or time.time() - item['created_at'] > ttl:
                 del self.state['pending'][key]
@@ -354,6 +418,10 @@ class SchoolNotices(Star):
         # 官方平台不提供完整群列表，从收到的群消息中收集可选接收群。
         origin = event.unified_msg_origin
         parts = origin.split(':', 2)
+        gid = str(event.get_group_id() or '')
+        if gid and len(parts) == 3:
+            origin = f'{parts[0]}:GroupMessage:{gid}'
+            parts = origin.split(':', 2)
         if len(parts) == 3 and parts[1] == 'GroupMessage':
             platforms = self.context.platform_manager.platform_insts
             official = any(p.meta().id == parts[0] and p.meta().name == 'qq_official' for p in platforms)
@@ -366,9 +434,9 @@ class SchoolNotices(Star):
         text = event.get_message_str().strip()
         if not re.match(r"^/?学校通知(?:\s|$)", text):
             return
-        event.stop_event()
         if not event.is_admin():
             return
+        event.stop_event()
         parts = re.sub(r"^/?学校通知", "", text, count=1).strip().split(maxsplit=1)
         action = parts[0] if parts else "状态"
         name = parts[1].strip() if len(parts) > 1 else ""
@@ -378,7 +446,7 @@ class SchoolNotices(Star):
     async def command(self, event: AstrMessageEvent, action: str = "状态", name: str = ""):
         """学校通知 状态/检查/预览/订阅/退订 [订阅名称]。"""
         if action in ("订阅", "退订"):
-            candidates = self.config.get('subscriptions', []) if action == '退订' else self.rules()
+            candidates = [r for r in self.config.get('subscriptions', []) if action == '退订' or r.get('enabled', True)]
             selected = [r for r in candidates if not name or name == r["name"]]
             if not selected:
                 yield event.plain_result("未找到订阅名称，请先发送 学校通知 状态。")
@@ -387,14 +455,23 @@ class SchoolNotices(Star):
                 for rule in selected:
                     targets = rule.setdefault("targets", [])
                     origin = event.unified_msg_origin
+                    get_group = getattr(event, 'get_group_id', None)
+                    gid = str(get_group() or '') if get_group else ''
+                    if gid:
+                        origin = f"{origin.split(':', 1)[0]}:GroupMessage:{gid}"
+                    if gid:
+                        # 群内绑定提供确切平台，可补全此前无法唯一识别的裸标识。
+                        targets = [origin if str(value).strip() == gid else value for value in targets]
+                        rule['targets'] = targets
                     if action == "订阅" and origin not in self.targets(rule):
                         label = next((k for k, v in self.active_groups.items() if v == origin), origin)
                         targets.append(label)
                     elif action == "退订":
-                        rule['targets'] = [t for t in targets if self.group_choices.get(t, t) != origin]
+                        rule['targets'] = [t for t in targets if not self.target_is(t, origin)]
                         pid = str(rule.get('official_platform_id', '')).strip()
                         rule['official_group_openids'] = [value for value in rule.get('official_group_openids', [])
                             if f'{pid}:GroupMessage:{str(value).strip()}' != origin]
+                    rule['targets'] = self.normalized_targets(rule['targets'])
                 self.config.save_config()
                 self.clean_pending()
                 self.save()
@@ -439,12 +516,13 @@ class SchoolNotices(Star):
                 lines.append(f"{rule['name']}：{total}个接收会话；{self.status.get(self.source_key(rule), '等待检查')}")
             except ValueError as exc:
                 lines.append(f"{rule['name']}：配置错误：{exc}")
-        lines.append(f"待发送/重试：{len(self.state['pending'])}条\n管理员在目标群发送 学校通知 订阅 即可接收两条订阅；学校通知 预览 可测试筛选。")
+        lines.append(f"待发送/重试：{len(self.state['pending'])}条\n管理员在目标群发送 学校通知 订阅 即可接收已启用订阅；学校通知 预览 可测试筛选。")
         errors = [item['last_error'] for item in self.state['pending'].values() if item.get('last_error')]
         if errors:
             lines.append('最近发送异常：' + errors[-1][:250])
-        for name, error in getattr(self, 'config_errors', {}).items():
-            lines.append(f'{name}：配置错误：{error}')
+        for rule in self.rules():
+            for error in self.target_details(rule)[1]:
+                lines.append(f"{rule['name']}：接收目标待修正：{error}")
         return "\n".join(lines)
 
     async def terminate(self):

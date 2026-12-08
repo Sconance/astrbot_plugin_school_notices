@@ -1,8 +1,8 @@
 name: astrbot_plugin_school_notices
-display_name: 网站通知订阅
-version: "1.3.0"
+display_name: 学校网站通知订阅
+version: "1.3.1"
 author: Sconance
-desc: 定期订阅网站栏目更新，支持标题关键词筛选、多群推送、自定义消息模板与更新预览
+desc: 订阅学校网站栏目更新，支持标题关键词筛选、多群推送、自定义消息模板与预览
 repo: https://github.com/Sconance/astrbot_plugin_school_notices
 astrbot_version: ">=4.28.2"
 support_platforms:
