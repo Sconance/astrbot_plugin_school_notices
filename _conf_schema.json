@@ -1,94 +1,189 @@
 {
   "enabled": {
     "type": "bool",
-    "description": "启用持续检查",
-    "default": true
+    "description": "自动检查并推送",
+    "default": true,
+    "hint": "开启后持续检查已启用的订阅；首次检查只记录已有文章。",
+    "show_key": false
+  },
+  "interval_preset": {
+    "type": "string",
+    "description": "检查频率",
+    "options": [
+      "每1分钟",
+      "每3分钟",
+      "每5分钟",
+      "每10分钟",
+      "每30分钟",
+      "每1小时",
+      "自定义"
+    ],
+    "default": "每3分钟",
+    "hint": "推荐每3分钟；每轮检查结束后开始计算等待时间。",
+    "show_key": false
   },
   "interval_seconds": {
     "type": "int",
-    "description": "检查间隔秒数（最低60，默认180）",
-    "default": 180
+    "description": "自定义间隔（秒）",
+    "default": 180,
+    "hint": "至少60秒。每轮检查结束后，等待这段时间再检查。",
+    "condition": {
+      "interval_preset": "自定义"
+    },
+    "show_key": false
   },
   "subscriptions": {
     "type": "template_list",
-    "description": "栏目订阅：每条可独立配置关键词与多个接收群",
+    "description": "订阅的网站",
     "default": [],
     "templates": {
       "column": {
-        "name": "网站栏目",
+        "name": "网站订阅",
         "display_item": "name",
         "items": {
           "name": {
             "type": "string",
-            "description": "订阅名称",
-            "default": "新订阅"
+            "description": "给订阅起个名字",
+            "default": "新订阅",
+            "hint": "例如“体育学院通知”，用于区分不同订阅。",
+            "show_key": false
           },
           "enabled": {
             "type": "bool",
-            "description": "启用这条订阅",
-            "default": true
-          },
-          "source": {
-            "type": "string",
-            "description": "推送文章来源名称",
-            "default": "",
-            "hint": "例如：本科生院、体育学院；留空使用订阅名称。"
+            "description": "接收这条订阅的更新",
+            "default": true,
+            "show_key": false
           },
           "url": {
             "type": "string",
-            "description": "栏目地址",
-            "default": ""
-          },
-          "selector": {
-            "type": "string",
-            "description": "文章链接选择器",
-            "default": "a[href]",
-            "hint": "填写文章链接的 CSS 选择器，例如 a.news-title。内置示例已填写，可先用预览检查。"
+            "description": "通知栏目网址",
+            "default": "",
+            "hint": "复制通知公告列表页的网址，不要填某一篇通知的链接。",
+            "show_key": false
           },
           "keywords": {
             "type": "list",
-            "description": "标题关键词（任意命中）",
+            "description": "想接收的关键词",
             "default": [],
-            "hint": "标题包含任意关键词就推送；留空订阅全部新文章。"
-          },
-          "exclude": {
-            "type": "list",
-            "description": "标题排除词",
-            "default": []
+            "hint": "包含任意一个词就接收；留空则接收这个栏目的全部新通知。",
+            "show_key": false
           },
           "targets": {
             "type": "list",
-            "description": "接收群聊（可多选）",
+            "description": "发送到哪些群",
             "default": [],
-            "hint": "直接填群号或群 OpenID，按回车添加；也可下拉多选，或在目标群发送“学校通知 订阅”。两种方式自动统一并去重。",
-            "options": []
+            "hint": "可多选，也可输入QQ群号或官方群OpenID后按回车；还可以在目标群发送“学校通知 订阅”。",
+            "options": [],
+            "show_key": false
+          },
+          "show_more": {
+            "type": "bool",
+            "description": "展开更多设置",
+            "default": false,
+            "hint": "查看排除词、消息样式和网页识别选项。",
+            "show_key": false
+          },
+          "exclude": {
+            "type": "list",
+            "description": "不想接收的关键词",
+            "default": [],
+            "hint": "标题含任意排除词就不推送；留空不额外排除。",
+            "condition": {
+              "show_more": true
+            },
+            "show_key": false
+          },
+          "source": {
+            "type": "string",
+            "description": "消息中显示的来源",
+            "default": "",
+            "hint": "例如“本科生院”；留空使用订阅名称。",
+            "condition": {
+              "show_more": true
+            },
+            "show_key": false
           },
           "message_template": {
             "type": "text",
-            "description": "推送消息模板（可自定义）",
+            "description": "消息格式",
             "default": "【{source}】{title}\n{url}",
-            "hint": "支持 {source} 来源、{title} 标题、{url} 原文链接、{date} 日期、{subscription} 订阅名称。可用换行；QQ纯文本直接显示可点击网址。"
+            "hint": "默认发送来源、标题和链接。可用 {source}、{title}、{url}、{date}，支持换行。",
+            "condition": {
+              "show_more": true
+            },
+            "show_key": false
+          },
+          "advanced": {
+            "type": "object",
+            "description": "网页识别设置",
+            "items": {
+              "selector": {
+                "type": "string",
+                "description": "手动指定文章链接范围",
+                "default": "",
+                "hint": "自动识别不准确时再填写CSS选择器；留空自动识别。",
+                "show_key": false
+              },
+              "complete_metadata": {
+                "type": "bool",
+                "description": "自动补全省略信息",
+                "default": true,
+                "hint": "从公开原文补全被省略的标题；消息格式使用 {date} 时补全缺失日期。",
+                "show_key": false
+              }
+            },
+            "hint": "通常保持自动识别即可。",
+            "condition": {
+              "show_more": true
+            },
+            "show_key": false
           },
           "id": {
             "type": "string",
             "description": "订阅标识（自动生成）",
             "default": "",
-            "hint": "用于保持改名后的推送任务关联，通常无需修改。"
+            "hint": "用于保持改名后的推送任务关联，通常无需修改。",
+            "invisible": true,
+            "show_key": false
           }
         }
       }
-    }
+    },
+    "hint": "每个通知栏目添加一条订阅。保存后，可发送“学校通知 预览”核对结果。",
+    "show_key": false
+  },
+  "show_advanced": {
+    "type": "bool",
+    "description": "展开运行高级设置",
+    "default": false,
+    "hint": "查看翻页补查和发送失败的保留时间。",
+    "show_key": false
   },
   "max_pages": {
     "type": "int",
-    "description": "更新补查最多页数",
+    "description": "一次最多补查多少页",
     "default": 10,
-    "hint": "从首页沿下一页检查，遇到已记录文章后停止；范围1～50页。首次只记录首页。"
+    "hint": "默认10页。更新较多时沿下一页补查，遇到已记录文章后停止。",
+    "condition": {
+      "show_advanced": true
+    },
+    "show_key": false
   },
   "pending_expiry_hours": {
     "type": "int",
-    "description": "待发通知保留小时数",
+    "description": "发送失败的通知保留多久（小时）",
     "default": 168,
-    "hint": "默认7天。取消订阅、移除接收群或不再符合关键词的待发通知会自动清理。"
+    "hint": "默认168小时，即7天；保留期间会自动重试。",
+    "condition": {
+      "show_advanced": true
+    },
+    "show_key": false
+  },
+  "_settings_version": {
+    "type": "int",
+    "description": "设置布局版本",
+    "default": 0,
+    "invisible": true,
+    "show_key": false
   }
 }
