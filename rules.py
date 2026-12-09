@@ -5,10 +5,21 @@ def rule_selector(rule):
     return str(advanced.get('selector', rule.get('selector', '')) or '').strip()
 
 
+def _words(value):
+    """关键词统一成字符串列表：字符串被误填时不能退化成逐字匹配。"""
+    if isinstance(value, str):
+        return [value.strip()] if value.strip() else []
+    if isinstance(value, (list, tuple, set)):
+        return [str(item).strip() for item in value if str(item).strip()]
+    return []
+
+
 def matches(title: str, rule: dict) -> bool:
-    words = [str(w).strip() for w in rule.get("keywords", []) if str(w).strip()]
-    excluded = [str(w).strip() for w in rule.get("exclude", []) if str(w).strip()]
-    return (not words or any(w in title for w in words)) and not any(w in title for w in excluded)
+    text = str(title or '').casefold()
+    words = _words(rule.get("keywords"))
+    excluded = _words(rule.get("exclude"))
+    return (not words or any(w.casefold() in text for w in words)) \
+        and not any(w.casefold() in text for w in excluded)
 
 
 def render_notice(rule: dict, article: dict) -> str:

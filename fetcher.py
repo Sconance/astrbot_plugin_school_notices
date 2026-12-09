@@ -172,7 +172,7 @@ class PublicFetcher:
             self.session = aiohttp.ClientSession(connector=connector,
                 timeout=aiohttp.ClientTimeout(total=25, connect=8, sock_read=15),
                 trust_env=False, auto_decompress=False, cookie_jar=aiohttp.DummyCookieJar(),
-                headers={'User-Agent': 'AstrBot-SchoolNotices/1.5 (+public notices)',
+                headers={'User-Agent': 'AstrBot-SchoolNotices/1.6 (+public notices)',
                          'Accept-Encoding': 'gzip, deflate'})
         return self.session
 
@@ -238,7 +238,33 @@ class PublicFetcher:
 
 
 def decode_json(raw):
+    """公开接口不保证 UTF-8；老站点常用 GBK/GB18030 返回 JSON。"""
+    if isinstance(raw, (bytes, bytearray)):
+        data = bytes(raw)
+        text = None
+        # JSON 规范要求 UTF-8/16/32，先按 BOM 判定，再退化到 GB18030。
+        for bom, encoding in ((b'\xff\xfe\x00\x00', 'utf-32'), (b'\x00\x00\xfe\xff', 'utf-32'),
+                              (b'\xff\xfe', 'utf-16'), (b'\xfe\xff', 'utf-16')):
+            if data.startswith(bom):
+                try:
+                    text = data.decode(encoding)
+                except (UnicodeDecodeError, LookupError):
+                    text = None
+                break
+        if text is None:
+            for encoding in ('utf-8-sig', 'gb18030'):
+                try:
+                    text = data.decode(encoding)
+                    break
+                except (UnicodeDecodeError, LookupError):
+                    continue
+        if text is None:
+            text = data.decode('utf-8', errors='replace')
+    elif isinstance(raw, str):
+        text = raw
+    else:
+        raise FetchError('公开数据接口返回了无法识别的数据')
     try:
-        return json.loads(raw)
-    except (ValueError, UnicodeError, RecursionError) as exc:
+        return json.loads(text)
+    except (ValueError, RecursionError) as exc:
         raise FetchError('公开数据接口返回了畸形JSON') from exc

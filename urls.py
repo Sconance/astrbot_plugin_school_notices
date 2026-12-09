@@ -4,11 +4,16 @@ import re
 
 
 def canonical_url(url):
-    parts = urlsplit(url)
-    host = (parts.hostname or '').lower().rstrip('.')
+    """归一化文章地址；无法解析的输入原样返回，交给抓取层拒绝而不是抛错。"""
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or '').lower().rstrip('.')
+        port = parts.port
+    except ValueError:
+        # 非法端口（如 :99999）或畸形 IPv6 方括号不该让归一化抛错。
+        return url
     if ':' in host:
         host = '[' + host + ']'
-    port = parts.port
     if port and not (parts.scheme.lower() == 'http' and port == 80 or parts.scheme.lower() == 'https' and port == 443):
         host += ':' + str(port)
     query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)

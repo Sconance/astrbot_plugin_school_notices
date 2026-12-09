@@ -36,8 +36,8 @@ class Regression(unittest.IsolatedAsyncioTestCase):
         self.bot.status = {}
         self.bot.lock = asyncio.Lock()
         self.bot.context = Client()
-        self.origin = 'Snowluma:GroupMessage:123'
-        self.label = '测试群（123） · Snowluma'
+        self.origin = 'aiocqhttp:GroupMessage:123'
+        self.label = '测试群（123） · aiocqhttp'
         self.bot.group_choices = {self.label: self.origin}
         self.bot.active_groups = dict(self.bot.group_choices)
         self.rule = dict(id='stable-id', name='原名称', url='https://site.test/list.htm',
@@ -59,7 +59,7 @@ class Regression(unittest.IsolatedAsyncioTestCase):
         self.rule['targets'].append(self.origin)
         self.queue()
         class Event:
-            unified_msg_origin = 'Snowluma:GroupMessage:123'
+            unified_msg_origin = 'aiocqhttp:GroupMessage:123'
             def plain_result(self, text): return text
         async for _ in self.bot.command(Event(), '退订', '原名称'):
             pass
@@ -69,7 +69,7 @@ class Regression(unittest.IsolatedAsyncioTestCase):
     async def test_disabled_rule_can_unsubscribe(self):
         self.rule['enabled'] = False
         class Event:
-            unified_msg_origin = 'Snowluma:GroupMessage:123'
+            unified_msg_origin = 'aiocqhttp:GroupMessage:123'
             def plain_result(self, text): return text
         async for _ in self.bot.command(Event(), '退订', '原名称'):
             pass
@@ -146,7 +146,7 @@ class Regression(unittest.IsolatedAsyncioTestCase):
             async def call_action(self, _): return self.groups
         api = API()
         class Platform:
-            def meta(self): return type('Meta', (), dict(name='aiocqhttp', id='Snowluma'))()
+            def meta(self): return type('Meta', (), dict(name='aiocqhttp', id='aiocqhttp'))()
             def get_client(self): return type('Bot', (), dict(api=api))()
         self.bot.context.platform_manager = type('PM', (), dict(platform_insts=[Platform()]))()
         self.bot.config.schema = {'subscriptions': {'templates': {'column': {'items': {'targets': {}}}}}}

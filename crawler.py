@@ -1,18 +1,33 @@
 """List crawling and per-subscription public metadata enrichment."""
 import asyncio
 import copy
-import json
+import functools
 import re
 import time
-import hashlib
 from urllib.parse import urljoin
 import aiohttp
-from astrbot.api import logger
 from .parser import (parse_page, next_page, structured_articles, ajax_list_spec,
                      json_list_url, article_metadata, _soup)
 from .rules import rule_selector
 
 class CrawlerMixin:
+    async def offload(self, func, *args):
+        """HTML/JSON 解析是纯 CPU 活，放到线程里跑，别长时间占住事件循环。"""
+        loop = asyncio.get_running_loop()
+        return await loop.run_in_executor(None, functools.partial(func, *args))
+
+    async def soup_for(self, raw, url):
+        """优先复用抓取时已解析好的 soup，避免同一页面重复解析。"""
+        soup = self.page_soup(url)
+        if soup is not None:
+            return soup
+        return await self.offload(_soup, raw)
+
+    @staticmethod
+    def allow_attachments(rule):
+        """部分栏目直接挂 PDF/Word 附件，需要显式开启才当作文章。"""
+        return bool(rule.get('advanced', {}).get('attachments'))
+
     def crawl_state(self):
         if not hasattr(self, 'state'):
             self.state = {'sources': {}, 'pending': {}, 'sent': {}}
@@ -24,20 +39,22 @@ class CrawlerMixin:
         self.parsing_status.setdefault(rule.get('id', rule['name']), {}).update(fields)
 
     async def fetch_dynamic(self, raw, url, rule, seen, limit):
-        data_url = json_list_url(raw, url)
+        soup = await self.soup_for(raw, url)
+        data_url = json_list_url(raw, url, soup)
         if data_url:
             from .fetcher import decode_json
+            # JSON 名单不是网页，fetch_page 会跳过 HTML 解析，这里只做解码。
             data = decode_json(await self.fetch_page(data_url))
             if not isinstance(data, list):
                 raise ValueError('公开列表数据格式已变化')
-            articles = structured_articles(data, url)
+            articles = await self.offload(structured_articles, data, url)
             if not articles:
                 raise ValueError('公开列表数据中没有可识别文章')
             self.home_links = getattr(self, 'home_links', {})
             self.home_links[self.source_key({**rule, 'url': rule.get('url', url)})] = {a['url'] for a in articles}
             self.parsing_note(rule, mode='公开数据列表', region='JSON分页列表')
             return articles
-        spec = ajax_list_spec(raw)
+        spec = await self.offload(ajax_list_spec, raw, soup)
         if not spec:
             raise ValueError('未识别出文章列表或公开动态接口')
         key = self.source_key({**rule, 'url': rule.get('url', url)})
@@ -53,7 +70,7 @@ class CrawlerMixin:
             data = await self.dynamic_payload(endpoint, spec['form'], url)
             if not isinstance(data, dict) or not isinstance(data.get('data'), list):
                 raise ValueError('动态列表接口格式已变化')
-            current = structured_articles(data['data'], url)
+            current = await self.offload(structured_articles, data['data'], url)
             if not current:
                 if number == 1:
                     raise ValueError('动态栏目暂无可识别文章，保留原记录')
@@ -104,6 +121,8 @@ class CrawlerMixin:
         url = home
         following = None
         pagination_problem = None
+        selector = rule_selector(rule)
+        attachments = self.allow_attachments(rule)
         try:
             for index in range(budget):
                 identity = canonical_url(url)
@@ -113,12 +132,13 @@ class CrawlerMixin:
                 visited.add(identity)
                 raw = await self.fetch_page(url)
                 actual = getattr(self, 'response_urls', {}).get(url, url)
-                if rule_selector(rule) in ('', 'a[href]') and json_list_url(raw, actual):
+                soup = await self.soup_for(raw, url)
+                if selector in ('', 'a[href]') and json_list_url(raw, actual, soup):
                     return await self.complete_metadata(await self.fetch_dynamic(raw, actual, rule, seen, limit), rule)
                 try:
-                    page, detected = parse_page(raw, actual, rule_selector(rule))
+                    page, detected = await self.offload(parse_page, raw, actual, selector, soup, attachments)
                 except ValueError as exc:
-                    if rule_selector(rule) not in ('', 'a[href]') or not ajax_list_spec(raw):
+                    if selector not in ('', 'a[href]') or not ajax_list_spec(raw, soup):
                         raise exc
                     return await self.complete_metadata(await self.fetch_dynamic(raw, actual, rule, seen, limit), rule)
                 self.parsing_status = getattr(self, 'parsing_status', {})
@@ -134,12 +154,12 @@ class CrawlerMixin:
                     break
                 signatures.add(signature)
                 articles.update({a['url']: a for a in page})
-                following = next_page(raw, actual)
+                following = await self.offload(next_page, raw, actual, soup)
                 if following and canonical_url(following) in visited:
                     pagination_problem = ('分页异常：分页链接形成循环，下轮复核', following)
                     following = None
                 if not following:
-                    for anchor in _soup(raw).select('a[rel~=next][href]'):
+                    for anchor in soup.select('a[rel~=next][href]'):
                         if canonical_url(urljoin(actual, anchor['href'])) == canonical_url(actual) and anchor.get('aria-disabled') != 'true' and 'disabled' not in anchor.get('class', []):
                             pagination_problem = ('分页异常：下一页指向当前页面', actual)
                 if not seen:
@@ -202,7 +222,9 @@ class CrawlerMixin:
                 async with gate:
                     try:
                         raw = await asyncio.wait_for(self.fetch_page(article['url']), timeout=8)
-                        fields = article_metadata(raw, article)
+                        # 抓取时已经解析过，这里直接复用，不再重复解析原文。
+                        fields = await asyncio.wait_for(
+                            self.offload(article_metadata, raw, article, self.page_soup(article['url'])), timeout=8)
                     except (asyncio.TimeoutError, aiohttp.ClientError, ValueError, RuntimeError):
                         fields = {}
                 self.metadata_cache[cache_key] = (time.time(), fields)
@@ -239,4 +261,3 @@ class CrawlerMixin:
         if completed or unchanged:
             self.parsing_status.setdefault(rule.get('id', rule['name']), {})['metadata'] = f'原文补全{completed}条，保留列表信息{unchanged}条'
         return result
-

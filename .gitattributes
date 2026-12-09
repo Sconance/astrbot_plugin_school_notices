@@ -1,5 +1,4 @@
 tests/ export-ignore
-tools/ export-ignore
 .github/ export-ignore
 .gitignore export-ignore
 .gitattributes export-ignore

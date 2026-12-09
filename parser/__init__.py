@@ -41,7 +41,28 @@ def _soup(raw):
     return soup
 
 
-def _date_near(anchor):
+def _link_counts(soup):
+    """一次自底向上统计每个节点的 a[href] 后代数量。
+
+    旧实现对每个候选区域调用 node.select('a[href]')，大列表页会把整棵子树
+    重复遍历上百次；这里改成单次线性累加，density 直接查表。
+    """
+    counts = {}
+    # find_all 是文档序（祖先在前），倒序即保证子节点先于父节点处理。
+    # 语义与 node.select('a[href]') 一致：只统计后代，不含节点自身。
+    for node in reversed(soup.find_all(True)):
+        key = id(node)
+        total = counts.get(key, 0)
+        counts[key] = total
+        parent = node.parent
+        if parent is not None:
+            parent_key = id(parent)
+            counts[parent_key] = counts.get(parent_key, 0) + total + (1 if node.name == 'a' and node.has_attr('href') else 0)
+    return counts
+
+
+
+def _date_near(anchor, cache=None):
     def parse_date(text):
         match = DATE_PATTERN.search(text)
         if not match:
@@ -76,24 +97,45 @@ def _date_near(anchor):
         except ValueError:
             return False
 
+    def fields_of(node):
+        # 同一行的多个链接会重复扫描同一批祖先节点，按节点记忆化。
+        key = id(node)
+        if cache is not None:
+            cached = cache.get(('fields', key))
+            if cached is not None:
+                return cached
+        value = [node] + node.find_all(['time', 'span', 'div', 'em', 'p', 'small'])
+        if cache is not None:
+            cache[('fields', key)] = value
+        return value
+
+    def break_climb(node):
+        key = id(node)
+        if cache is not None:
+            cached = cache.get(('climb', key))
+            if cached is not None:
+                return cached
+        links = {a.get('href') for a in node.find_all('a', href=True, limit=8)
+                 if content_link(a['href'])}
+        row_classes = ' '.join(node.get('class', []))
+        is_row = node.name in ('li', 'tr', 'article') or bool(re.search(r'(?:^|\s)(?:news|news-item|list-item|news_con|news-con|article-list-item)(?:\s|$)', row_classes))
+        value = len(links) > 1 and not is_row
+        if cache is not None:
+            cache[('climb', key)] = value
+        return value
+
     nodes = []
     node = anchor
     for _ in range(5):
         if node is None:
             break
-        if node is not anchor:
-            links = {a.get('href') for a in node.find_all('a', href=True, limit=8)
-                     if content_link(a['href'])}
-            row_classes = ' '.join(node.get('class', []))
-            is_row = node.name in ('li', 'tr', 'article') or bool(re.search(r'(?:^|\s)(?:news|news-item|list-item|news_con|news-con|article-list-item)(?:\s|$)', row_classes))
-            if len(links) > 1 and not is_row:
-                break
+        if node is not anchor and break_climb(node):
+            break
         nodes.append(node)
         node = node.parent
     # 先在整条文章的范围内找日期元数据，再考虑标题附近的普通日期。
     for node in nodes:
-        fields = [node] + node.find_all(['time', 'span', 'div', 'em', 'p', 'small'])
-        for field in fields:
+        for field in fields_of(node):
             classes = ' '.join(field.get('class', []))
             text = field.get_text(' ', strip=True)
             date_label = len(text) <= 35 and bool(re.fullmatch(r'[\d\s./年月日:,，-]+', text))
@@ -154,19 +196,31 @@ def _article_title(anchor):
     return re.sub(r'\s+', ' ', title).strip().lstrip('·• ').strip()
 
 
-def _excluded_region(anchor):
+_EXCLUDED_TOKENS = {'nav', 'sub-nav', 'subnav', 'navbar', 'sidebar', 'sidebar-list', 'menu', 'navul', 'mnavul', 'zjgx', 'recommend', 'recommended', 'related', 'hot-news', 'breadcrumb', 'breadcrumbs'}
+
+
+def _excluded_region(anchor, cache=None):
+    """判断锚点是否落在导航/页脚/侧栏等区域；同一节点在本次解析内只判定一次。"""
     for node in anchor.parents:
+        key = id(node)
+        if cache is not None and key in cache:
+            if cache[key]:
+                return True
+            continue
         marker = str(node.get('id', '')) + ' ' + ' '.join(node.get('class', []))
         style = re.sub(r'\s+', '', str(node.get('style', '')).lower())
-        if (node.name in ('nav', 'header', 'footer', 'aside') or node.has_attr('hidden')
-                or 'display:none' in style
-                or set(marker.lower().split()) & {'nav', 'sub-nav', 'subnav', 'navbar', 'sidebar', 'sidebar-list', 'menu', 'navul', 'mnavul', 'zjgx', 'recommend', 'recommended', 'related', 'hot-news', 'breadcrumb', 'breadcrumbs'}
-                or 'wp_articlecontent' in node.get('class', [])):
+        excluded = (node.name in ('nav', 'header', 'footer', 'aside') or node.has_attr('hidden')
+                    or 'display:none' in style
+                    or bool(set(marker.lower().split()) & _EXCLUDED_TOKENS)
+                    or 'wp_articlecontent' in node.get('class', []))
+        if cache is not None:
+            cache[key] = excluded
+        if excluded:
             return True
     return False
 
 
-def _article(anchor, base, manual=False):
+def _article(anchor, base, manual=False, allow_attachments=False, cache=None):
     href = str(anchor.get('href', '')).strip()
     if not href or len(href) > 8192 or href.startswith(('#', 'javascript:', 'mailto:', 'tel:')):
         return None
@@ -180,7 +234,13 @@ def _article(anchor, base, manual=False):
         return None
     if parts.scheme not in ('http', 'https') or not _same_site(link, base):
         return None
-    if parts.path.lower().endswith(('.pdf', '.doc', '.docx', '.xls', '.xlsx', '.zip', '.jpg', '.png')):
+    suffix = parts.path.lower()
+    # 压缩包和图片/音视频永远不是一篇文章，附件文档按需放行。
+    if suffix.endswith(('.zip', '.rar', '.7z', '.tar', '.gz', '.jpg', '.jpeg', '.png',
+                        '.gif', '.bmp', '.svg', '.webp', '.mp4', '.mp3', '.wmv', '.avi')):
+        return None
+    attachment = suffix.endswith(('.pdf', '.doc', '.docx', '.xls', '.xlsx'))
+    if attachment and not allow_attachments:
         return None
     query = parse_qs(parts.query)
     vsb_link = bool(re.search(r'/info/\d+/\d+\.htm$', parts.path))
@@ -202,12 +262,12 @@ def _article(anchor, base, manual=False):
                  if not k.lower().startswith('utm_') and k.lower() not in ('from', 'spm')]
         link = parts._replace(query=urlencode(clean), fragment='').geturl()
     title = _article_title(anchor)
-    date = _date_near(anchor)
+    date = _date_near(anchor, cache)
     if not title or len(title) > 1000 or title.lower().startswith(('http://', 'https://')) or PAGE_TEXT.fullmatch(title.strip(' >»›')):
         return None
     if link == source._replace(fragment='').geturl():
         return None
-    if not known:
+    if not known and not (attachment and allow_attachments):
         if LIST_PATH.search(parts.path) or any(k.lower() in ('page', 'pageno', 'pageindex') for k in query):
             return None
         content_path = bool(re.search(r'/(?:news|article|content|detail|show)/.+|/\d{4}/.+|/[^/]*\d{3,}[^/]*\.(?:html?|shtml)$', parts.path, re.I))
@@ -216,6 +276,9 @@ def _article(anchor, base, manual=False):
             return None
         if len(title) < 6:
             return None
+    if attachment and re.fullmatch(r'(?:点击)?(?:下载|查看|打开|附件)(?:附件|文件)?(?:\s*\d+)?', title.strip(), re.I):
+        # “点击下载”这类按钮文字不是文章标题。
+        return None
     return {'title': title, 'url': link, 'date': date}
 
 
@@ -227,14 +290,20 @@ def _region_selector(node):
     return node.name + ''.join('.' + c for c in classes[:2])
 
 
-def parse_page(raw, url, selector=''):
-    soup = _soup(raw)
+def parse_page(raw, url, selector='', soup=None, allow_attachments=False):
+    soup = soup if soup is not None else _soup(raw)
     reason = public_page_reason(soup)
     if reason:
         raise ValueError(reason)
     _prepare_public_form_links(soup, url)
     if selector and selector.strip() != 'a[href]':
-        rows = [_article(a, url, manual=True) for a in soup.select(selector) if a.name == 'a']
+        try:
+            selected = soup.select(selector)
+        except Exception as exc:
+            # soupsieve 抛的是 SelectorSyntaxError（还带源码上下文），不是 ValueError。
+            raise ValueError(f'手动选择器语法有误，请在浏览器里核对后重新填写：{exc.__class__.__name__}') from None
+        rows = [_article(a, url, manual=True, allow_attachments=allow_attachments, cache={})
+                for a in selected if getattr(a, 'name', None) == 'a']
         articles = list({a['url']: a for a in rows if a}.values())
         if not articles:
             raise ValueError('手动选择器未找到文章，请核对选择器或清空后使用自动识别')
@@ -243,12 +312,14 @@ def parse_page(raw, url, selector=''):
     # 排除导航、页脚等区域，再按重复的父级结构聚合候选文章。
     anchors = []
     regions = {}
+    excluded_cache = {}
+    date_cache = {}
     if len(soup.find_all('a', href=True, limit=4001)) > 4000:
         raise ValueError('网页链接过多，超过解析限制')
     for anchor in soup.select('a[href]'):
-        if _excluded_region(anchor):
+        if _excluded_region(anchor, excluded_cache):
             continue
-        article = _article(anchor, url)
+        article = _article(anchor, url, allow_attachments=allow_attachments, cache=date_cache)
         if not article:
             continue
         anchors.append((anchor, article))
@@ -260,6 +331,7 @@ def parse_page(raw, url, selector=''):
             regions.setdefault(key, (node, []))[1].append((anchor, article))
             node = node.parent
     best = None
+    link_counts = _link_counts(soup) if regions else {}
     source_path = urlsplit(url).path
     column_path = source_path if source_path.endswith('/') else source_path.rsplit('/', 1)[0] + '/'
     for node, rows in regions.values():
@@ -277,7 +349,7 @@ def parse_page(raw, url, selector=''):
             if parent_region and len({a['url'] for _, a in parent_region[1]}) > 1:
                 continue
         dated = sum(bool(a['date']) for a in unique.values()) / n
-        density = n / max(n, len(node.select('a[href]')))
+        density = n / max(n, link_counts.get(id(node), 0) or n)
         # 小而重复的文章区域优于包含多个新闻栏目的整页区域。
         direct = [a.parent.name for a, _ in rows]
         repeated = max(direct.count(tag) for tag in set(direct)) / len(direct)
@@ -392,9 +464,9 @@ def structured_articles(data, url):
     return list(result.values())
 
 
-def ajax_list_spec(raw):
+def ajax_list_spec(raw, soup=None):
     """读取维网列表模板中的常量参数，不运行网页JavaScript。"""
-    soup = _soup(raw)
+    soup = soup if soup is not None else _soup(raw)
     for script in soup.find_all('script'):
         text = script.get_text()
         endpoint = re.search(r'url\s*:\s*["\'](api-ajax_list-)["\']\s*\+\s*\w+\s*\+\s*["\'](\.html)["\']', text)
@@ -422,9 +494,9 @@ def ajax_list_spec(raw):
     return None
 
 
-def json_list_url(raw, url):
+def json_list_url(raw, url, soup=None):
     """识别明确把同站静态 JSON 交给分页组件的模板，不运行网页脚本。"""
-    for script in _soup(raw).find_all('script'):
+    for script in (soup if soup is not None else _soup(raw)).find_all('script'):
         text = script.get_text()
         if 'setDataAndPagination(' not in text or 'JSON.parse(data)' not in text:
             continue
@@ -436,12 +508,12 @@ def json_list_url(raw, url):
     return None
 
 
-def parse_articles(raw, url, selector=''):
-    return parse_page(raw, url, selector)[0]
+def parse_articles(raw, url, selector='', soup=None, allow_attachments=False):
+    return parse_page(raw, url, selector, soup, allow_attachments)[0]
 
 
-def next_page(raw, url):
-    soup = _soup(raw)
+def next_page(raw, url, soup=None):
+    soup = soup if soup is not None else _soup(raw)
     for a in soup.select('a[href]'):
         text = re.sub(r'\s+', '', a.get_text(' ', strip=True))
         hints = [str(a.get('title', '')).strip().lower(), str(a.get('aria-label', '')).strip().lower()]
@@ -503,9 +575,9 @@ def _page_link(href, base):
     return None
 
 
-def article_metadata(raw, article):
+def article_metadata(raw, article, soup=None):
     """只用原文明确的标题、发布日期；摘要中的活动时间不参与补全。"""
-    soup = _soup(raw)
+    soup = soup if soup is not None else _soup(raw)
     reason = public_page_reason(soup)
     if reason:
         raise ValueError(reason)

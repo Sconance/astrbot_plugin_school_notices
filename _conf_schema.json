@@ -130,6 +130,13 @@
                 "default": true,
                 "hint": "从公开原文补全被省略的标题；消息格式使用 {date} 时补全缺失日期。",
                 "show_key": false
+              },
+              "attachments": {
+                "type": "bool",
+                "description": "把附件文档当作文章",
+                "default": false,
+                "hint": "栏目列表直接挂 PDF/Word/Excel 时开启；压缩包和图片仍会被忽略。",
+                "show_key": false
               }
             },
             "hint": "通常保持自动识别即可。",
@@ -174,6 +181,16 @@
     "description": "发送失败的通知保留多久（小时）",
     "default": 168,
     "hint": "默认168小时，即7天；保留期间会自动重试。",
+    "condition": {
+      "show_advanced": true
+    },
+    "show_key": false
+  },
+  "group_refresh_seconds": {
+    "type": "int",
+    "description": "群列表刷新间隔（秒）",
+    "default": 1800,
+    "hint": "默认1800秒；用于设置页群名显示和退群识别，不会频繁请求平台。",
     "condition": {
       "show_advanced": true
     },

@@ -1,6 +1,7 @@
 """Group identity normalization and discovery, shared by settings and commands."""
 import asyncio
 import re
+import time
 from astrbot.api import logger
 from .rules import official_origins
 
@@ -67,8 +68,21 @@ class TargetsMixin:
         except ValueError:
             return False
 
-    async def refresh_groups(self):
-        """从已连接的 OneBot 读取群名和群号，给原生设置页提供多选项。"""
+    async def refresh_groups(self, force=True):
+        """从已连接的 OneBot 读取群名和群号，给原生设置页提供多选项。
+
+        force=False 时按 group_refresh_seconds（默认30分钟）节流，避免每轮检查
+        都向 QQ 拉一次群列表。
+        """
+        try:
+            ttl = max(60, int(self.config.get('group_refresh_seconds', 1800)))
+        except (TypeError, ValueError):
+            ttl = 1800
+        now = time.monotonic()
+        last = getattr(self, '_groups_refreshed_at', None)
+        if not force and last is not None and now - last < ttl:
+            return
+        self._groups_refreshed_at = now
         choices = dict(self.group_choices)
         connected = {p.meta().id for p in self.context.platform_manager.platform_insts if p.meta().name in ('aiocqhttp', 'qq_official')}
         active = {label: origin for label, origin in self.active_groups.items() if origin.split(':', 1)[0] in connected}
@@ -97,7 +111,6 @@ class TargetsMixin:
         self.group_choices = choices
         self.active_groups = active
         # 把旧群名标签换成当前标签，退群目标保留原始ID便于识别和取消。
-        by_origin = {origin: label for label, origin in active.items()}
         changed = False
         for rule in self.config.get('subscriptions', []):
             try:
@@ -110,10 +123,35 @@ class TargetsMixin:
                 changed = True
         if changed:
             self.config.save_config()
-        self.state["groups"] = choices
-        self.state['active_groups'] = active
-        self.save()
+        # 只保留仍在用的标签映射：现役群 + 订阅里实际引用的标签。
+        if active:
+            referenced = set()
+            for rule in self.config.get('subscriptions', []):
+                referenced.update(str(value).strip() for value in rule.get('targets', []))
+            for item in self.state.get('deferred', {}).values():
+                referenced.update(str(value).strip() for value in item.get('targets', []))
+            self.group_choices = {label: origin for label, origin in self.group_choices.items()
+                                  if label in referenced or label in active}
+        choices = self.group_choices
+        # 状态没变化就不落盘，避免每轮 fsync。
+        if (self.state.get('groups') != choices or self.state.get('active_groups') != active
+                or self.state.get('groups') is None):
+            self.state["groups"] = choices
+            self.state['active_groups'] = active
+            self.save()
+        self.sync_group_options()
+
+    def sync_group_options(self):
+        """把现役群写进设置页下拉；只改内存 schema，不发网络请求。"""
         schema = getattr(self.config, "schema", None)
-        if schema:
-            schema["subscriptions"]["templates"]["column"]["items"]["targets"]["options"] = sorted(active)
+        if not schema:
+            return
+        try:
+            items = (schema.get('subscriptions', {}).get('templates', {})
+                     .get('column', {}).get('items', {}).get('targets'))
+            if isinstance(items, dict):
+                items['options'] = sorted(self.active_groups)
+        except Exception as exc:
+            # 设置页下拉只是便利功能，不能因为 schema 结构变化让插件加载失败。
+            logger.debug(f"[学校通知] 更新设置页群列表失败（不影响运行）：{exc}")
 

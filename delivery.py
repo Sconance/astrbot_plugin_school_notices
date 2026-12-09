@@ -36,18 +36,47 @@ class DeliveryMixin:
         if result is False:
             raise RuntimeError('平台未找到或返回发送失败')
 
+    def target_state(self, rule, target):
+        """判断待发任务的目标当前属于哪种状态。
+
+        True 仍在订阅内、False 已确定不再订阅、None 暂时无法解析（例如群列表
+        尚未就绪），后者不能直接删掉，否则会丢通知。
+        """
+        try:
+            if target in self.targets(rule):
+                return True
+        except (ValueError, KeyError):
+            return None
+        try:
+            self.resolve_target(target)
+        except ValueError:
+            return None
+        return False
+
     def clean_pending(self):
-        """设置变化后立即重新校验待发任务，不恢复已取消的旧消息。"""
+        """设置变化后立即重新校验待发任务，不恢复已取消的旧消息。
+
+        返回是否有改动，调用方据此决定要不要落盘。
+        """
         rules = {r['id']: r for r in self.rules()}
         ttl = max(1, int(self.config.get('pending_expiry_hours', 168))) * 3600
+        changed = False
         for key, item in list(self.state['pending'].items()):
-            owners = [rid for rid in item.get('rule_ids', []) if rid in rules
-                      and (item['target'] in self.targets(rules[rid]) or self.target_details(rules[rid])[1])
-                      and matches(item['article']['title'], rules[rid])]
+            owners = []
+            for rid in item.get('rule_ids', []):
+                rule = rules.get(rid)
+                if rule is None or not matches(item['article']['title'], rule):
+                    continue
+                # 只有“该目标本身已不在订阅内”才删除；目标暂时无法解析时保留到 TTL。
+                if self.target_state(rule, item['target']) is not False:
+                    owners.append(rid)
             if not owners or time.time() - item['created_at'] > ttl:
                 del self.state['pending'][key]
-            else:
+                changed = True
+            elif item['rule_ids'] != owners:
                 item['rule_ids'] = owners
+                changed = True
+        return changed
 
 
     def enqueue_article(self, rule, article, target):
@@ -192,7 +221,7 @@ class DeliveryMixin:
                     await self.send_notice(item['target'], render_notice(rule, item['article']))
                 except Exception as exc:
                     item['last_error'] = f'{type(exc).__name__}: {exc}'
-                    item['attempts'] += 1
+                    item['attempts'] = item.get('attempts', 0) + 1
                     item['next_retry'] = time.time() + min(3600, 60 * 2 ** min(item['attempts'], 6))
                     logger.warning(f"[学校通知] 推送失败，保留重试：{exc}")
                     self.save()
@@ -207,7 +236,9 @@ class DeliveryMixin:
                 logger.info(f"[学校通知] 推送成功：{item['article']['title']}")
 
         entries = iter(list(self.state['pending'].items()))
-        deadline = asyncio.get_running_loop().time() + 5
+        backlog = len(self.state['pending'])
+        # 只给 5 秒时，慢平台（单条最长30秒）一轮只能发3条；按积压量给预算，上限30秒。
+        deadline = asyncio.get_running_loop().time() + min(30.0, 5.0 + 0.5 * backlog)
 
         async def worker():
             while asyncio.get_running_loop().time() < deadline:

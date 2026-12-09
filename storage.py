@@ -3,6 +3,9 @@ import json
 import sqlite3
 from pathlib import Path
 
+# 状态结构版本：1=JSON 迁移期，2=SQLite + schema_version 校验（1.6.0）。
+SCHEMA_VERSION = 2
+
 
 class StateStore:
     def __init__(self, legacy_path):
@@ -31,6 +34,9 @@ class StateStore:
     def validate(state):
         if not isinstance(state, dict):
             raise ValueError('状态文件格式错误')
+        version = state.get('schema_version', 1)
+        if isinstance(version, bool) or not isinstance(version, int) or not 0 <= version <= 1000:
+            raise ValueError('状态版本号格式错误')
         for key in ('sources', 'pending', 'sent'):
             state.setdefault(key, {})
             if not isinstance(state[key], dict):

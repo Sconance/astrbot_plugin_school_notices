@@ -47,6 +47,14 @@ QQ 官方群消息需收到消息 ID，错误回执保留重试。OneBot v11 使
 
 外部平台发送与本地事务不能组成同一事务。若消息已成功送出而本地确认落盘失败，或在这两步之间进程退出，重启可能重复发送。实现优先保留待发避免丢失；保存失败单独报警，不伪装为平台发送失败。严格 exactly-once 需要平台提供可持久复用的幂等键，目前不能保证。
 
+## 并发与线程模型
+
+检查轮次用 `SchedulerMixin.check_gate()` 这个重入门闩防重入，**不再持有全局状态锁**跑完整轮。`self.lock` 只保护毫秒级的读改写与 `save()`，因此检查运行期间管理指令不会被排队。
+
+HTML/JSON 解析（`parse_page`、`next_page`、`structured_articles`、`article_metadata`）是纯 CPU 活，统一走 `CrawlerMixin.offload()` 提交到线程池，避免长时间占住事件循环；同一张列表页的 soup 在 `fetch_page` 解析一次后由 `page_soups` 复用（上限 16 张，超出清空）。
+
+群列表刷新按 `group_refresh_seconds`（默认 1800 秒）节流，群注册后的补刷放到后台任务，消息处理不等待平台接口。
+
 ## 测试
 
 ```sh
@@ -54,6 +62,10 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-无 AstrBot 环境时使用最小适配器 Mock；有 AstrBot 时使用实际 API 类型配合 Mock 客户端，不向 QQ 发真实消息。`SCHOOL_TEST_STUBS=1` 可强制使用 CI Mock。原有57项测试的业务断言保留，另有安全、故障、并发和状态事务测试。
+无 AstrBot 环境时使用最小适配器 Mock；有 AstrBot 时使用实际 API 类型配合 Mock 客户端，不向 QQ 发真实消息。`SCHOOL_TEST_STUBS=1` 可强制使用 CI Mock。测试覆盖安全、故障、并发、状态事务，以及 1.6.0 新增的锁模型、解析复用与健壮性回归。
 
-GitHub Actions 会在推送和 Pull Request 时运行 Linux、Windows 与 Python 3.10、3.12、3.13 测试矩阵，运行结果见仓库 Actions 页面。
+> GitHub 的 Download ZIP 与 Release 源码包受 `.gitattributes` 的 `export-ignore` 影响，**不包含 `tests/`、`.github/`**。要跑测试请 `git clone` 仓库，不要用源码压缩包。
+
+112份公开栏目快照与未修改1.4.4提取结果固定在 tests/fixtures/corpus_expected.json，含文件哈希。解析算法变更后运行全部测试；不得用新算法自动覆盖预期结果来掩盖回归。
+
+测试只访问本地快照，不联网抓取站点，也不向 QQ 发送真实消息。

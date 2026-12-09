@@ -1,33 +1,39 @@
 """学校栏目订阅：精确标题筛选、首次建档、逐目标确认及失败重试。"""
 import asyncio
 import hashlib
-import json
 import re
 import time
 import uuid
-from urllib.parse import urljoin, urlsplit, parse_qs
 
-import aiohttp
-from bs4 import BeautifulSoup
 from astrbot.api import AstrBotConfig, logger
-from astrbot.api.event import AstrMessageEvent, MessageChain, filter
+from astrbot.api.event import AstrMessageEvent, filter
 from astrbot.api.star import Context, Star, StarTools, register
 
 
-from . import parser as _parser
-from .parser import (parse_page, parse_articles, next_page, structured_articles,
-                     ajax_list_spec, json_list_url, article_metadata, public_page_reason,
-                     DATE_PATTERN, PAGE_TEXT, LIST_PATH, _soup, _same_site)
+from .parser import public_page_reason, _soup
 from .fetcher import PublicFetcher, decode_json
-from .storage import StateStore
+from .storage import StateStore, SCHEMA_VERSION
 
-from .rules import rule_selector, matches, render_notice, official_origins
+from .rules import rule_selector, matches, official_origins
 from .targets import TargetsMixin
 from .delivery import DeliveryMixin
 from .scheduler import SchedulerMixin
 from .crawler import CrawlerMixin
 
 from .rules import configured_interval, INTERVAL_PRESETS
+
+# 解析与渲染入口在这里统一再导出：插件内部经由 mixin 调用，
+# 自动化测试和外部脚本可以直接 from main import parse_page 复用同一套实现。
+from .parser import (parse_page, parse_articles, next_page, structured_articles,
+                     ajax_list_spec, json_list_url, article_metadata, _same_site)
+from .rules import render_notice
+
+__all__ = [
+    'SchoolNotices', 'migrate_settings_layout',
+    'parse_page', 'parse_articles', 'next_page', 'structured_articles',
+    'ajax_list_spec', 'json_list_url', 'article_metadata', 'public_page_reason',
+    'render_notice', 'rule_selector', 'matches', 'configured_interval', '_same_site',
+]
 
 def migrate_settings_layout(config):
     """只迁移设置页的显示方式，保留计时、筛选与消息内容。"""
@@ -54,7 +60,7 @@ def migrate_settings_layout(config):
     config['_settings_version'] = 1
 
 
-@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.5.0")
+@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.6.0")
 class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, Star):
     def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
@@ -71,7 +77,10 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
         self._stopping = False
         self.group_choices = self.state.get("groups", {})
         self.active_groups = self.state.get('active_groups', dict(self.group_choices))
+        self.page_soups = {}
+        self._background_tasks = set()
         self.state.setdefault('sent', {})
+        self.state.setdefault('schema_version', SCHEMA_VERSION)
         used = set()
         for rule in self.config.get('subscriptions', []):
             if not rule.get('id') or rule['id'] in used:
@@ -120,6 +129,25 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
             self.store = StateStore(self.path)
         self.store.save(self.state)
 
+    def schedule_group_refresh(self):
+        """后台补齐群列表；失败只记日志，不影响消息处理。"""
+        tasks = getattr(self, '_background_tasks', None)
+        if tasks is None:
+            tasks = self._background_tasks = set()
+
+        async def run():
+            try:
+                await self.refresh_groups(force=False)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                logger.exception('[学校通知] 后台刷新群列表失败')
+
+        task = asyncio.create_task(run())
+        tasks.add(task)
+        task.add_done_callback(tasks.discard)
+        return task
+
     def rules(self):
         # 接收群逐个校验；一个无效群不应停用整个栏目。
         return [r for r in self.config.get('subscriptions', []) if r.get('enabled', True)]
@@ -134,17 +162,37 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
             self._http = PublicFetcher()
         return self._http
 
+    def remember_soup(self, url, soup):
+        """缓存本次抓取的解析结果，供 parse_page / next_page 复用。"""
+        soups = getattr(self, 'page_soups', None)
+        if soups is None:
+            soups = self.page_soups = {}
+        if len(soups) >= 16:
+            soups.clear()
+        soups[url] = soup
+
+    def page_soup(self, url):
+        return getattr(self, 'page_soups', {}).get(url)
+
     async def fetch_page(self, url):
         raw, final_url = await self.http().request(url)
-        reason = public_page_reason(_soup(raw))
-        if reason:
-            from .fetcher import AccessRestricted
-            raise AccessRestricted(reason)
+        # 公开 JSON 名单不是网页，不做 HTML 解析；网页则解析一次供后续复用。
+        head = bytes(raw[:512]) if isinstance(raw, (bytes, bytearray)) else str(raw)[:512]
+        is_json = head.lstrip()[:1] in (b'{', b'[', '{', '[')
+        soup = None
+        if not is_json:
+            soup = await self.offload(_soup, raw)
+            reason = public_page_reason(soup)
+            if reason:
+                from .fetcher import AccessRestricted
+                raise AccessRestricted(reason)
         if not hasattr(self, 'response_urls'):
             self.response_urls = {}
         if len(self.response_urls) >= 1000:
             self.response_urls.clear()
         self.response_urls[url] = final_url
+        if soup is not None:
+            self.remember_soup(url, soup)
         return raw
 
     async def preview_articles(self, rule):
@@ -156,6 +204,7 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
         preview.response_urls = {}
         preview.home_links = {}
         preview.metadata_pending = set()
+        preview.page_soups = {}
         articles = await preview.fetch(rule)
         return articles, preview.parsing_status.get(rule.get('id', rule['name']), {})
 
@@ -183,19 +232,24 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
             platforms = self.context.platform_manager.platform_insts
             official = any(p.meta().id == parts[0] and p.meta().name == 'qq_official' for p in platforms)
             if official and origin not in self.active_groups.values():
+                label = f'官方群（{parts[2]}） · {parts[0]}'
                 async with self.lock:
-                    label = f'官方群（{parts[2]}） · {parts[0]}'
                     self.group_choices[label] = origin
                     self.active_groups[label] = origin
-                    await self.refresh_groups()
+                    self.save()
+                self.sync_group_options()
+                # 补齐群列表要几秒到十几秒，放到后台，消息处理不必等它。
+                self.schedule_group_refresh()
         text = event.get_message_str().strip()
-        if not re.match(r"^/?学校通知(?:\s|$)", text):
+        # 只接受带子命令的写法；裸“学校通知”不再当成命令，避免误触发。
+        matched = re.match(r"^/?学校通知\s+(\S.*)$", text)
+        if not matched:
             return
         if not event.is_admin():
             return
         event.stop_event()
-        parts = re.sub(r"^/?学校通知", "", text, count=1).strip().split(maxsplit=1)
-        action = parts[0] if parts else "状态"
+        parts = matched.group(1).split(maxsplit=1)
+        action = parts[0]
         name = parts[1].strip() if len(parts) > 1 else ""
         async for result in self.command(event, action, name):
             yield result
@@ -230,15 +284,16 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
                             if f'{pid}:GroupMessage:{str(value).strip()}' != origin]
                     rule['targets'] = self.normalized_targets(rule['targets'])
                 self.config.save_config()
-                self.clean_pending()
-                self.save()
+                if self.clean_pending():
+                    self.save()
             yield event.plain_result(f"已为当前会话{action}：" + "、".join(r["name"] for r in selected))
         elif action == "检查":
             if not self.config.get("enabled", True):
                 yield event.plain_result("总开关已关闭，请先在配置页启用。")
                 return
-            await self.check()
-            yield event.plain_result(self.describe())
+            ran = await self.check()
+            prefix = '' if ran is not False else '上一轮检查仍在进行，以下是上次结果。\n\n'
+            yield event.plain_result(prefix + self.latest_digest())
         elif action == '测试':
             selected = [r for r in self.rules() if not name or r['name'] == name]
             targets = {target for rule in selected for target in self.targets(rule)}
@@ -272,6 +327,28 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
         else:
             yield event.plain_result(self.describe())
 
+    def latest_digest(self):
+        """检查指令的回报：保持紧凑的单行列表，每个栏目给最新一条。"""
+        lines = [f"学校通知：{'开启' if self.config.get('enabled', True) else '关闭'}，间隔{configured_interval(self.config)}秒"]
+        for rule in self.rules():
+            key = self.source_key(rule)
+            item = self.state.get('latest', {}).get(key)
+            status = self.status.get(key, '')
+            if item:
+                date = f"（{item['date']}）" if item.get('date') else ''
+                line = f"{rule['name']}：{item['title']}{date}"
+                if status.startswith('失败'):
+                    line += '（本次检查失败，以上为上次结果）'
+                lines.append(line)
+            elif status.startswith('失败'):
+                detail = re.fullmatch(r'失败\[([^\]]+)\]：(.*)', status, re.S)
+                category, message = (detail[1], detail[2]) if detail else ('', status)
+                lines.append(f"{rule['name']}：检查失败（{category}）：{message[:40]}")
+            else:
+                lines.append(f"{rule['name']}：尚未检查")
+        lines.append("管理员在目标群发送 学校通知 订阅 即可接收已启用订阅；学校通知 预览 可测试筛选。")
+        return '\n'.join(lines)
+
     def describe(self):
         lines = [f"学校通知：{'开启' if self.config.get('enabled', True) else '关闭'}，间隔{configured_interval(self.config)}秒"]
         for rule in self.rules():
@@ -287,7 +364,7 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
                     lines.append(f"最近成功：{success}；连续失败{metric.get('failures', 0)}次；耗时{metric.get('duration', 0)}秒")
             except ValueError as exc:
                 lines.append(f"{rule['name']}：配置错误：{exc}")
-        lines.append(f"待发送/重试：{len(self.state['pending'])}条\n管理员在目标群发送 学校通知 订阅 即可接收已启用订阅；学校通知 预览 可测试筛选。")
+        lines.append("管理员在目标群发送 学校通知 订阅 即可接收已启用订阅；学校通知 预览 可测试筛选。")
         baselines = len(self.state.get('baseline_sources', {}))
         if baselines:
             lines.append(f'升级历史建档：{baselines}个栏目，旧通知不补发')
