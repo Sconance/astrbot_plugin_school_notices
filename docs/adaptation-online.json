@@ -1,0 +1,4700 @@
+[
+  {
+    "school": "清华大学",
+    "column": "通知公告-清华大学人事处",
+    "url": "https://www.tsinghua.edu.cn/rsc/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "f9c518e0eeaebae82b675e560773376047ca8b2d828a7c174e1c00bc0205ab64",
+    "result": "list parsed",
+    "final_url": "https://www.tsinghua.edu.cn/rsc/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.ul-listl1"
+    },
+    "count": 9,
+    "dated": 9,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于2027年度面向应届毕业生公开招聘工作人员的通知",
+        "url": "https://www.tsinghua.edu.cn/rsc/info/1044/2032.htm",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "清华大学关于2024年春季学期高校教师资格认定工作的通知",
+        "url": "https://www.tsinghua.edu.cn/rsc/info/1044/1933.htm",
+        "date": "2024-04-17"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.359
+  },
+  {
+    "school": "中国人民大学",
+    "column": "通知公告_中国人民大学人事部",
+    "url": "https://hr.ruc.edu.cn/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "92342e5c476c51b9e5d899a896f790c3213169bf07760aee238355a569331d1b",
+    "result": "list parsed",
+    "final_url": "https://hr.ruc.edu.cn/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.newsList"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于开展2026年年终一次性困难补助和元旦、春节期间慰问患病教职工工作的通知",
+        "url": "https://hr.ruc.edu.cn/tzgg/cd3c935a734f45aa894d4e2b6a064ed6.htm",
+        "date": "2026-11-12"
+      }
+    ],
+    "last": [
+      {
+        "title": "2025年职称评审和岗位聘用专栏（教师以外人员）",
+        "url": "https://hr.ruc.edu.cn/tzgg/ac221d3ecd67401d8c31574721be714d.htm",
+        "date": "2025-06-19"
+      }
+    ],
+    "pagination_url": "https://hr.ruc.edu.cn/tzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.656
+  },
+  {
+    "school": "北京交通大学",
+    "column": "北京交通大学网信办·信息中心",
+    "url": "https://ic.bjtu.edu.cn/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "027c9578817c724512b9be72ca22c2ebbbd5491192907633df70b26b357809b2",
+    "result": "list parsed",
+    "final_url": "https://ic.bjtu.edu.cn/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.articleTitleContainer"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "智启科研与工程实践——MATLAB、生成式 AI 与 智能体 AI 专题讲座",
+        "url": "https://ic.bjtu.edu.cn/tzgg/bb1740fabe264d8c8d73662e818aa0c4.htm",
+        "date": "2026-11-27"
+      }
+    ],
+    "last": [
+      {
+        "title": "微软正版软件现场服务通知",
+        "url": "https://ic.bjtu.edu.cn/tzgg/184725.htm",
+        "date": "2019-06-24"
+      }
+    ],
+    "pagination_url": "https://ic.bjtu.edu.cn/tzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.844
+  },
+  {
+    "school": "北京工业大学",
+    "column": "通知公告-北京工业大学|Beijing University of Technology",
+    "url": "https://www.bjut.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "8a5d18718d3bed7a42be932dd406977a8cf4935e57910b1e1f0b4d06d6948648",
+    "result": "list parsed",
+    "final_url": "https://www.bjut.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.lst-d8"
+    },
+    "count": 6,
+    "dated": 6,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "北京工业大学实验室危险气体报警风机联动系统购置中标公告",
+        "url": "https://www.bjut.edu.cn/info/1119/9671.htm",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "北京工业大学游泳馆救生救护服务、救生员管理公开招标公告（二次）",
+        "url": "https://www.bjut.edu.cn/info/1119/9620.htm",
+        "date": "2026-11-10"
+      }
+    ],
+    "pagination_url": "https://www.bjut.edu.cn/tzgg/55.htm",
+    "pagination": "second page parsed",
+    "second_count": 6,
+    "second_new": 6,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.75
+  },
+  {
+    "school": "北京理工大学",
+    "column": "北京理工大学通知公告",
+    "url": "https://www.bit.edu.cn/tzgg17/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "3a078b39cebaf486e162bb7448cdcbeaeda26ec723cb2fb40137ecce80a5a3c9",
+    "result": "list parsed",
+    "final_url": "https://www.bit.edu.cn/tzgg17/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.con01"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "中关村校区家属区道路底层沥青摊铺施工断路通知",
+        "url": "https://www.bit.edu.cn/tzgg17/qttz/bd8a72b181464f72ab9e052539bc9695.htm",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "“国粹京剧走进北理工”专题艺术讲座",
+        "url": "https://www.bit.edu.cn/tzgg17/jzyg2/612b793642ec48438c1eb7798aa3a967.htm",
+        "date": "2025-12-10"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.343
+  },
+  {
+    "school": "北京航空航天大学",
+    "column": "通知公告-北航招生网",
+    "url": "https://zs.buaa.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "b4acdd2fdc1909b87dc6badcd6bbcc196f39eb23e9e7f4d36771f66760fa3b45",
+    "result": "list parsed",
+    "final_url": "https://zs.buaa.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.twostage_tzgg_list"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "北京航空航天大学2027年重庆市飞行技术专业招生初检安排（顺丰航空有限公司）",
+        "url": "https://zs.buaa.edu.cn/info/1047/3628.htm",
+        "date": "2026-11-18"
+      }
+    ],
+    "last": [
+      {
+        "title": "北京航空航天大学2026年招生章程",
+        "url": "https://zs.buaa.edu.cn/info/1047/3584.htm",
+        "date": "2026-05-31"
+      }
+    ],
+    "pagination_url": "https://zs.buaa.edu.cn/tzgg/1.htm",
+    "pagination": "second page parsed",
+    "second_count": 9,
+    "second_new": 9,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.641
+  },
+  {
+    "school": "北京大学",
+    "column": "通知公告 - 北京大学教务部",
+    "url": "https://dean.pku.edu.cn/web/notice.php?type=4&page=1",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "739c381e242a52afd1a634631aab041c9c22c6ecc2d802ee8d471e5982e7f4d2",
+    "result": "list parsed",
+    "final_url": "https://dean.pku.edu.cn/web/notice.php?type=4&page=1",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.notice_list"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026-2027学年秋季学期本科生课程自选合格制通知",
+        "url": "https://dean.pku.edu.cn/web/notice_details.php?id=769",
+        "date": "2026-10-21"
+      }
+    ],
+    "last": [
+      {
+        "title": "2025年暑期学校校内本科生选课通知",
+        "url": "https://dean.pku.edu.cn/web/notice_details.php?id=668",
+        "date": "2025-04-14"
+      }
+    ],
+    "pagination_url": "https://dean.pku.edu.cn/web/notice.php?type=4&page=2",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.75
+  },
+  {
+    "school": "北京科技大学",
+    "column": "研究生招生信息网",
+    "url": "https://yzxc.ustb.edu.cn/sssbkzn/sstzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "36fffad1e427dfad494fe3bb9c569da539650c364c30d469907c21a4d4106eb8",
+    "result": "list parsed",
+    "final_url": "https://yzxc.ustb.edu.cn/sssbkzn/sstzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "北京科技大学全国硕士研究生招生考试自命题信封拆封和条形码粘贴说明",
+        "url": "https://yzxc.ustb.edu.cn/sssbkzn/sstzgg/c7f1787839fd4dd9855fd7a7051da764.htm",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "北京科技大学2026年硕士研究生调剂工作通知",
+        "url": "https://yzxc.ustb.edu.cn/sssbkzn/sstzgg/89af98293cb1400ead70a10abd7692a9.htm",
+        "date": "2026-03-30"
+      }
+    ],
+    "pagination_url": "https://yzxc.ustb.edu.cn/sssbkzn/sstzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.703
+  },
+  {
+    "school": "北京邮电大学",
+    "column": "通知公告-北京邮电大学学生处",
+    "url": "https://xsc.bupt.edu.cn/xgdt/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "88abd3e1c35add428b3c4b1a756f1680dc83d49653e0d2717d35066b1a418057",
+    "result": "list parsed",
+    "final_url": "https://xsc.bupt.edu.cn/xgdt/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 8,
+    "dated": 8,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于开展第十三届“心理正能量 健康校园行”系列活动之“很高兴认识你”交友活动的通知",
+        "url": "https://xsc.bupt.edu.cn/info/1022/1844.htm",
+        "date": "2026-11-19"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于举办北京邮电大学2026年“沐光同行” 毕业光影秀活动的通知",
+        "url": "https://xsc.bupt.edu.cn/info/1022/1778.htm",
+        "date": "2026-06-21"
+      }
+    ],
+    "pagination_url": "https://xsc.bupt.edu.cn/xgdt/tzgg/7.htm",
+    "pagination": "second page parsed",
+    "second_count": 8,
+    "second_new": 8,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.64
+  },
+  {
+    "school": "中国农业大学",
+    "column": "",
+    "url": "https://jwc.cau.edu.cn/col/col41015/index.html",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "result": "failed",
+    "category": "permission",
+    "reason": "AccessRestricted: 该栏目跳向权限验证入口，已跳过；请使用无需验证的公开栏目",
+    "duration": 0.219
+  },
+  {
+    "school": "北京林业大学",
+    "column": "",
+    "url": "https://cos.bjfu.edu.cn/tzgg/index.html",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "result": "failed",
+    "category": "permission",
+    "reason": "AccessRestricted: 网站限制公开访问（HTTP 403）",
+    "duration": 0.375
+  },
+  {
+    "school": "北京师范大学",
+    "column": "北京师范大学教务部（研究生院）",
+    "url": "https://jwb.bnu.edu.cn/zyykc/tzggzyykc/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "e413b79bcdf1cea5b060be488e920b0e263f9a92a239b7896d9abca86d65e514",
+    "result": "list parsed",
+    "final_url": "https://jwb.bnu.edu.cn/zyykc/tzggzyykc/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 18,
+    "dated": 18,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "北京师范大学课程教学大纲管理办法",
+        "url": "https://jwb.bnu.edu.cn/zyykc/tzggzyykc/b749842a4d654d6589211734769d9a08.htm",
+        "date": "2023-12-11"
+      }
+    ],
+    "last": [
+      {
+        "title": "北京高校课程思政建设专家咨询委员会委员拟推荐人选公示",
+        "url": "https://jwb.bnu.edu.cn/zyykc/tzggzyykc/9c689b872ba041b69cebb823a9fc9a20.htm",
+        "date": "2025-05-16"
+      }
+    ],
+    "pagination_url": "https://jwb.bnu.edu.cn/zyykc/tzggzyykc/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.64
+  },
+  {
+    "school": "北京化工大学",
+    "column": "通知公告",
+    "url": "https://sem.buct.edu.cn/_s12/tzgg/list.psp",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "f4c1f679efd086b8d0c329f403c98854cf16323d4379e22390ed29cc1327ba8c",
+    "result": "list parsed",
+    "final_url": "https://sem.buct.edu.cn/_s12/tzgg/list.psp",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.news_list.list2"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "北京化工大学东校区科技大厦东配楼501-503教室改造工程成交公告",
+        "url": "https://sem.buct.edu.cn/2026/1204/c10392a225032/page.htm",
+        "date": "2026-12-03"
+      }
+    ],
+    "last": [
+      {
+        "title": "北京化工大学教职工因公临时出国（境）事前公示",
+        "url": "https://sem.buct.edu.cn/2026/0511/c10392a219219/page.htm",
+        "date": "2026-05-11"
+      }
+    ],
+    "pagination_url": "https://sem.buct.edu.cn/tzgg/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.454
+  },
+  {
+    "school": "北京中医药大学",
+    "column": "通知公告_北京中医药大学人事处",
+    "url": "https://rsc.bucm.edu.cn/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "c0a332ef144288d4e58174fb98dec7db3efd19ed10580369695fa32cd4a66266",
+    "result": "list parsed",
+    "final_url": "https://rsc.bucm.edu.cn/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.block-list.list-unstyled"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "北京中医药大学关于2026年博士后拟招收人员的公示（二）",
+        "url": "https://rsc.bucm.edu.cn/tzgg/3ccb3bbb40314b6f982f8d9bb57d1e27.htm",
+        "date": "2026-12-01"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于公布北京中医药大学教师师德失范监督举报方式的通告",
+        "url": "https://rsc.bucm.edu.cn/tzgg/a63c369e75d64da3aab137fa28160091.htm",
+        "date": "2022-12-25"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.797
+  },
+  {
+    "school": "北京外国语大学",
+    "column": "通知公告-留学生办公室",
+    "url": "https://lb.bfsu.edu.cn/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "5d51904ae9a861520e3f5e0b7f2eba99df17cc1c667ba92ea5e6a3a41d84c26e",
+    "result": "list parsed",
+    "final_url": "https://lb.bfsu.edu.cn/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.m-listb1"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026年秋季学期国际学生住宿申请线上办理通知",
+        "url": "https://lb.bfsu.edu.cn/info/2602/5611.htm",
+        "date": "2026-10-21"
+      }
+    ],
+    "last": [
+      {
+        "title": "国际学生（非学历生）申请延长学习办理流程",
+        "url": "https://lb.bfsu.edu.cn/info/2602/2391.htm",
+        "date": "2024-12-23"
+      }
+    ],
+    "pagination_url": "https://lb.bfsu.edu.cn/index/tzgg/6.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.625
+  },
+  {
+    "school": "中国传媒大学",
+    "column": "通知公告",
+    "url": "https://yz.cuc.edu.cn/8549/list1.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "2c969086e288b2b10c477d30ade098b6038c4e2b58d61696041b050b4825994f",
+    "result": "list parsed",
+    "final_url": "https://yz.cuc.edu.cn/8549/list1.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.news_list.list2"
+    },
+    "count": 13,
+    "dated": 13,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "中国传媒大学2027年博士学位研究生招生简章",
+        "url": "https://yz.cuc.edu.cn/2026/1130/c8549a276854/page.htm",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "中国传媒大学2027年推免预报名复试合格和备选合格人员名单公示",
+        "url": "https://yz.cuc.edu.cn/2026/0920/c8549a274044/page.htm",
+        "date": "2026-09-20"
+      }
+    ],
+    "pagination_url": "https://yz.cuc.edu.cn/8549/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 13,
+    "second_new": 13,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.578
+  },
+  {
+    "school": "中央财经大学",
+    "column": "通知公告-中央财经大学智慧校园建设中心",
+    "url": "https://zhxy.cufe.edu.cn/zxdt/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "36e63800cceea5f35b2a771d69f7e6c794c5e1235c9efc4a7be0ec82764257ca",
+    "result": "list parsed",
+    "final_url": "https://zhxy.cufe.edu.cn/zxdt/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 591,
+    "dated": 591,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于校园信息门户升级维护的通知",
+        "url": "https://zhxy.cufe.edu.cn/info/1027/4655.htm",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "校园网学生宿舍收费新增一限时包月档次",
+        "url": "https://zhxy.cufe.edu.cn/info/1027/1428.htm",
+        "date": "2007-03-13"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 2.234
+  },
+  {
+    "school": "对外经济贸易大学",
+    "column": "通知公告_对外经济贸易大学党委研究生工作部",
+    "url": "https://ygb.uibe.edu.cn/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "363268a4dd0ecc8675bafbd73edf7716d4e06e1391f2e3594db16ecd268c85ae",
+    "result": "list parsed",
+    "final_url": "https://ygb.uibe.edu.cn/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 19,
+    "dated": 19,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于2026级全日制研究生新生档案调转的预通知",
+        "url": "https://ygb.uibe.edu.cn/tzgg/a58eeb11bc61402ca0212e81eb114a79.htm",
+        "date": "2026-05-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于公开选拔对外经济贸易大学研究生会各部门学生骨干的通知",
+        "url": "https://ygb.uibe.edu.cn/tzgg/2e8d16d2cb984f4c9dfca9c44693d37a.htm",
+        "date": "2024-03-12"
+      }
+    ],
+    "pagination_url": "https://ygb.uibe.edu.cn/tzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 2,
+    "second_new": 2,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 2.172
+  },
+  {
+    "school": "北京体育大学",
+    "column": "北京体育大学研究生院（学位办公室、学科建设办公室）",
+    "url": "https://grs.bsu.edu.cn/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "e784371efd82ee8797b0d0e10318f56e7f70d74d13725c323f7a0ab469578aa7",
+    "result": "list parsed",
+    "final_url": "https://grs.bsu.edu.cn/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.m2ru1"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于举办香港理工大学与北京体育大学联合培养博士（双学位）项目招生宣讲会的通知",
+        "url": "https://grs.bsu.edu.cn/tzgg/b30312221dc74b2fa9f7534c4a9c3182.htm",
+        "date": "2026-11-19"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于2026年春季学期博士研究生学位资格考试报名工作的通知",
+        "url": "https://grs.bsu.edu.cn/tzgg/78c0106f27a64ca289db2b2c96143f21.htm",
+        "date": "2026-03-02"
+      }
+    ],
+    "pagination_url": "https://grs.bsu.edu.cn/tzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 2.141
+  },
+  {
+    "school": "中央音乐学院",
+    "column": "通知公告-中央音乐学院",
+    "url": "https://www.ccom.edu.cn/jgk/dzgljg/gjjlc_gatbgs/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "1e84fcfe68b81f8ebedeed69e23f45e3a6164f40df49cec594f663542bd7ef72",
+    "result": "list parsed",
+    "final_url": "https://www.ccom.edu.cn/jgk/dzgljg/gjjlc_gatbgs/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list35"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于我校附中党总支书记胡瑜同志等应邀赴澳门访问并参加文化交流活动回访情况的公示",
+        "url": "https://www.ccom.edu.cn/info/5531/272171.htm",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于作曲系主任郝维亚同志赴法国出席国际会议相关情况的公示",
+        "url": "https://www.ccom.edu.cn/info/5531/268121.htm",
+        "date": "2026-07-27"
+      }
+    ],
+    "pagination_url": "https://www.ccom.edu.cn/jgk/dzgljg/gjjlc_gatbgs/tzgg/15.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 2.0
+  },
+  {
+    "school": "中国政法大学",
+    "column": "",
+    "url": "https://jwc.cupl.edu.cn/",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "result": "failed",
+    "category": "permission",
+    "reason": "AccessRestricted: 网站限制公开访问（HTTP 403）",
+    "duration": 0.516
+  },
+  {
+    "school": "华北电力大学",
+    "column": "通知公告 华北电力大学研究生院",
+    "url": "https://yjsy.ncepu.edu.cn/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "364ac3d1d84fe1639decef52571d0862e07aa6ad382e9662d33138214e707058",
+    "result": "list parsed",
+    "final_url": "https://yjsy.ncepu.edu.cn/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "研究生系统登录途径说明",
+        "url": "https://yjsy.ncepu.edu.cn/tzgg/b5aa0eb49daf448abed48b2d1ed4083c.htm",
+        "date": "2023-06-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于开展2026届毕业研究生答辩现场督导的通知",
+        "url": "https://yjsy.ncepu.edu.cn/tzgg/dfe38b4e45cc4b66944672579dff9ad7.htm",
+        "date": "2026-05-13"
+      }
+    ],
+    "pagination_url": "https://yjsy.ncepu.edu.cn/tzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.562
+  },
+  {
+    "school": "中央民族大学",
+    "column": "通知公告 - 中央民族大学本科招生网",
+    "url": "https://zb.muc.edu.cn/content/zs/9a649c21-f0cf-11ee-a4af-00163e36a0b0.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "1ef7954fd08865e4a776946076b903d9fb6283810cf00787138bfe8ff97200e9",
+    "result": "list parsed",
+    "final_url": "https://zb.muc.edu.cn/content/zs/9a649c21-f0cf-11ee-a4af-00163e36a0b0.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "中央民族大学2027年艺术类本科专业招生录取方式公告",
+        "url": "https://zb.muc.edu.cn/content/zs/ysl/15724ff1-ae89-11f1-98a5-6c92bf4353bb.htm",
+        "date": "2026-09-14"
+      }
+    ],
+    "last": [
+      {
+        "title": "2026年中华人民共和国普通高等学校联合招收华侨港澳台学生简章",
+        "url": "https://zb.muc.edu.cn/content/zs/gaot/0a3b2060-1835-11f1-98a5-6c92bf4353bb.htm",
+        "date": "2026-03-05"
+      }
+    ],
+    "pagination_url": "https://zb.muc.edu.cn/content/zs/9a649c21-f0cf-11ee-a4af-00163e36a0b0.htm?page=2",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.812
+  },
+  {
+    "school": "南开大学",
+    "column": "通知公告",
+    "url": "https://jwc.nankai.edu.cn/tzgg/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "cfe6d78d441ebca2b11b46e2d8559eb89abea4a3d042338be78282e79143d177",
+    "result": "list parsed",
+    "final_url": "https://jwc.nankai.edu.cn/tzgg/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.page-con-list-news"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于做好2026-2027学年第一学期期末考试工作的通知",
+        "url": "https://jwc.nankai.edu.cn/2026/1208/c35436a608546/page.htm",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于开展2026年秋季学期本科生毕业及学位申请工作的通知",
+        "url": "https://jwc.nankai.edu.cn/2026/1117/c35436a606904/page.htm",
+        "date": "2026-11-17"
+      }
+    ],
+    "pagination_url": "https://jwc.nankai.edu.cn/tzgg/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.594
+  },
+  {
+    "school": "中国地质大学（北京）",
+    "column": "党委学生工作部",
+    "url": "https://bm.cugb.edu.cn/xgb/tzgg/index_5.shtml",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "fec51908748f8b52a6c9186589420b08aa73c57a8086ff1e0ba2185b84ef9c63",
+    "result": "list parsed",
+    "final_url": "https://bm.cugb.edu.cn/xgb/tzgg/index_5.shtml",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul#list_container"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026年9月发放资助金情况的说明",
+        "url": "https://bm.cugb.edu.cn/xgb/c/2026-09-20/857754.shtml",
+        "date": "2026-09-20"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于发布《中国地质大学（北京）学生手册2026》的通知",
+        "url": "https://bm.cugb.edu.cn/xgb/c/2026-09-01/856234.shtml",
+        "date": "2026-09-01"
+      }
+    ],
+    "pagination_url": "https://bm.cugb.edu.cn/xgb/tzgg/index_6.shtml",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.125
+  },
+  {
+    "school": "中国石油大学（北京）",
+    "column": "中国石油大学（北京）本科生院",
+    "url": "https://www.cup.edu.cn/jwc/bzrjxyds/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "655a637ea3694f39aff3fc1ce9aa08e36572136d6efb2cd266f2d3e3211b247c",
+    "result": "list parsed",
+    "final_url": "https://www.cup.edu.cn/jwc/bzrjxyds/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.newsList03"
+    },
+    "count": 4,
+    "dated": 4,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于疫情防控期间加强班主任及学业导师指导工作的通知",
+        "url": "https://www.cup.edu.cn/jwc/bzrjxyds/tzgg/9e37597face546f1b85347e4167281fb.htm",
+        "date": "2022-11-09"
+      }
+    ],
+    "last": [
+      {
+        "title": "疫情防控期间活动开展要求",
+        "url": "https://www.cup.edu.cn/jwc/bzrjxyds/tzgg/ea0301f2d812491e9c47f3df5787ace7.htm",
+        "date": "2022-05-20"
+      }
+    ],
+    "pagination_url": "https://www.cup.edu.cn/jwc/bzrjxyds/tzgg/index1.htm",
+    "pagination": "failed",
+    "pagination_error": "ClientResponseError: 404, message='Not Found', url='https://www.cup.edu.cn/jwc/bzrjxyds/tzgg/index1.htm'",
+    "reason": "",
+    "duration": 1.437
+  },
+  {
+    "school": "天津大学",
+    "column": "通知公告-计算机科学与技术学院",
+    "url": "https://cs.tju.edu.cn/xwgg/notices.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "7242ad31de021fc76fbee6e827fba6f8fd207a48a5530767af7377a9a68d68ed",
+    "result": "list parsed",
+    "final_url": "https://cs.tju.edu.cn/xwgg/notices.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.article-list"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "招聘公告｜天津大学计算机科学与技术学院诚聘海内外优秀人才",
+        "url": "https://cs.tju.edu.cn/info/1171/1501.htm",
+        "date": "2025-11-17"
+      }
+    ],
+    "last": [
+      {
+        "title": "天津大学计算机科学与技术学院2027年推荐优秀应届本科毕业生免试攻读硕士学位研究生和直接攻读博士学位研究生招生录取工作办法",
+        "url": "https://cs.tju.edu.cn/info/1171/6261.htm",
+        "date": "2026-09-11"
+      }
+    ],
+    "pagination_url": "https://cs.tju.edu.cn/xwgg/notices/3.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.734
+  },
+  {
+    "school": "天津医科大学",
+    "column": "最新",
+    "url": "https://www.tmu.edu.cn/134/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "04ea674db47658f8e143dc6cbccb86c622c368a9a969517f22de12b1db6d8da9",
+    "result": "list parsed",
+    "final_url": "https://www.tmu.edu.cn/134/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w6"
+    },
+    "count": 7,
+    "dated": 7,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "天津医科大学科级管理岗位竞聘上岗实施方案",
+        "url": "https://www.tmu.edu.cn/2026/1104/c135a90798/page.htm",
+        "date": "2026-11-05"
+      }
+    ],
+    "last": [
+      {
+        "title": "2024年度天津医科大学文化传承研究中心第三批专项课题 申报通知",
+        "url": "https://www.tmu.edu.cn/2024/0423/c135a71536/page.htm",
+        "date": "2024-04-23"
+      }
+    ],
+    "pagination_url": "https://www.tmu.edu.cn/134/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 12,
+    "second_new": 12,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.688
+  },
+  {
+    "school": "河北工业大学",
+    "column": "河北工业大学",
+    "url": "https://www.hebut.edu.cn/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "82e90b255dab5af3072c35fdc73b53177aa73775a4af94869bf919cc1864dd60",
+    "result": "list parsed",
+    "final_url": "https://www.hebut.edu.cn/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.gp-list04.gp-avg-sm-3"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "河北工业大学2025年度中外合作办学项目办学报告公示",
+        "url": "https://www.hebut.edu.cn/tzgg/b79af83387da47cfaefdba022d6bb368.htm",
+        "date": "2026-10-11"
+      }
+    ],
+    "last": [
+      {
+        "title": "第十五届“挑战杯”中国大学生创业计划竞赛我校学生参加外校拟推荐项目公示",
+        "url": "https://www.hebut.edu.cn/tzgg/f2785c3a8ca74f94878508b3f3571727.htm",
+        "date": "2026-04-29"
+      }
+    ],
+    "pagination_url": "https://www.hebut.edu.cn/tzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.719
+  },
+  {
+    "school": "太原理工大学",
+    "column": "通知公告-太原理工大学教务部",
+    "url": "https://jwc.tyut.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "c1306c408d0631864c38bf31fd84670b54fd5e407ab48f944f3e2ff72b882051",
+    "result": "list parsed",
+    "final_url": "https://jwc.tyut.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.txt-list"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于2027届毕业生图像信息采集的通知",
+        "url": "https://jwc.tyut.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbtreeid=1057&wbnewsid=16915",
+        "date": "2026-12-04"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于公布2026届本科毕业生特优毕业设计（论文）评选结果的通知",
+        "url": "https://jwc.tyut.edu.cn/info/1057/16695.htm",
+        "date": "2026-09-14"
+      }
+    ],
+    "pagination_url": "https://jwc.tyut.edu.cn/tzgg/53.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.719
+  },
+  {
+    "school": "大连理工大学",
+    "column": "通知公告-学生处",
+    "url": "https://xsc.dlut.edu.cn/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "78e0e5bd6c722411721b3dcc3cf811afff2117c0887776f4ab0fd7df53ebcf4c",
+    "result": "list parsed",
+    "final_url": "https://xsc.dlut.edu.cn/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 13,
+    "dated": 13,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "大连理工大学2026年专职辅导员招聘初试通过人员名单及复试（线上面试环节）公告",
+        "url": "https://xsc.dlut.edu.cn/info/1042/7162.htm",
+        "date": "2026-11-25"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于遴选大连理工大学2023年学位服内搭白衬衫、毕业纪念品、优秀毕业生奖品等文创产品合作单位的通知",
+        "url": "https://xsc.dlut.edu.cn/info/1042/2682.htm",
+        "date": "2023-04-27"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.437
+  },
+  {
+    "school": "内蒙古大学",
+    "column": "通知公告、公示-内蒙古大学教务处",
+    "url": "https://uaa.imu.edu.cn/tzgg_gs1.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "2c5bafc6a12eb4b6fb0f3b9ec022e0bd240dca742b84bb22aab177338c5fe7cd",
+    "result": "list parsed",
+    "final_url": "https://uaa.imu.edu.cn/tzgg_gs1.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于对2026年拟获本科生云亭奖学金及稻盛京瓷西部开发奖学金学生名单进行公示的公告",
+        "url": "https://uaa.imu.edu.cn/info/1031/2866.htm",
+        "date": "2026-11-12"
+      }
+    ],
+    "last": [
+      {
+        "title": "内蒙古大学2026年春季学期在线“四史类思政课”模块课程学习流程及注意事项",
+        "url": "https://uaa.imu.edu.cn/info/1031/2554.htm",
+        "date": "2026-03-27"
+      }
+    ],
+    "pagination_url": "https://uaa.imu.edu.cn/tzgg_gs1/1.htm",
+    "pagination": "second page parsed",
+    "second_count": 3,
+    "second_new": 3,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.625
+  },
+  {
+    "school": "辽宁大学",
+    "column": "通知公告-辽宁大学 学生工作处",
+    "url": "https://xsc.lnu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "e3d6b760d6ea8599d8a3c9d213e13e33f26ef1546382768c36dcd8ea0b173200",
+    "result": "list parsed",
+    "final_url": "https://xsc.lnu.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 9,
+    "dated": 9,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "新学期返校温馨提示",
+        "url": "https://xsc.lnu.edu.cn/info/14169/70104.htm",
+        "date": "2026-02-28"
+      }
+    ],
+    "last": [
+      {
+        "title": "勠力同心，打赢新型冠状病毒感染的肺炎疫情防控阻击战 ——致全校师生的倡议书",
+        "url": "https://xsc.lnu.edu.cn/info/14169/70071.htm",
+        "date": "2020-01-29"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 1.641
+  },
+  {
+    "school": "吉林大学",
+    "column": "通知公告-吉林大学本科生院",
+    "url": "https://jwc.jlu.edu.cn/zxzx/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "0465db08c7fb86e0494d62a2b42800c1718e58c76d73db73a3128982a2775cae",
+    "result": "list parsed",
+    "final_url": "https://jwc.jlu.edu.cn/zxzx/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于万相成等101名同学拟调整专业的公示",
+        "url": "https://jwc.jlu.edu.cn/info/1050/12735.htm",
+        "date": "2026-10-20"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于2024年吉林大学退役学生参加“专升本”免试的公示",
+        "url": "https://jwc.jlu.edu.cn/info/1050/11774.htm",
+        "date": "2024-03-11"
+      }
+    ],
+    "pagination_url": "https://jwc.jlu.edu.cn/zxzx/tzgg/32.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.718
+  },
+  {
+    "school": "东北大学",
+    "column": "通知公告",
+    "url": "https://xsc.neu.edu.cn/9288/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "727777fb6513490a4a11c30feb4fbd442a1e2b1244cd54b91afac1d0577ab5f2",
+    "result": "list parsed",
+    "final_url": "https://xsc.neu.edu.cn/9288/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.news_list.list2"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "公示",
+        "url": "https://xsc.neu.edu.cn/2026/1207/c9288a484145/page.htm",
+        "date": "2026-12-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "公示",
+        "url": "https://xsc.neu.edu.cn/2025/1209/c9288a299824/page.htm",
+        "date": "2025-12-09"
+      }
+    ],
+    "pagination_url": "https://xsc.neu.edu.cn/9288/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.829
+  },
+  {
+    "school": "大连海事大学",
+    "column": "通知公告-大连海事大学教务处网站",
+    "url": "https://jwc.dlmu.edu.cn/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "e527b36ca0589731d5393ff4afbb2d245a852f1f7a50cbadc7cc0ce5fd20ceb0",
+    "result": "list parsed",
+    "final_url": "https://jwc.dlmu.edu.cn/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.list"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于大连海事大学2025版本科课程教学大纲及课程简介网上查阅的通知",
+        "url": "https://jwc.dlmu.edu.cn/info/1077/7163.htm",
+        "date": "2026-11-13"
+      }
+    ],
+    "last": [
+      {
+        "title": "交通运输部海事局关于应用船员类电子证照的通告",
+        "url": "https://jwc.dlmu.edu.cn/info/1077/6733.htm",
+        "date": "2025-07-31"
+      }
+    ],
+    "pagination_url": "https://jwc.dlmu.edu.cn/index/tzgg/21.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.078
+  },
+  {
+    "school": "延边大学",
+    "column": "通知公告-延边大学",
+    "url": "https://www.ybu.edu.cn/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "f84a34d5379b8cb59115a177b3373afd6c82725688ffa3022946c8928ff05520",
+    "result": "list parsed",
+    "final_url": "https://www.ybu.edu.cn/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div"
+    },
+    "count": 8,
+    "dated": 5,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026年延边大学公开招聘第二批拟聘用人员公示",
+        "url": "https://www.ybu.edu.cn/info/1019/7751.htm",
+        "date": ""
+      }
+    ],
+    "last": [
+      {
+        "title": "延边大学2026年公开招聘博士人才公告（1号）成绩递补公示",
+        "url": "https://www.ybu.edu.cn/info/1019/7592.htm",
+        "date": "2026-07-10"
+      }
+    ],
+    "pagination_url": "https://www.ybu.edu.cn/index/tzgg/37.htm",
+    "pagination": "second page parsed",
+    "second_count": 8,
+    "second_new": 8,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.75
+  },
+  {
+    "school": "东北师范大学",
+    "column": "通知公告-东北师范大学",
+    "url": "https://www.nenu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "628afce020523846b62e8a362ccdd216f7360bf46e8a39ba94589ad837529c79",
+    "result": "list parsed",
+    "final_url": "https://www.nenu.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list41.flex"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于召开中国高等教育学会教师教育分会2026年学术年会的通知",
+        "url": "https://www.nenu.edu.cn/info/4871/289511.htm",
+        "date": "2026-10-19"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于因电力改造导致校园网络及信息服务中断的通知",
+        "url": "https://www.nenu.edu.cn/info/4871/279461.htm",
+        "date": "2025-08-21"
+      }
+    ],
+    "pagination_url": "https://www.nenu.edu.cn/tzgg/92.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.797
+  },
+  {
+    "school": "中国矿业大学（北京）",
+    "column": "通知公告-中国矿业大学（北京）",
+    "url": "https://www.cumtb.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "result": "failed",
+    "category": "network",
+    "reason": "ClientConnectorDNSError: Cannot connect to host www.cumtb.edu.cn:443 ssl:default [getaddrinfo failed]",
+    "duration": 5.641
+  },
+  {
+    "school": "哈尔滨工业大学",
+    "column": "通知公告",
+    "url": "https://hitgs.hit.edu.cn/tzgg/list1.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "a292f00cb98446b8212800511983290405543db79b2e03b1d13d471751cfb0e5",
+    "result": "list parsed",
+    "final_url": "https://hitgs.hit.edu.cn/tzgg/list1.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.news_list.list2"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026年秋季学期第二批研究生课堂教学准入结果",
+        "url": "https://hitgs.hit.edu.cn/2026/1204/c17343a408816/page.htm",
+        "date": "2026-12-04"
+      }
+    ],
+    "last": [
+      {
+        "title": "哈尔滨工业大学首批铸牢中华民族共同体意识教育示范课程培育项目及典型案例评选结果公示",
+        "url": "https://hitgs.hit.edu.cn/2026/1113/c17343a407820/page.htm",
+        "date": "2026-11-13"
+      }
+    ],
+    "pagination_url": "https://hitgs.hit.edu.cn/tzgg/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.984
+  },
+  {
+    "school": "东北林业大学",
+    "column": "通知公告-东北林业大学研究生院",
+    "url": "https://gra.nefu.edu.cn/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "89e675c5de44119fa4923dec498ca6aa54ea7abe6fef33961bccb808b2b1b36b",
+    "result": "list parsed",
+    "final_url": "https://gra.nefu.edu.cn/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list-ul.dh"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于“火炬”博士生工作团拟资助名单的公示",
+        "url": "https://gra.nefu.edu.cn/info/1116/4176.htm",
+        "date": "2026-12-05"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于申报2027年国家留学基金委与加拿大圭尔夫大学合作奖学金项目人员的公示",
+        "url": "https://gra.nefu.edu.cn/info/1116/3906.htm",
+        "date": "2026-09-21"
+      }
+    ],
+    "pagination_url": "https://gra.nefu.edu.cn/index/tzgg/28.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.641
+  },
+  {
+    "school": "东北农业大学",
+    "column": "通知公告-东北农业大学",
+    "url": "https://www.neau.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "a09de9307259bd4e1d747d406e9a27f0f50f7ee26766d3b7a2f04f0e81010f0b",
+    "result": "list parsed",
+    "final_url": "https://www.neau.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "东北农业大学2026年人才公开招聘（第二批）化学与分子工程学院面试成绩公示",
+        "url": "https://www.neau.edu.cn/info/1039/39093.htm",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "​ 图书馆关于发布收录引用周报（2026年第49期总第465期）的通知",
+        "url": "https://www.neau.edu.cn/info/1039/39061.htm",
+        "date": "2026-12-07"
+      }
+    ],
+    "pagination_url": "https://www.neau.edu.cn/tzgg/495.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.734
+  },
+  {
+    "school": "哈尔滨工程大学",
+    "column": "公告 & NOTICE",
+    "url": "https://notice.hrbeu.edu.cn/5546/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "2c250f5f73429b057fad7c84c3b9e8cc81ffee1ae5e596a41c3dd4a8a63e6462",
+    "result": "list parsed",
+    "final_url": "https://notice.hrbeu.edu.cn/5546/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.column-news-box"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于哈尔滨工程大学文创产品独家经营授权的公告",
+        "url": "https://notice.hrbeu.edu.cn/2026/1209/c5546a354493/page.htm",
+        "date": "2026-12-09"
+      }
+    ],
+    "last": [
+      {
+        "title": "数学科学学院工科数学教研部党支部开展“2019考研公共数学答疑日”活动的通知",
+        "url": "https://notice.hrbeu.edu.cn/2019/1019/c5546a241099/page.htm",
+        "date": "2019-10-19"
+      }
+    ],
+    "pagination_url": "https://notice.hrbeu.edu.cn/5546/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.797
+  },
+  {
+    "school": "复旦大学",
+    "column": "通知公告",
+    "url": "https://xxb.fudan.edu.cn/tzgg/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "d85d1bbc15d189aef5ecec8b17f91f3959cdc13be4d634d622047ec5da5d30af",
+    "result": "list parsed",
+    "final_url": "https://xxb.fudan.edu.cn/tzgg/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.news_list.list2"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于接收学校信息系统安全漏洞报告的通知",
+        "url": "https://xxb.fudan.edu.cn/0d/c4/c33383a789956/page.htm",
+        "date": "2026-09-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "复旦大学数据综合统计分析与展示平台停机公告",
+        "url": "https://xxb.fudan.edu.cn/2c/b9/c33383a797881/page.htm",
+        "date": "2026-11-02"
+      }
+    ],
+    "pagination_url": "https://xxb.fudan.edu.cn/tzgg/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.61
+  },
+  {
+    "school": "上海交通大学",
+    "column": "通知公告_上海交通大学中文主页",
+    "url": "https://www.sjtu.edu.cn/tg/index_3.html",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "1bc57f2284a67ee206d3577e6d632b4884bcb8bdf83c851d5d7acd0e8eac5163",
+    "result": "list parsed",
+    "final_url": "https://www.sjtu.edu.cn/tg/index_3.html",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.uli14.nowrapli"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于组织全校教职工人工智能素养提升专题培训暨“AI素养大讲堂”第二讲的通知",
+        "url": "https://www.sjtu.edu.cn/tg/20261015/226663.html",
+        "date": "2026-10-15"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于举办2026年“交·创”上海交通大学首届全球高层次博士生学术论坛的通知",
+        "url": "https://www.sjtu.edu.cn/tg/20260909/225741.html",
+        "date": "2026-09-09"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.406
+  },
+  {
+    "school": "同济大学",
+    "column": "通知公告-同济大学党委学生工作部",
+    "url": "https://student.tongji.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "23bde98ffe75206930d34560f7df6ad235e975f9b5930540cea69b80ae01122c",
+    "result": "list parsed",
+    "final_url": "https://student.tongji.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.lb815"
+    },
+    "count": 5,
+    "dated": 5,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于开展2026—2027学年新鸿基地产郭氏基金同济大学助学金评选的通知",
+        "url": "https://student.tongji.edu.cn/info/1862/2293.htm",
+        "date": "2026-10-29"
+      }
+    ],
+    "last": [
+      {
+        "title": "2026年度同济大学学生思政工作研究项目立项公示",
+        "url": "https://student.tongji.edu.cn/info/1862/2245.htm",
+        "date": "2026-06-22"
+      }
+    ],
+    "pagination_url": "https://student.tongji.edu.cn/tzgg/114.htm",
+    "pagination": "second page parsed",
+    "second_count": 5,
+    "second_new": 5,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.609
+  },
+  {
+    "school": "华东理工大学",
+    "column": "通知公告",
+    "url": "https://www.ecust.edu.cn/p743c740/list1.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "ceea9703c137a1840b5b7e128d0ab7f3ae5364226576df80b11151abf95e268e",
+    "result": "list parsed",
+    "final_url": "https://www.ecust.edu.cn/p743c740/list1.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.cols_list.clearfix"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "中层干部任前公示",
+        "url": "https://www.ecust.edu.cn/2026/1109/c740a204838/page.htm",
+        "date": "2026-11-09"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于奉贤校区部分区域停电调整的通知",
+        "url": "https://www.ecust.edu.cn/2026/0915/c740a203228/page.htm",
+        "date": "2026-09-15"
+      }
+    ],
+    "pagination_url": "https://www.ecust.edu.cn/p743c740/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.672
+  },
+  {
+    "school": "华东师范大学",
+    "column": "通知公告-华东师范大学",
+    "url": "https://www.ecnu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "f0e384df9e6f6e3389d062f17228e2dbd59a88230c5b22b2f62ad7971804db6d",
+    "result": "list parsed",
+    "final_url": "https://www.ecnu.edu.cn/tzgg.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.tg-content"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于组织参加“奋进中国式现代化新征程”2026年上海市微宣讲宣传展示活动的通知",
+        "url": "https://www.ecnu.edu.cn/info/1183/73893.htm",
+        "date": "2026-11-30"
+      }
+    ],
+    "last": [
+      {
+        "title": "【本科生交流】关于国家留学基金委2027年加拿大阿尔伯塔大学本科生实习合作奖学金项目的申报通知",
+        "url": "http://www.jiaoliu.ecnu.edu.cn/29/e3/c11184a797155/page.htm",
+        "date": "2026-11-27"
+      }
+    ],
+    "pagination_url": "https://www.ecnu.edu.cn/tzgg/209.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.5
+  },
+  {
+    "school": "东华大学",
+    "column": "通知公告",
+    "url": "https://news.dhu.edu.cn/_t317/6411/listm1.psp",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "8f46ee0d321c0fbd1264b58f24613ce96beb267957e6bce394e6f2013223a9da",
+    "result": "list parsed",
+    "final_url": "https://news.dhu.edu.cn/_t317/6411/listm1.psp",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w9"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "东华大学关于预约开展党的二十届五中全会精神宣讲工作的通知",
+        "url": "https://news.dhu.edu.cn/_t317/2026/1116/c6411a427754/pagem.htm",
+        "date": "2026-11-16"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于组织申报语言科技相关研究选题的通知",
+        "url": "https://news.dhu.edu.cn/_t317/2026/1109/c6411a427709/pagem.htm",
+        "date": "2026-11-09"
+      }
+    ],
+    "pagination_url": "https://news.dhu.edu.cn/_t317/6411/listm2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.954
+  },
+  {
+    "school": "上海财经大学",
+    "column": "通知公告|综合服务 - 上海财经大学研究生院",
+    "url": "https://gs.sufe.edu.cn/Home/List/86",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "bccb7d451755aec910bf018090429007db345dd2d736ffcc45fff4f0e5691ee5",
+    "result": "list parsed",
+    "final_url": "https://gs.sufe.edu.cn/Home/List/86",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.col-lg-8"
+    },
+    "count": 6,
+    "dated": 4,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026年研究生院暑期对外服务时间通告",
+        "url": "https://gs.sufe.edu.cn/Home/Detail/8024",
+        "date": "2026-07-10"
+      }
+    ],
+    "last": [
+      {
+        "title": "2022年同等学力人员申请硕士学位全国统一考试上海财经大学考点考前提醒",
+        "url": "https://gs.sufe.edu.cn/Home/Detail/7196",
+        "date": ""
+      }
+    ],
+    "pagination_url": "https://gs.sufe.edu.cn/Home/List/86?page=2",
+    "pagination": "second page parsed",
+    "second_count": 6,
+    "second_new": 6,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.781
+  },
+  {
+    "school": "上海大学",
+    "column": "通知公告-上海大学迎新网站",
+    "url": "https://yingxin.shu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "eec84f0e9183a6d84197ae1dcec46c5f02a0641f97152f49eff7a6631c15a034",
+    "result": "list parsed",
+    "final_url": "https://yingxin.shu.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 21,
+    "dated": 21,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于在企业微信中使用邮件功能的说明",
+        "url": "https://newits.shu.edu.cn/info/1095/6412.htm",
+        "date": "2026-09-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "2026购置床上用品征询通知",
+        "url": "https://yingxin.shu.edu.cn/info/1008/2395.htm",
+        "date": "2026-07-23"
+      }
+    ],
+    "pagination_url": "https://yingxin.shu.edu.cn/tzgg/1.htm",
+    "pagination": "second page parsed",
+    "second_count": 5,
+    "second_new": 5,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.547
+  },
+  {
+    "school": "南京大学",
+    "column": "通知公告-南京大学党委宣传部",
+    "url": "https://xcb.nju.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "4cfb5f4b70a8237a5c2eca92c5c3b9c1d0400bddd48e56be078e271963f07122",
+    "result": "list parsed",
+    "final_url": "https://xcb.nju.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.flex"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于公开选拔2026-2027学年秋季学期 南京大学融媒平台学生团队成员的通知",
+        "url": "https://xcb.nju.edu.cn/info/1012/24331.htm",
+        "date": "2026-09-05"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于公开选拔2024-2025学年春季学期南京大学融媒平台学生团队成员的通知",
+        "url": "https://xcb.nju.edu.cn/info/1012/12511.htm",
+        "date": "2025-02-18"
+      }
+    ],
+    "pagination_url": "https://xcb.nju.edu.cn/tzgg/2.htm",
+    "pagination": "second page parsed",
+    "second_count": 9,
+    "second_new": 9,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.609
+  },
+  {
+    "school": "苏州大学",
+    "column": "通知公告",
+    "url": "https://xsc.suda.edu.cn/5665/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "c45e37ff2f32e270c14e2b35f40df243e0130a8c16a11297f86d54b2d69cf6ae",
+    "result": "list parsed",
+    "final_url": "https://xsc.suda.edu.cn/5665/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026年度“海棠花红”励志奖学金拟获奖名单公示",
+        "url": "https://xsc.suda.edu.cn/1b/6d/c5665a727917/page.htm",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于开展第五十期（2026年第五期）辅导员沙龙的通知",
+        "url": "https://xsc.suda.edu.cn/0c/65/c5665a724069/page.htm",
+        "date": "2026-11-12"
+      }
+    ],
+    "pagination_url": "https://xsc.suda.edu.cn/5665/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.594
+  },
+  {
+    "school": "南京航空航天大学",
+    "column": "通知公告",
+    "url": "https://office.nuaa.edu.cn/3426/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "5038d4959027dc443423f2a1c8b9ea9251d835398748411b37a04da3310c83ee",
+    "result": "list parsed",
+    "final_url": "https://office.nuaa.edu.cn/3426/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w5"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "​关于2026年暑期放假的通知",
+        "url": "https://office.nuaa.edu.cn/2026/0725/c3426a406262/page.htm",
+        "date": "2026-07-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于进一步规范学校合同管理的通知",
+        "url": "https://office.nuaa.edu.cn/2024/1104/c3426a357476/page.htm",
+        "date": "2024-11-04"
+      }
+    ],
+    "pagination_url": "https://office.nuaa.edu.cn/3426/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.765
+  },
+  {
+    "school": "南京理工大学",
+    "column": "通知公告",
+    "url": "https://zj.njust.edu.cn/dyjl/8107/listm.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "4dd972438eaa7b4a98587c711f4601f537c72ffe8b3a5b46393df90c79d65a40",
+    "result": "list parsed",
+    "final_url": "https://zj.njust.edu.cn/dyjl/8107/listm.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w24"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于我校“鲲鹏班（高质量人才培养）”项目选拔2026级学生的通知",
+        "url": "https://zj.njust.edu.cn/dyjl/2026/1015/c8107a113810/pagem.htm",
+        "date": "2026-10-14"
+      }
+    ],
+    "last": [
+      {
+        "title": "夜校充电·银龄学堂丨紫金学习中心2025春季课程火热报名中！",
+        "url": "https://zj.njust.edu.cn/dyjl/2025/0327/c8107a111913/pagem.htm",
+        "date": "2025-03-20"
+      }
+    ],
+    "pagination_url": "https://zj.njust.edu.cn/dyjl/8107/listm2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.641
+  },
+  {
+    "school": "上海外国语大学",
+    "column": "通知公告—学生专栏",
+    "url": "https://infadm.shisu.edu.cn/_s107/6353/list1.psp",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "f1ec9844de9e4afd75d27478cb9b50ce39ad8f0be51744991c838f4dc788d52a",
+    "result": "list parsed",
+    "final_url": "https://infadm.shisu.edu.cn/_s107/6353/list1.psp",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w9"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于2027年放假安排的通知",
+        "url": "https://infadm.shisu.edu.cn/_s107/44/27/c6353a214055/page.psp",
+        "date": "2026-11-30"
+      }
+    ],
+    "last": [
+      {
+        "title": "上海外国语大学关于2026年普通话水平测试的通知",
+        "url": "https://infadm.shisu.edu.cn/_s107/3a/73/c6353a211571/page.psp",
+        "date": "2026-09-24"
+      }
+    ],
+    "pagination_url": "https://infadm.shisu.edu.cn/_s107/6353/list2.psp",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 3.516
+  },
+  {
+    "school": "中国矿业大学",
+    "column": "通知公告-中国矿业大学研究生院",
+    "url": "https://gs.cumt.edu.cn/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "47c4fb2d2e7a367113a2f0e3cf45ba72fc5baaf523cbe8418eb93e6c9366d3e5",
+    "result": "list parsed",
+    "final_url": "https://gs.cumt.edu.cn/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list.cleafix"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于遴选2027年全国硕士研究生入学考试监考人员的通知",
+        "url": "https://gs.cumt.edu.cn/info/1055/4528.htm",
+        "date": "2026-12-03"
+      }
+    ],
+    "last": [
+      {
+        "title": "2026年中煤科工集团常州研究院实践项目招收研究生通知",
+        "url": "https://gs.cumt.edu.cn/info/1055/4289.htm",
+        "date": "2026-06-10"
+      }
+    ],
+    "pagination_url": "https://gs.cumt.edu.cn/index/tzgg/4.htm",
+    "pagination": "second page parsed",
+    "second_count": 8,
+    "second_new": 8,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.235
+  },
+  {
+    "school": "江南大学",
+    "column": "通知公告-江南大学新闻网",
+    "url": "https://news.jiangnan.edu.cn/xx/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "161cbeb0327d06a0b35adb88eeb191a4f6a4b659e59ee620de2dbb64e33d1957",
+    "result": "list parsed",
+    "final_url": "https://news.jiangnan.edu.cn/xx/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "文化对谈《研究有意思》第十三期：我在图书馆修古籍——张舒老师谈修书的手艺与日常",
+        "url": "https://news.jiangnan.edu.cn/info/1132/111803.htm",
+        "date": "2026-11-30"
+      }
+    ],
+    "last": [
+      {
+        "title": "会议预告|2026“设计·多维共生：破界”国际会议",
+        "url": "https://news.jiangnan.edu.cn/info/1132/110674.htm",
+        "date": "2026-10-15"
+      }
+    ],
+    "pagination_url": "https://news.jiangnan.edu.cn/xx/tzgg/42.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.25
+  },
+  {
+    "school": "东南大学",
+    "column": "通知公告",
+    "url": "https://me.seu.edu.cn/p69119c1382/listm1.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "af497a41501e746e2fcf78c439874131f1143b3d6e2020069bf643c8e47f821a",
+    "result": "list parsed",
+    "final_url": "https://me.seu.edu.cn/p69119c1382/listm1.psp",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w24"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于开展 2026-2027 学年家庭经济困难研究生寒假返乡路费补助工作的通知",
+        "url": "https://me.seu.edu.cn/2025/1206/c1382a593785/pagem.htm",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "【本】关于开展2027年寒假江苏大学生赴海外文化交流活动的通知",
+        "url": "https://me.seu.edu.cn/2026/1012/c1382a585793/pagem.htm",
+        "date": "2026-10-12"
+      }
+    ],
+    "pagination_url": "https://me.seu.edu.cn/p69119c1382/listm2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 2.937
+  },
+  {
+    "school": "南京师范大学",
+    "column": "",
+    "url": "https://www.nnu.edu.cn/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "result": "failed",
+    "category": "permission",
+    "reason": "AccessRestricted: 网站限制公开访问（HTTP 412）",
+    "duration": 0.094
+  },
+  {
+    "school": "中国药科大学",
+    "column": "通知公告-中国药科大学党委宣传部",
+    "url": "https://jxcg.cpu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "81408355198b35bd9f714544572dbce26331b68b66444abadfaedaf78ddbe6c1",
+    "result": "list parsed",
+    "final_url": "https://jxcg.cpu.edu.cn/tzgg.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于启用宣传业务相关流程网上办理的通知",
+        "url": "https://jxcg.cpu.edu.cn/info/1007/15091.htm",
+        "date": "2026-11-26"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于举办2025年教职工子女暑期体育夏令营的通知",
+        "url": "http://tyb.cpu.edu.cn/6f/81/c6811a225153/page.htm",
+        "date": "2025-06-24"
+      }
+    ],
+    "pagination_url": "https://jxcg.cpu.edu.cn/tzgg/1.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.547
+  },
+  {
+    "school": "南京农业大学",
+    "column": "通知公告-南京农业大学研究生院",
+    "url": "https://grasch.njau.edu.cn/index/tzgg/26.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "b009bbc6961f6e0689372fcd91ece1ca73a1194f6b655c8382f4d2df10255e38",
+    "result": "list parsed",
+    "final_url": "https://grasch.njau.edu.cn/index/tzgg/26.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.listg2.clearfix"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "【培养】关于做好2025级全日制专业学位研究生专业实践安排的通知",
+        "url": "https://grasch.njau.edu.cn/info/1052/5139.htm",
+        "date": "2026-07-13"
+      }
+    ],
+    "last": [
+      {
+        "title": "【学籍】关于做好2027届毕业研究生图像信息采集工作的通知",
+        "url": "https://grasch.njau.edu.cn/info/1052/5105.htm",
+        "date": "2026-03-23"
+      }
+    ],
+    "pagination_url": "https://grasch.njau.edu.cn/index/tzgg/25.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.5
+  },
+  {
+    "school": "浙江大学",
+    "column": "通知公告",
+    "url": "https://hr.zju.edu.cn/cn/tzgg/list1.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "52058f8f2aea154edd9500230627eb4d2dfa27cc79d54d2d1fa90798e0db034e",
+    "result": "list parsed",
+    "final_url": "https://hr.zju.edu.cn/cn/tzgg/list1.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w7"
+    },
+    "count": 13,
+    "dated": 13,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于开展2026年度教职工师德考核和年度考核工作的通知",
+        "url": "https://hr.zju.edu.cn/cn/2026/1207/c29598a3235150/page.htm",
+        "date": "2026-12-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于开展2026年技术工人聘用工作的通知",
+        "url": "https://hr.zju.edu.cn/cn/2026/1116/c29598a3227825/page.htm",
+        "date": "2026-11-16"
+      }
+    ],
+    "pagination_url": "https://hr.zju.edu.cn/cn/tzgg/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 11,
+    "second_new": 11,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.656
+  },
+  {
+    "school": "河海大学",
+    "column": "通知公告",
+    "url": "http://xsc.hhu.edu.cn/p4823c4712/list1.psp",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "65cb11bc3b8d25d5a0e0e1e1f1323cfc65064a233f76ea18b96a29fa2b8ec6aa",
+    "result": "list parsed",
+    "final_url": "http://xsc.hhu.edu.cn/p4823c4712/list1.psp",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w6"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于做好河海大学2025-2026学年“中交水运规划设计院”奖助学金评选工作的通知",
+        "url": "http://xsc.hhu.edu.cn/2026/1103/c4712a337380/page.htm",
+        "date": "2026-11-03"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于印发《河海韶华未来奖学金管理办法》的通知",
+        "url": "http://xsc.hhu.edu.cn/2026/0701/c4712a330834/page.htm",
+        "date": "2026-07-01"
+      }
+    ],
+    "pagination_url": "http://xsc.hhu.edu.cn/p4823c4712/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 2.578
+  },
+  {
+    "school": "中国科学技术大学",
+    "column": "通知公告-中国科学技术大学",
+    "url": "https://www.ustc.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "eb016c6040fd9570fd64dafd687de65f63a9e83eca96d49ad95794b115c63c10",
+    "result": "list parsed",
+    "final_url": "https://www.ustc.edu.cn/tzgg.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "tbody"
+    },
+    "count": 6,
+    "dated": 6,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "一周会议安排（2026年12月7日—12月11日）",
+        "url": "https://www.ustc.edu.cn/tzggcontent.jsp?urltype=news.NewsContentUrl&wbtreeid=1059&wbnewsid=26223",
+        "date": "2026-12-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "一周会议安排（2026年11月2日—11月6日）",
+        "url": "https://www.ustc.edu.cn/tzggcontent.jsp?urltype=news.NewsContentUrl&wbtreeid=1059&wbnewsid=25989",
+        "date": "2026-11-02"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.343
+  },
+  {
+    "school": "安徽大学",
+    "column": "通知公告",
+    "url": "https://www.ahu.edu.cn/_t15/tzgg/list1.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "48cbf916e5c068e225365765d9f5fb56a18a17b601f869947da569fa44db5ff6",
+    "result": "list parsed",
+    "final_url": "https://www.ahu.edu.cn/_t15/tzgg/list1.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w16"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "安徽大学中外合作办学机构2025年度办学报告公示",
+        "url": "https://www.ahu.edu.cn/_t15/2026/1020/c181a403775/page.htm",
+        "date": "2026-10-20"
+      }
+    ],
+    "last": [
+      {
+        "title": "安徽大学2026年孔子学院公派教师招募简章",
+        "url": "https://www.ahu.edu.cn/_t15/2026/0320/c181a387624/page.htm",
+        "date": "2026-03-20"
+      }
+    ],
+    "pagination_url": "https://www.ahu.edu.cn/_t15/tzgg/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.859
+  },
+  {
+    "school": "合肥工业大学",
+    "column": "通知公告-合肥工业大学",
+    "url": "https://www.hfut.edu.cn/xwdt/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "34d95fc0770cba8bdb2bf1f63267a84cabe7c4ab72e7a32b891708f749e75084",
+    "result": "list parsed",
+    "final_url": "https://www.hfut.edu.cn/xwdt/tzgg.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.notice-list"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于全国大学英语四、六级考试封闭教学楼的通知",
+        "url": "http://jwc.hfut.edu.cn/info/1249/6218.htm",
+        "date": "2026-12-09"
+      }
+    ],
+    "last": [
+      {
+        "title": "国家科技重大专项：新发突发与重大传染病防控2027年度中医领域补充立项项目申报指南",
+        "url": "http://kyy.hfut.edu.cn/2026/1204/c3310a324913/page.htm",
+        "date": "2026-12-04"
+      }
+    ],
+    "pagination_url": "https://www.hfut.edu.cn/xwdt/tzgg/488.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.578
+  },
+  {
+    "school": "厦门大学",
+    "column": "通知公告-厦门大学欢迎您",
+    "url": "https://welcome.xmu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "7fa1d791f56845289c72f7c002ab9df42629dd52ff32a95547bf122400ccb251",
+    "result": "list parsed",
+    "final_url": "https://welcome.xmu.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.container.listcolumn-con"
+    },
+    "count": 7,
+    "dated": 7,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "厦门大学2026级新生登录迎新系统须知",
+        "url": "https://welcome.xmu.edu.cn/info/1150/1453.htm",
+        "date": "2026-07-24"
+      }
+    ],
+    "last": [
+      {
+        "title": "厦门大学2026级本科新生QQ群信息公告",
+        "url": "https://welcome.xmu.edu.cn/info/1150/1533.htm",
+        "date": "2026-08-10"
+      }
+    ],
+    "pagination_url": "https://welcome.xmu.edu.cn/tzgg/1.htm",
+    "pagination": "second page parsed",
+    "second_count": 6,
+    "second_new": 6,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.593
+  },
+  {
+    "school": "南昌大学",
+    "column": "通知公告-教务处",
+    "url": "https://jwc.ncu.edu.cn/Notices.jsp?urltype=tree.TreeTempUrl&wbtreeid=1541",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "a8aea1fbdd08c413c2fc4d1c087031f7c0fb5058cf308d8fd8585e76af25efe5",
+    "result": "list parsed",
+    "final_url": "https://jwc.ncu.edu.cn/Notices.jsp?urltype=tree.TreeTempUrl&wbtreeid=1541",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.space-y-2"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026-2027学年春季学期各类课程选课时间预告",
+        "url": "https://jwc.ncu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbtreeid=1541&wbnewsid=58161",
+        "date": "2026-11-24"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于2026年校运动会期间教学安排调整的通知",
+        "url": "https://jwc.ncu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbtreeid=1541&wbnewsid=57821",
+        "date": "2026-10-19"
+      }
+    ],
+    "pagination_url": "https://jwc.ncu.edu.cn/Notices.jsp?a1175762t=26&a1175762p=2&a1175762c=20&urltype=tree.TreeTempUrl&wbtreeid=1541",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.75
+  },
+  {
+    "school": "山东大学",
+    "column": "通知公告-山东大学学生就业创业指导中心",
+    "url": "https://job.sdu.edu.cn/xwgg/tzgg1.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "da8c2f58d0bc33eef8dbecd99e68076d14161e8726f003b874267dbd451ef451",
+    "result": "list parsed",
+    "final_url": "https://job.sdu.edu.cn/xwgg/tzgg1.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.Newslist"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于公布山东大学“海尔杯”第十三届大学生职业规划大赛暨第四届全国大学生职业规划大赛校决赛入围名单的通知",
+        "url": "https://job.sdu.edu.cn/nry.jsp?urltype=news.NewsContentUrl&wbtreeid=1018&wbnewsid=34096",
+        "date": "2026-12-04"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于选拔优秀学生参加2027上半年度中日韩合作秘书处实习的通知",
+        "url": "https://job.sdu.edu.cn/nry.jsp?urltype=news.NewsContentUrl&wbtreeid=1018&wbnewsid=33993",
+        "date": "2026-09-23"
+      }
+    ],
+    "pagination_url": "https://job.sdu.edu.cn/xwgg/tzgg1/19.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.687
+  },
+  {
+    "school": "福州大学",
+    "column": "通知公告-福州大学研究生院",
+    "url": "https://yjsy.fzu.edu.cn/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "b3f41d6025ffc891727b35747d60139445abd317254591e2c6cd33e5dc68704e",
+    "result": "list parsed",
+    "final_url": "https://yjsy.fzu.edu.cn/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 18,
+    "dated": 18,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "福州大学关于研究生招生工作的声明",
+        "url": "https://yjsy.fzu.edu.cn/info/1066/4851.htm",
+        "date": "2023-11-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "研究生院关于2026年暑假值班安排的通知",
+        "url": "https://yjsy.fzu.edu.cn/info/1066/5946.htm",
+        "date": "2026-07-08"
+      }
+    ],
+    "pagination_url": "https://yjsy.fzu.edu.cn/index/tzgg/8.htm",
+    "pagination": "second page parsed",
+    "second_count": 19,
+    "second_new": 19,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.141
+  },
+  {
+    "school": "郑州大学",
+    "column": "通知公告-郑州大学教务部",
+    "url": "https://www5.zzu.edu.cn/jwc/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "9a2ed986cb2bafadf48c845c3850ad3454cc20e9a41a99e566327b54e8bceaa1",
+    "result": "list parsed",
+    "final_url": "https://www5.zzu.edu.cn/jwc/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于组织河南省卓越农林人才教育基地建设项目及研究性教学系列项目结项工作的通知",
+        "url": "https://www5.zzu.edu.cn/jwc/info/1125/5492.htm",
+        "date": "2026-12-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于2026年下半年全国大学英语四、六级口语考试的通知",
+        "url": "https://www5.zzu.edu.cn/jwc/info/1125/5457.htm",
+        "date": "2026-11-16"
+      }
+    ],
+    "pagination_url": "https://www5.zzu.edu.cn/jwc/index/tzgg/115.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.593
+  },
+  {
+    "school": "中国石油大学（华东）",
+    "column": "通知公告",
+    "url": "https://cj.upc.edu.cn/p21998c14362/listm.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "b93e82a6ca7bf72339896830a63b60ae95c357c47f055af1e4fff1296b2a3665",
+    "result": "list parsed",
+    "final_url": "https://cj.upc.edu.cn/p21998c14362/listm.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w9"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "储运与建筑工程学院公开招聘海内外高层次人才、优秀人才",
+        "url": "https://cj.upc.edu.cn/2022/0405/c14362a371339/pagem.htm",
+        "date": "2026-03-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "储运与建筑工程学院接收2027年推荐免试研究生的通知",
+        "url": "https://cj.upc.edu.cn/2026/0911/c14362a499644/pagem.htm",
+        "date": "2026-09-11"
+      }
+    ],
+    "pagination_url": "https://cj.upc.edu.cn/p21998c14362/listm2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.812
+  },
+  {
+    "school": "武汉大学",
+    "column": "通知公告-武汉大学",
+    "url": "https://www.whu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "fd7357e799781da28660b3aa79a33448eb8fe39f1bb7c73841fa9812c78d930e",
+    "result": "list parsed",
+    "final_url": "https://www.whu.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "table"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "武汉大学2027年学生辅导员和专职管理人员招聘启事",
+        "url": "https://www.whu.edu.cn/info/5231/279954.htm",
+        "date": "2026-12-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "珞珈讲坛第550讲预告",
+        "url": "https://www.whu.edu.cn/info/5231/277484.htm",
+        "date": "2026-11-02"
+      }
+    ],
+    "pagination_url": "https://www.whu.edu.cn/tzgg/260.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.641
+  },
+  {
+    "school": "中国海洋大学",
+    "column": "通知公告",
+    "url": "https://xsgz.ouc.edu.cn/30750/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "472650edea3b75fcac883566ba891d9b598b8c0db118ee973c7a61ca4842f0be",
+    "result": "list parsed",
+    "final_url": "https://xsgz.ouc.edu.cn/30750/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.news_list.list2"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于评选2026年中国海洋大学社会捐赠奖助学金的通知",
+        "url": "https://xsgz.ouc.edu.cn/2026/1015/c30750a539300/page.htm",
+        "date": "2026-10-12"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于评选2025-2026学年“助学公益之星”的通知",
+        "url": "https://xsgz.ouc.edu.cn/2026/0825/c30750a535754/page.htm",
+        "date": "2026-06-09"
+      }
+    ],
+    "pagination_url": "https://xsgz.ouc.edu.cn/30750/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.578
+  },
+  {
+    "school": "华中科技大学",
+    "column": "通知公告",
+    "url": "https://jky.hust.edu.cn/tzgg/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "7be1c68e78804b1ab5c0ce2d9e95949d0bf74b2ad2d85dad0240bf093f521994",
+    "result": "list parsed",
+    "final_url": "https://jky.hust.edu.cn/tzgg/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.listul"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "华中科技大学教育科学研究院博士后招聘启事",
+        "url": "https://jky.hust.edu.cn/info/1050/4444.htm",
+        "date": "2026-04-13"
+      }
+    ],
+    "last": [
+      {
+        "title": "教育科学研究院研究生教师班主任招聘通知",
+        "url": "https://jky.hust.edu.cn/info/1050/4511.htm",
+        "date": "2026-08-27"
+      }
+    ],
+    "pagination_url": "https://jky.hust.edu.cn/tzgg/tzgg/13.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.578
+  },
+  {
+    "school": "中国地质大学（武汉）",
+    "column": "通知公告-地大办公室",
+    "url": "https://office.cug.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "045ffac7d64345e27a1719af9a7f393f420093a040d3bd941862b2c6990c2af2",
+    "result": "list parsed",
+    "final_url": "https://office.cug.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "学校办公室拟聘任科级干部人员公示",
+        "url": "https://office.cug.edu.cn/info/1011/6388.htm",
+        "date": "2026-11-26"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于学校总值班室2023年12月值班安排的通知",
+        "url": "https://office.cug.edu.cn/info/1011/4890.htm",
+        "date": "2023-11-30"
+      }
+    ],
+    "pagination_url": "https://office.cug.edu.cn/tzgg/10.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.547
+  },
+  {
+    "school": "华中师范大学",
+    "column": "通知公告-华中师范大学人事处",
+    "url": "https://hr.ccnu.edu.cn/xwgg/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "c58b11693e32642134867582e57bfb65aa52c3a6f31236f75fab12e4340f0e55",
+    "result": "list parsed",
+    "final_url": "https://hr.ccnu.edu.cn/xwgg/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.news_lst2"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于做好2026年合同聘用制人员（A类及参照A类）试用期考核工作的通知",
+        "url": "https://hr.ccnu.edu.cn/info/1027/12596.htm",
+        "date": "2026-12-01"
+      }
+    ],
+    "last": [
+      {
+        "title": "华中师范大学2026年专业技术人员、校医院医师招聘拟录用人员公示",
+        "url": "https://hr.ccnu.edu.cn/info/1027/12396.htm",
+        "date": "2026-05-19"
+      }
+    ],
+    "pagination_url": "https://hr.ccnu.edu.cn/xwgg/tzgg/23.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.547
+  },
+  {
+    "school": "武汉理工大学",
+    "column": "综合新闻-武汉理工大学新闻经纬",
+    "url": "https://news.whut.edu.cn/zhxw/",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "ec36c3c13b49e53a9d46e1c8c64005373e02cb0c4ad2048323ab758646d72908",
+    "result": "list parsed",
+    "final_url": "https://news.whut.edu.cn/zhxw/",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.newslist"
+    },
+    "count": 7,
+    "dated": 7,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "校长王发洲受邀参加2026高等教育国际论坛年会并作主旨报告",
+        "url": "https://news.whut.edu.cn/zhxw/202612/t20261208_1439873.shtml",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "校党委书记孟芳兵带队赴广东开展“六访六促”",
+        "url": "https://news.whut.edu.cn/zhxw/202612/t20261202_1433496.shtml",
+        "date": "2026-12-02"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 1.421
+  },
+  {
+    "school": "湖南大学",
+    "column": "通知公告-湖南大学",
+    "url": "https://www.hnu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "f2772ce248d8ca4008a083a6934deeab54f748cfc4ddd24dfed70f275705eb25",
+    "result": "list parsed",
+    "final_url": "https://www.hnu.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list-liebiao"
+    },
+    "count": 19,
+    "dated": 19,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "拟推荐参加第十五届“挑战杯”建设银行中国大学生创业计划竞赛东北振兴产业升级专项赛项目的公示",
+        "url": "https://www.hnu.edu.cn/info/1206/16400.htm",
+        "date": "2026-08-17"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于做好2018年博士生导师短期出国交流项目选派工作的通知",
+        "url": "https://www.hnu.edu.cn/info/1206/4585.htm",
+        "date": "2018-01-22"
+      }
+    ],
+    "pagination_url": "https://www.hnu.edu.cn/tzgg/1.htm",
+    "pagination": "second page parsed",
+    "second_count": 3,
+    "second_new": 3,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.782
+  },
+  {
+    "school": "华中农业大学",
+    "column": "通知公告-本科生院",
+    "url": "https://bksy.hzau.edu.cn/jgsz/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "2a01d1f7da673875fcfb659e42beca9913c4a15455922ca18167ab426f936ecb",
+    "result": "list parsed",
+    "final_url": "https://bksy.hzau.edu.cn/jgsz/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.noticeList.padBtm60"
+    },
+    "count": 18,
+    "dated": 18,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026年辅导员素质能力大赛决赛",
+        "url": "https://bksy.hzau.edu.cn/info/1006/18364.htm",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于开展2025级“农业人工智能+”拔尖创新人才培养项目二次遴选的通知",
+        "url": "https://bksy.hzau.edu.cn/info/1006/17804.htm",
+        "date": "2026-09-09"
+      }
+    ],
+    "pagination_url": "https://bksy.hzau.edu.cn/jgsz/tzgg/11.htm",
+    "pagination": "second page parsed",
+    "second_count": 18,
+    "second_new": 18,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.672
+  },
+  {
+    "school": "中南大学",
+    "column": "通知通告-中南大学本科生院",
+    "url": "https://bksy.csu.edu.cn/tztg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "0c15c37db7206cbabc7afa829d81fa0bff48fbd294d9f4feb4308a2f07446d4b",
+    "result": "list parsed",
+    "final_url": "https://bksy.csu.edu.cn/tztg.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.right-list"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于开展教师数字化教材建设能力提升专题讲座的通知",
+        "url": "https://oa.csu.edu.cn/con/PDFPage?YWMC=ZNDX_ZHBG_GGTZ&JLNM=71749B8BD9DF4BB09FA960ACCB399C6E",
+        "date": "2026-11-14"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于校领导带队赴二级教学单位参与本科教育教学思想大讨论的通知",
+        "url": "https://oa.csu.edu.cn/con/PDFPage?YWMC=ZNDX_ZHBG_GGTZ&JLNM=00516A4DDF514FE78975C7EE8A1EED64",
+        "date": "2025-05-19"
+      }
+    ],
+    "pagination_url": "https://bksy.csu.edu.cn/tztg/14.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.563
+  },
+  {
+    "school": "中南财经政法大学",
+    "column": "信息公告",
+    "url": "https://bkzs.zuel.edu.cn/5232/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "c934486c8f7daba2e72f39e8e6c124e25fe6ce4b3123bb0cabed825261d2f8f4",
+    "result": "list parsed",
+    "final_url": "https://bkzs.zuel.edu.cn/5232/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div"
+    },
+    "count": 6,
+    "dated": 6,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "中南财经政法大学2026年第二学士学位招生简章",
+        "url": "https://bkzs.zuel.edu.cn/2026/0702/c5232a435024/page.htm",
+        "date": "2026-07-03"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于开展2027年“寒假母校行”招生宣传志愿活动的通知",
+        "url": "https://bkzs.zuel.edu.cn/2026/1130/c5232a448858/page.htm",
+        "date": "2026-11-30"
+      }
+    ],
+    "pagination_url": "https://bkzs.zuel.edu.cn/5232/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 1,
+    "second_new": 1,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.532
+  },
+  {
+    "school": "湖南师范大学",
+    "column": "公告通知-湖南师范大学",
+    "url": "https://www.hunnu.edu.cn/ggtz.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "00000fd94a90848f2e9e62ebbd129a07584e7bcdd148349162acab5fbf4a24f8",
+    "result": "list parsed",
+    "final_url": "https://www.hunnu.edu.cn/ggtz.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.newsList"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于举行学习贯彻党的二十届五中全会精神省委宣讲团报告会暨校党委理论学习中心组1...",
+        "url": "https://www.hunnu.edu.cn/info/1011/34058.htm",
+        "date": "2026-12-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于2026年度年终关账的通知",
+        "url": "https://www.hunnu.edu.cn/info/1011/33268.htm",
+        "date": "2026-11-20"
+      }
+    ],
+    "pagination_url": "https://www.hunnu.edu.cn/ggtz/28.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.562
+  },
+  {
+    "school": "华南师范大学",
+    "column": "通知公告 - 华南师范大学研究生院",
+    "url": "https://yjsy.scnu.edu.cn/tzgg/",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "b6b7f9b81c44d87ef8cfc8ed92c7fcce840bd22460b6f3c0579ffe17ec4d9601",
+    "result": "list parsed",
+    "final_url": "https://yjsy.scnu.edu.cn/tzgg/",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.event-items.col-md-9"
+    },
+    "count": 25,
+    "dated": 25,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "【培养】关于做好 2026 年下半年全国大学英语 四、六级考试有关事项的通知",
+        "url": "https://yjsy.scnu.edu.cn/a/20261202/10343.html",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于做好2022年公费定向培养粤东西北中小学教师助学金发放工作的通知",
+        "url": "https://yjsy.scnu.edu.cn/a/20220926/7938.html",
+        "date": "2022-09-26"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.14
+  },
+  {
+    "school": "中山大学",
+    "column": "通知公告 | 中山大学总务部",
+    "url": "https://zwc.sysu.edu.cn/inform",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "6bbae15381e2302fd1fbfd94cfad44843cbe984325f3baa9126a772d943435fe",
+    "result": "list parsed",
+    "final_url": "https://zwc.sysu.edu.cn/inform",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list-content"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "中山大学部分经营性项目公开招租公告 （202611）",
+        "url": "https://zwc.sysu.edu.cn/article/963",
+        "date": "2026-11-20"
+      }
+    ],
+    "last": [
+      {
+        "title": "总务部关于2026年秋季学期广州校区交通班车运行安排的通知",
+        "url": "https://zwc.sysu.edu.cn/article/938",
+        "date": "2026-08-28"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.672
+  },
+  {
+    "school": "暨南大学",
+    "column": "通知公告",
+    "url": "https://zh.jnu.edu.cn/tzgg/list1.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "bfca3638fba2b31934f51d33b590f0fcfe0f938da1cdb63fb1312031213fe823",
+    "result": "list parsed",
+    "final_url": "https://zh.jnu.edu.cn/tzgg/list1.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div"
+    },
+    "count": 12,
+    "dated": 12,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于进一步规范考勤、请销假管理的通知",
+        "url": "https://zh.jnu.edu.cn/2026/0527/c42461a856205/page.htm",
+        "date": "2026-05-28"
+      }
+    ],
+    "last": [
+      {
+        "title": "暨南大学珠海校区关于举办2026年青年教师教学竞赛现场赛的通知",
+        "url": "https://zh.jnu.edu.cn/2026/1028/c42461a865647/page.htm",
+        "date": "2026-10-28"
+      }
+    ],
+    "pagination_url": "https://zh.jnu.edu.cn/tzgg/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 12,
+    "second_new": 12,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.828
+  },
+  {
+    "school": "广西大学",
+    "column": "招生-广西大学研究生院",
+    "url": "https://yjsc.gxu.edu.cn/tzgg/zs.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "03f820acdc2c6a2daf513a7d5c69eeae53e54a2a7524ae75e180056d027f5437",
+    "result": "list parsed",
+    "final_url": "https://yjsc.gxu.edu.cn/tzgg/zs.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.lb-list"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "广西大学2027年硕士研究生招生考试（初试）自命题科目答题纸条形码粘贴说明",
+        "url": "https://yjsc.gxu.edu.cn/info/1021/4829.htm",
+        "date": "2026-11-03"
+      }
+    ],
+    "last": [
+      {
+        "title": "广西大学2026年第三批次博士研究生招生通知",
+        "url": "https://yjsc.gxu.edu.cn/info/1021/4562.htm",
+        "date": "2026-06-10"
+      }
+    ],
+    "pagination_url": "https://yjsc.gxu.edu.cn/tzgg/zs/12.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.75
+  },
+  {
+    "school": "海南大学",
+    "column": "通知公告-海南大学本科生院",
+    "url": "https://ugs.hainanu.edu.cn/index/zytz.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "0091b77b66bdbde293d87e14549861f6188a7793443b7a4eec645de01aaf5117",
+    "result": "list parsed",
+    "final_url": "https://ugs.hainanu.edu.cn/index/zytz.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.my-ellipsis-r2"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "海南大学2026级自主选择专业选拔考试（初试）考生须知",
+        "url": "https://ugs.hainanu.edu.cn/info/1032/31575.htm",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "本科生院关于召开2026年度各学院、专业责任教授、基础课程主讲教授及教研组履职情况现场汇报会的通知",
+        "url": "https://ugs.hainanu.edu.cn/info/1032/31165.htm",
+        "date": "2026-11-18"
+      }
+    ],
+    "pagination_url": "https://ugs.hainanu.edu.cn/index/zytz/68.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.813
+  },
+  {
+    "school": "重庆大学",
+    "column": "通知公告-重庆大学",
+    "url": "https://www.cqu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "c0f060ff7a1e4cfd46fe61e072f544e8d4182a9b9b38b63d5cc6f43c1f087b30",
+    "result": "list parsed",
+    "final_url": "https://www.cqu.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.jl-list1"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "“革命理想高于天”长征文献专题展线上联展正式启幕",
+        "url": "https://www.cqu.edu.cn/info/1631/69721.htm",
+        "date": "2026-11-04"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于举办2026“外研社·国才杯”“理解当代中国”大学生外语能力大赛校赛的通知",
+        "url": "https://www.cqu.edu.cn/info/1631/66741.htm",
+        "date": "2026-05-11"
+      }
+    ],
+    "pagination_url": "https://www.cqu.edu.cn/tzgg/11.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.688
+  },
+  {
+    "school": "西南大学",
+    "column": "通知公告-西南大学本科生院",
+    "url": "https://ugs.swu.edu.cn/sylm/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "b54ae3e2dc2cfeea5c64e31a6089e58b0fd17a4931efd96d8f8f9b5bf95beb66",
+    "result": "list parsed",
+    "final_url": "https://ugs.swu.edu.cn/sylm/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.article-list"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于举办西南大学第七届教师教学创新大赛的通知",
+        "url": "https://ugs.swu.edu.cn/info/1012/4691.htm",
+        "date": "2026-12-09"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于推荐高等教育领域学科大模型的公示",
+        "url": "https://ugs.swu.edu.cn/info/1012/4677.htm",
+        "date": "2026-11-30"
+      }
+    ],
+    "pagination_url": "https://ugs.swu.edu.cn/sylm/tzgg/164.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.625
+  },
+  {
+    "school": "四川大学",
+    "column": "通知公告-四川大学研究生工作部",
+    "url": "https://ygb.scu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "99affafa472c871fb5a94161eceb93fb7ac281ba6ac47aaad37f35ace5b1a953",
+    "result": "list parsed",
+    "final_url": "https://ygb.scu.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "四川大学2025-2026学年优秀研究生党员学长公示",
+        "url": "https://ygb.scu.edu.cn/info/1007/3625.htm",
+        "date": "2026-11-04"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于推荐评选2026届四川省普通高等学校优秀毕业生的通知",
+        "url": "https://ygb.scu.edu.cn/info/1007/3231.htm",
+        "date": "2025-09-19"
+      }
+    ],
+    "pagination_url": "https://ygb.scu.edu.cn/tzgg/15.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.563
+  },
+  {
+    "school": "西南交通大学",
+    "column": "全部-西南交通大学本科生院",
+    "url": "https://bksy.swjtu.edu.cn/tzgg/qb.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "a90c924a29259c17cccdfb7c005ae316893221ba461e9e2ad7630cf4ffc5287d",
+    "result": "list parsed",
+    "final_url": "https://bksy.swjtu.edu.cn/tzgg/qb.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.right-list"
+    },
+    "count": 19,
+    "dated": 19,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026年下半年全国大学英语四、六级笔试考试考生须知",
+        "url": "https://yhxt.swjtu.edu.cn/study/news/detail?newsId=FhArXwzqk38SogUHN23gCNZh4BsrHnwBcUdymcRpU7k%3D_DES",
+        "date": "2026-12-01"
+      }
+    ],
+    "last": [
+      {
+        "title": "【竞赛】关于第十七届全国大学生电子商务“创新、创意及创业”挑战赛 西南交通大学校级赛竞赛报名的通知",
+        "url": "https://bksy.swjtu.edu.cn/info/1431/95921.htm",
+        "date": "2026-11-16"
+      }
+    ],
+    "pagination_url": "https://bksy.swjtu.edu.cn/tzgg/qb/245.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.735
+  },
+  {
+    "school": "华南理工大学",
+    "column": "通知公示",
+    "url": "https://www2.scut.edu.cn/automation/tzgs/list.psp",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "42fb30066b41e9a53db161270b1a3b857bc9c9d786c20afcc812462eea2a0c9f",
+    "result": "list parsed",
+    "final_url": "https://www2.scut.edu.cn/automation/tzgs/list.psp",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.text-list"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "自动化科学与工程学院关于公示2026年12月批本科生结业证换毕业证和拟授予学士学位申请人名单的通知",
+        "url": "https://www2.scut.edu.cn/automation/2026/1207/c36600a642181/page.htm",
+        "date": "2026-12-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "华南理工大学自动化科学与工程学院接收 2026 年本科生自主转专业工作方案",
+        "url": "https://www2.scut.edu.cn/automation/2026/0421/c36600a625086/page.htm",
+        "date": "2026-04-21"
+      }
+    ],
+    "pagination_url": "https://www2.scut.edu.cn/automation/tzgs/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 2.406
+  },
+  {
+    "school": "电子科技大学",
+    "column": "通知公告-电子科技大学教务处",
+    "url": "https://www.jwc.uestc.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "1e95e229ea2dfefc1544bd0615c2968ef893c516b38ea0de547f4fce1c1c87e8",
+    "result": "list parsed",
+    "final_url": "https://www.jwc.uestc.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "2026-2027-1学期\"形势与政策\"课程开课通知",
+        "url": "https://www.jwc.uestc.edu.cn/info/1125/24602.htm",
+        "date": "2026-12-09"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于电子科技大学创新实践与国际教育周开展情况调研的通知",
+        "url": "https://www.jwc.uestc.edu.cn/info/1125/24518.htm",
+        "date": "2026-11-23"
+      }
+    ],
+    "pagination_url": "https://www.jwc.uestc.edu.cn/tzgg/295.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.672
+  },
+  {
+    "school": "四川农业大学",
+    "column": "通知公告-四川农业大学",
+    "url": "https://www.sicau.edu.cn/index/xxzx/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "9ea6dd3c32850a2d8420a81fea74392fe56d6e8268d2f173d3a7d7655902e4e9",
+    "result": "list parsed",
+    "final_url": "https://www.sicau.edu.cn/index/xxzx/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 8,
+    "dated": 8,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于举行“2025-2026学年学生表彰暨颁奖典礼”的通知",
+        "url": "https://www.sicau.edu.cn/info/1164/80172.htm",
+        "date": "2026-12-09"
+      }
+    ],
+    "last": [
+      {
+        "title": "四川农业大学诚聘团队首席科学家",
+        "url": "https://www.sicau.edu.cn/info/1164/42709.htm",
+        "date": "2025-04-08"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.547
+  },
+  {
+    "school": "西南财经大学",
+    "column": "通知公告-西南财经大学教务处",
+    "url": "https://jwc.swufe.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "9db380f59a1bf137f4805b08138e89a9e55e01e241015db86442f6d8e3e46393",
+    "result": "list parsed",
+    "final_url": "https://jwc.swufe.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "li#line_u3_7"
+    },
+    "count": 4,
+    "dated": 4,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于开展2025年项目结项工作及2026年大学生创新训练计划项目中期检查的通知",
+        "url": "https://jwc.swufe.edu.cn/info/1025/39501.htm",
+        "date": "2026-11-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于2026-2027-1学期辅修缴费和辅修退修办理的通知",
+        "url": "https://jwc.swufe.edu.cn/info/1025/39421.htm",
+        "date": "2026-10-15"
+      }
+    ],
+    "pagination_url": "https://jwc.swufe.edu.cn/tzgg/64.htm",
+    "pagination": "second page parsed",
+    "second_count": 3,
+    "second_new": 3,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.547
+  },
+  {
+    "school": "贵州大学",
+    "column": "通知公告",
+    "url": "https://sec.gzu.edu.cn/1179/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "e90dc9938aa95b0383c6ff7959ea4d56441d930babaa258d8ddfefa64d251879",
+    "result": "list parsed",
+    "final_url": "https://sec.gzu.edu.cn/1179/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.news_list.list2"
+    },
+    "count": 6,
+    "dated": 6,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于在东校区中山园学生宿舍区域实施车辆通行限制的通知",
+        "url": "https://sec.gzu.edu.cn/2026/0831/c1179a278893/page.htm",
+        "date": "2026-08-31"
+      }
+    ],
+    "last": [
+      {
+        "title": "9月应急维修电动自行车公示",
+        "url": "https://sec.gzu.edu.cn/2025/0918/c1179a258165/page.htm",
+        "date": "2025-09-18"
+      }
+    ],
+    "pagination_url": "https://sec.gzu.edu.cn/1179/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 6,
+    "second_new": 6,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.625
+  },
+  {
+    "school": "云南大学",
+    "column": "通知公告-云南大学党委教师工作部·人事处·人才工作办公室",
+    "url": "https://www.rsc.ynu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "a3fccc86ee13106cb7de1e93865f444117a5d27060504d7d0c3fdcb3f3fe2161",
+    "result": "list parsed",
+    "final_url": "https://www.rsc.ynu.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 25,
+    "dated": 25,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "习近平致信祝贺云南大学建校100周年",
+        "url": "https://www.rsc.ynu.edu.cn/info/1012/4416.htm",
+        "date": "2023-04-20"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于面向社会选聘云南大学第三批云南省产业导师的通知",
+        "url": "https://www.rsc.ynu.edu.cn/info/1012/4839.htm",
+        "date": "2025-08-15"
+      }
+    ],
+    "pagination_url": "https://www.rsc.ynu.edu.cn/tzgg/35.htm",
+    "pagination": "second page parsed",
+    "second_count": 25,
+    "second_new": 25,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.609
+  },
+  {
+    "school": "西藏大学",
+    "column": "通知公告-研究生招生网站",
+    "url": "https://yjszs.utibet.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "ca4de8c4610c8e69e3d304688f5c228a84f008b119d4580de7fba624bf257d93",
+    "result": "list parsed",
+    "final_url": "https://yjszs.utibet.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 29,
+    "dated": 29,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于我校2026级硕博士研究生报到时间的通知",
+        "url": "https://yjszs.utibet.edu.cn/info/1003/1624.htm",
+        "date": "2026-07-15"
+      }
+    ],
+    "last": [
+      {
+        "title": "“西藏大学研究生招生信息网”正式投入使用",
+        "url": "https://yjszs.utibet.edu.cn/info/1003/1002.htm",
+        "date": "2016-12-20"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.922
+  },
+  {
+    "school": "西北大学",
+    "column": "通知公告-西北大学",
+    "url": "https://www.nwu.edu.cn/tzgglist.jsp?urltype=tree.TreeTempUrl&wbtreeid=1060",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "8cc9c0c5289d59e809d3dcb33c1a2b38a12eecd9bbb42a8c7e81e91dfa86d82d",
+    "result": "list parsed",
+    "final_url": "https://www.nwu.edu.cn/tzgglist.jsp?urltype=tree.TreeTempUrl&wbtreeid=1060",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于报送2026年工作总结和2027年工作设想的通知",
+        "url": "https://www.nwu.edu.cn/info/1078/23138.htm",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于组织开展西安市科技局2027年度市级“科普专题项目”入库储备的通知",
+        "url": "https://www.nwu.edu.cn/info/1094/23182.htm",
+        "date": "2026-12-07"
+      }
+    ],
+    "pagination_url": "https://www.nwu.edu.cn/tzgglist.jsp?wbtreeid=1060&searchScope=0&currentnum=2&newskeycode2=&wbtreeids=",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.891
+  },
+  {
+    "school": "西安交通大学",
+    "column": "西安交通大学办公自动化系统",
+    "url": "http://oa.xjtu.edu.cn/zxgg_index.jsp",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "08a725107fb199314fc99a01cccdc79ff7a8e44016314b85da0f1a68c1321144",
+    "result": "list parsed",
+    "final_url": "http://oa.xjtu.edu.cn/zxgg_index.jsp",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "table#oShow"
+    },
+    "count": 25,
+    "dated": 25,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "【活动预告】西安交通大学第十三届大学生职业规划大赛暨第四届全国大学生职业规划大赛校内选拔赛",
+        "url": "http://oa.xjtu.edu.cn/zxgg_infonew.jsp?processInsId=SQQPPZW",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于举办通识大讲堂第44讲——《特朗普新政与中国机遇》的通知",
+        "url": "http://oa.xjtu.edu.cn/zxgg_infonew.jsp?processInsId=SQSPT%5BP",
+        "date": "2026-11-13"
+      }
+    ],
+    "pagination_url": "http://oa.xjtu.edu.cn/zxgg_index.jsp?strPageNo=2",
+    "pagination": "second page parsed",
+    "second_count": 25,
+    "second_new": 25,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.907
+  },
+  {
+    "school": "西北工业大学",
+    "column": "通知公告-西北工业大学教务部",
+    "url": "https://jiaowu.nwpu.edu.cn/jxxx1/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "28855a3ed3ed8b49c7745bee22abb6cb3606cd1c1a20d8477e46fdae79a1d0dd",
+    "result": "list parsed",
+    "final_url": "https://jiaowu.nwpu.edu.cn/jxxx1/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.erji-content-div"
+    },
+    "count": 15,
+    "dated": 15,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "招生宣传综合服务项目竞选结果公告",
+        "url": "https://jiaowu.nwpu.edu.cn/info/1164/31018.htm",
+        "date": "2026-12-04"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于开展“以赛促教—教学能力提升示范展示”系列活动的通知",
+        "url": "https://jiaowu.nwpu.edu.cn/info/1164/30728.htm",
+        "date": "2026-11-04"
+      }
+    ],
+    "pagination_url": "https://jiaowu.nwpu.edu.cn/jxxx1/tzgg/44.htm",
+    "pagination": "second page parsed",
+    "second_count": 15,
+    "second_new": 15,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.015
+  },
+  {
+    "school": "西安电子科技大学",
+    "column": "通知公告-本科生院 西安电子科技大学",
+    "url": "https://bksy.xidian.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "0885ebdfe07a6452030c4ec4c00ae0efd730d3af5828ca8031d3656880af08b7",
+    "result": "list parsed",
+    "final_url": "https://bksy.xidian.edu.cn/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 40,
+    "dated": 40,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "【人工智能赋能】关于召开“人工智能赋能高校教师教...",
+        "url": "https://bksy.xidian.edu.cn/info/1003/30912.htm",
+        "date": "2025-11-13"
+      }
+    ],
+    "last": [
+      {
+        "title": "【教学培训】“习近平经济思想概论”课程教学设计研讨",
+        "url": "https://bksy.xidian.edu.cn/info/1003/36542.htm",
+        "date": "2026-11-03"
+      }
+    ],
+    "pagination_url": "https://bksy.xidian.edu.cn/tzgg/107.htm",
+    "pagination": "second page parsed",
+    "second_count": 40,
+    "second_new": 40,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.578
+  },
+  {
+    "school": "长安大学",
+    "column": "通知公告-长安大学机关党委",
+    "url": "https://chdjgdw.chd.edu.cn/xwzx/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "c7dc8c3c5bbb5afd869f436046685e95ae54a705407afccb79bb8c41fe4f97d9",
+    "result": "list parsed",
+    "final_url": "https://chdjgdw.chd.edu.cn/xwzx/tzgg.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.list"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于召开学校第五届“双代会”代表机关分会选举大会的通知",
+        "url": "https://chdjgdw.chd.edu.cn/info/1018/3036.htm",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "2025年度机关作风建设“文明处室”“管理服务育人标兵”、机关“十大方便师生举措”及机关“党员先锋岗”评选结果公示",
+        "url": "https://chdjgdw.chd.edu.cn/info/1018/2942.htm",
+        "date": "2026-06-11"
+      }
+    ],
+    "pagination_url": "https://chdjgdw.chd.edu.cn/xwzx/tzgg/13.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.609
+  },
+  {
+    "school": "兰州大学",
+    "column": "通知公告 - 兰州大学学位与研究生教育网（研究生院、党委研工部）",
+    "url": "https://ge.lzu.edu.cn/tongzhigonggao/index.html",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "2c133134c411076cfd429c544bb2bf94340e682194918b423b3a255c085422cf",
+    "result": "list parsed",
+    "final_url": "https://ge.lzu.edu.cn/tongzhigonggao/index.html",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "公开数据列表",
+      "region": "JSON分页列表"
+    },
+    "count": 609,
+    "dated": 609,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于“博士+硕士”双学位项目试点设置的公示",
+        "url": "https://ge.lzu.edu.cn/tongzhigonggao/2026/1208/341577.html",
+        "date": "2026-12-08"
+      }
+    ],
+    "last": [
+      {
+        "title": "2016-2017学年第二学期研究生开课和选课通知",
+        "url": "https://ge.lzu.edu.cn/tongzhigonggao/2016/1205/147333.html",
+        "date": "2016-12-05"
+      }
+    ],
+    "pagination_url": null,
+    "pagination": "not identified or single page",
+    "reason": "",
+    "duration": 0.953
+  },
+  {
+    "school": "西北农林科技大学",
+    "column": "西北农林科技大学研究生招生信息网",
+    "url": "https://yz.nwsuaf.edu.cn/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "d8024aedaf3fd5caf29d1fa169399361d10a6c62b1da1ae8a93633cbe28ac96c",
+    "result": "list parsed",
+    "final_url": "https://yz.nwsuaf.edu.cn/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.list"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "崖州湾国家实验室－西北农林科技大学2027年联合培养博士生专项计划招生简介",
+        "url": "https://yz.nwsuaf.edu.cn/tzgg/51f3901acb604fd69308e65ca4086eea.htm",
+        "date": "2026-12-02"
+      }
+    ],
+    "last": [
+      {
+        "title": "崖州湾国家实验室－西北农林科技大学2026年联合培养博士生专项计划招生简介",
+        "url": "https://yz.nwsuaf.edu.cn/tzgg/98ae4749935e44418ff1139fc7e9e770.htm",
+        "date": "2025-11-21"
+      }
+    ],
+    "pagination_url": "https://yz.nwsuaf.edu.cn/tzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.515
+  },
+  {
+    "school": "青海大学",
+    "column": "通知公告_青海大学组织人事部",
+    "url": "https://zrb.qhu.edu.cn/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "1f856609157aef169f123c4156ca656ace66febddca7aa0b04b458c87047d947",
+    "result": "list parsed",
+    "final_url": "https://zrb.qhu.edu.cn/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于青海大学2026年专业技术二级岗位 拟推荐人员名单的公示",
+        "url": "https://zrb.qhu.edu.cn/tzgg/43316f08d7684637afc039d1803ace3a.htm",
+        "date": "2026-11-26"
+      }
+    ],
+    "last": [
+      {
+        "title": "青海大学2024年公开招聘工作人员报名资格审核通过人员公告",
+        "url": "http://www.qhu.edu.cn//rczp/3ff39ff2830d427982308888a529004d.htm",
+        "date": "2024-05-11"
+      }
+    ],
+    "pagination_url": "https://zrb.qhu.edu.cn/tzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.156
+  },
+  {
+    "school": "石河子大学",
+    "column": "通知公告",
+    "url": "https://yixy.shzu.edu.cn/_t354/tzgg/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "b0e6dbe8e5083095482ebb468d535d18db3e90480746c18d5543c5638e159d83",
+    "result": "list parsed",
+    "final_url": "https://yixy.shzu.edu.cn/_t354/tzgg/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w6"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于各级各类一流本科专业负责人及团队成员名单的公示",
+        "url": "https://yixy.shzu.edu.cn/_t354/2026/1016/c6727a237018/page.htm",
+        "date": "2026-10-16"
+      }
+    ],
+    "last": [
+      {
+        "title": "医学院、公共卫生学院、临床医学院2025-2026-2学期转专业工作实施方案",
+        "url": "https://yixy.shzu.edu.cn/_t354/2025/1224/c6727a227771/page.htm",
+        "date": "2025-12-24"
+      }
+    ],
+    "pagination_url": "https://yixy.shzu.edu.cn/_t354/tzgg/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.609
+  },
+  {
+    "school": "国防科技大学",
+    "column": "国防科技大学",
+    "url": "https://www.nudt.edu.cn/xwgg/tzgg/index.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": true,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "1c8d270f2bccf2384025a966aba1ab9f405905765d97602a0899fa8b8c1eca0c",
+    "result": "list parsed",
+    "final_url": "https://www.nudt.edu.cn/xwgg/tzgg/index.htm",
+    "template": "HTML/JSON (unclassified)",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul.gp-avg-md-2.gp-clearFix"
+    },
+    "count": 20,
+    "dated": 20,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "公示国防科技大学2027年军队文职人员公开招考免笔试直接面试人员名单",
+        "url": "https://www.nudt.edu.cn/xwgg/tzgg/b4abc45766a3491591ff2a56262ea54b.htm",
+        "date": "2026-12-07"
+      }
+    ],
+    "last": [
+      {
+        "title": "【学术万花筒】夏炽学途丨春季学期第10周活动预告·第9周学术周报",
+        "url": "https://www.nudt.edu.cn/xwgg/tzgg/d3e4662164624dd792ec9f293ddeaf12.htm",
+        "date": "2026-05-12"
+      }
+    ],
+    "pagination_url": "https://www.nudt.edu.cn/xwgg/tzgg/index1.htm",
+    "pagination": "second page parsed",
+    "second_count": 20,
+    "second_new": 20,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.61
+  },
+  {
+    "school": "海军军医大学",
+    "column": "通知公告",
+    "url": "https://www.smmu.edu.cn/tzgg/list.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "050f1b1c2555bdae9c64440c321ed19ef8c204250e187ba04ebf0dd6020b0415",
+    "result": "list parsed",
+    "final_url": "https://www.smmu.edu.cn/tzgg/list.htm",
+    "template": "WebPlus-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div#wp_news_w24"
+    },
+    "count": 14,
+    "dated": 14,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于公布海军军医大学2027年招收优秀应届本科毕业生免试攻读研究生拟录取名单的公告",
+        "url": "https://www.smmu.edu.cn/2026/1027/c465a5042/page.htm",
+        "date": "2026-10-27"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于海军军医大学2026年无军籍地方博士研究生招生学科专业分计划及复试比的公告",
+        "url": "https://www.smmu.edu.cn/2026/0422/c465a4999/page.htm",
+        "date": "2026-04-22"
+      }
+    ],
+    "pagination_url": "https://www.smmu.edu.cn/tzgg/list2.htm",
+    "pagination": "second page parsed",
+    "second_count": 14,
+    "second_new": 14,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 0.562
+  },
+  {
+    "school": "宁夏大学",
+    "column": "通知公告-本科生院",
+    "url": "https://bksy.nxu.edu.cn/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "772b7cb3f3f6f0a1f4b326960b5a1febdce1ca9525c76b72bd22c2d433b34b73",
+    "result": "list parsed",
+    "final_url": "https://bksy.nxu.edu.cn/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "ul"
+    },
+    "count": 10,
+    "dated": 10,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于2026年度“人工智能+”虚拟仿真实验教学项目和教育部“双千”计划“微专业”典型案例拟推荐项目的公示",
+        "url": "https://bksy.nxu.edu.cn/info/1032/4121.htm",
+        "date": "2026-11-17"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于2026年师范类专业第三级认证对标建设与工程教育专业认证拟立项专业的公示",
+        "url": "https://bksy.nxu.edu.cn/info/1032/4021.htm",
+        "date": "2026-04-30"
+      }
+    ],
+    "pagination_url": "https://bksy.nxu.edu.cn/index/tzgg/14.htm",
+    "pagination": "second page parsed",
+    "second_count": 10,
+    "second_new": 10,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 3.25
+  },
+  {
+    "school": "陕西师范大学",
+    "column": "通知公告-陕西师范大学研究生招生信息网",
+    "url": "https://yz.snnu.edu.cn/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "result": "failed",
+    "category": "network",
+    "reason": "ClientConnectorDNSError: Cannot connect to host yz.snnu.edu.cn:443 ssl:default [getaddrinfo failed]",
+    "duration": 4.422
+  },
+  {
+    "school": "空军军医大学",
+    "column": "通知公告-空军军医大学研究生院",
+    "url": "https://www.fmmu.edu.cn/yjsy/index/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "sha256": "7fe6be15ab23326e44ad4c60541b41431307af0c7bf638a2991a71e1d4af839f",
+    "result": "list parsed",
+    "final_url": "https://www.fmmu.edu.cn/yjsy/index/tzgg.htm",
+    "template": "VSB-like",
+    "recognition": {
+      "mode": "自动识别",
+      "region": "div.conright"
+    },
+    "count": 6,
+    "dated": 6,
+    "titles": true,
+    "links": true,
+    "first": [
+      {
+        "title": "关于2027年博士研究生报名资格审查的通知",
+        "url": "https://www.fmmu.edu.cn/yjsy/info/1057/4430.htm",
+        "date": "2026-11-30"
+      }
+    ],
+    "last": [
+      {
+        "title": "关于公示2027年地方推免生拟录取名单的通知",
+        "url": "https://www.fmmu.edu.cn/yjsy/info/1057/4370.htm",
+        "date": "2026-09-30"
+      }
+    ],
+    "pagination_url": "https://www.fmmu.edu.cn/yjsy/index/tzgg/133.htm",
+    "pagination": "second page parsed",
+    "second_count": 6,
+    "second_new": 6,
+    "second_overlap": 0,
+    "reason": "",
+    "duration": 1.61
+  },
+  {
+    "school": "新疆大学",
+    "column": "通知公告-新疆大学",
+    "url": "https://www.xju.edu.cn/xwzx/tzgg.htm",
+    "test": "online",
+    "tested_at": "2026-12-09 12:03:45+0800",
+    "is985": false,
+    "is211": true,
+    "double_first_class": true,
+    "result": "failed",
+    "category": "network",
+    "reason": "ClientConnectorDNSError: Cannot connect to host www.xju.edu.cn:443 ssl:default [getaddrinfo failed]",
+    "duration": 4.813
+  }
+]

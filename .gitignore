@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+/data/
+/state.json
+/state.sqlite3*
+.venv/

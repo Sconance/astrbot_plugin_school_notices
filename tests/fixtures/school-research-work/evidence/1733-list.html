@@ -1,0 +1,434 @@
+﻿<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="renderer" content="webkit">
+        <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+        <meta name="referrer" content="always">
+        <title>通知公告-地大办公室</title><meta name="pageType" content="2">
+<meta name="pageTitle" content="通知公告">
+<META Name="keywords" Content="地大办公室,通知公告" />
+
+        <link rel="stylesheet" href="css/bootstrap.css" />
+        <link rel="stylesheet" href="css/component.css" />
+        
+        <link rel="stylesheet" href="css/base.css" />
+        <link rel="stylesheet" href="css/swiper.css" />
+        <link rel="stylesheet" href="css/media.css" />
+        <script type="text/javascript" src="js/bdtxk.js"></script>
+        <script type="text/javascript" src="js/modernizr.js"></script>
+        <script type="text/javascript" src="js/dlmenu.js"></script>
+        <script type="text/javascript" src="js/superslide.js"></script>
+        <script type="text/javascript" src="js/fancybox.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/ie.css" />
+<!--[if lt IE 9]>
+<script src="js/jqueryie.js"></script>
+<script type="text/javascript" src="js/ie.js"></script>
+<![endif]-->
+<!--Announced by Visual SiteBuilder 9-->
+<script language="javascript" src="_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:7765626265723230747f475250545742000400004f55 -->
+<link rel="stylesheet" type="text/css" href="list.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1011,'/list.jsp',-1,1963689943)</script>
+</head>
+    <body>
+          
+       <div class="bg_search">
+          <div class="search_close"><img src="img/close.png"></div>
+         <div class="search"><!-- 3.1.3版本 -->
+
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><script language="javascript" src="/system/resource/openapp/search/js/containsHtmlTags.js"></script><script language="javascript" src="/system/resource/openapp/search/layui/layui.js"></script><div id="divu0"></div>
+<script type="text/html" id="htmlu0">
+    <div id="appu0">
+        <div v-if="!isError">
+            <input type="text" class="ssk" autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit">
+            <input class="ss" name="submit_button" type="button" value="搜索" v-on:click="onSubmit()"/>
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu0").html($("#htmlu0").text());
+</script>
+<script>
+    var appOwner = "1963689943";
+    var token = 'tourist';
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu0",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/aop_views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+
+<script>
+   var appElementu0 = document.querySelector("#appu0");
+   if (appElementu0 && appElementu0.__vue__) {
+
+   } else {
+      $("#divu0").html($("#htmlu0").text());
+      var appOwner = "1963689943";   
+      var urlPrefix = "/aop_component/";
+      var ifLogin="";
+      var token = ifLogin=='true'?gettoken(10, true).trim():'tourist';
+      if (containsHtmlTags(token) || !token) { 
+         token = 'tourist';
+      }
+      jQuery.support.cors = true;
+      $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+      });
+      var queryInfou0 = {
+        query: {
+            keyWord: "",//搜索关键词
+            owner: appOwner,
+            token: token,
+            urlPrefix: urlPrefix,
+            lang:"i18n_zh_CN"
+        },
+        isError: false
+      };
+      function keyUpFunu0(e){
+        var theEvent = e || window.event;
+        var keyCode = theEvent.keyCode || theEvent.which || theEvent.charCode;
+        if(keyCode == 13){
+          onSubmitu0();
+        }
+      };
+
+      function onSubmitu0(e) {
+        queryInfou0.query.keyWord= $("#appu0  .qwss").val();
+        
+        var url = "/aop_views/search/modules/resultpc/soso.html";      
+        if ("10" == "1" || "10" == "2") {
+           url = "" + url;
+        }
+        var query = queryInfou0.query;
+        if (url.indexOf("?") > -1) {
+            url = url.split("?")[0];
+        }
+        if (query.keyWord) {
+            var query = new Base64().encode(JSON.stringify(query));
+            window.open(url + "?query=" + query);
+        } else {
+            alert("请填写搜索内容")
+        }
+      };
+   }
+</script></div>
+         <div class="bg_ss"></div>
+       </div>
+    
+        <div class="header">
+            <div class="head">
+                <div class="top_link">
+                    <script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="/system/resource/js/openlink.js"></script><a href="https://www.cug.edu.cn/" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1963689943, 82801)">学校官网</a>
+<a href="http://sfrz.cug.edu.cn/tpass/login?service=http%3A%2F%2Foa.cug.edu.cn%2Fseeyon%2Fcaslogin.jsp" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1963689943, 82803)">办公平台</a>
+<a href="#" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1963689943, 82804)">师生服务大厅</a>
+
+                    
+                </div>
+                <div class="bg_dh">
+                    <div class="logo">
+<!-- 网站logo图片地址请在本组件"内容配置-网站logo"处填写 -->
+<a href="index.htm" title="学校办公室新"><img src="img/logo.png"></a></div>
+                    <div class="dh"><div id="menu-wrap">
+<ul id="menu" class="dh_l">                       
+<li>
+ <a href="bmgk/bmjj.htm" title="部门概况">部门概况</a>
+ <ol>
+   <li><a href="bmgk/bmjj.htm" title="部门简介">部门简介</a></li>
+   <li><a href="bmgk/xrld.htm" title="现任领导">现任领导</a></li>
+   <li><a href="bmgk/jgsz.htm" title="机构设置">机构设置</a></li>
+ </ol>
+</li> 
+<li>
+ <a href="gzdt.htm" title="工作动态">工作动态</a>
+</li> 
+<li>
+ <a href="https://service.cug.edu.cn/index.htm" title="师生服务大厅">师生服务大厅</a>
+</li> 
+<li>
+ <a href="https://i.cug.edu.cn/web/?CASLOGIN=CASLOGIN#/1jh0mf1newk8w17j2w1qnpkpb21u18t911w1/sys-portal/1jh0mf23swk6w17jlw3qkrkr02tupoic35w1/1jh0mf289wk6w17jnw2o5ru6v2aladpa12w1" title="办公平台">办公平台</a>
+</li> 
+</ul>
+
+</div></div>
+                    <div class="phone_dh"><div id="dl-menu" class="dl-menuwrapper">
+<button id="dl-menu-button">
+ <span></span>
+ <span></span>
+ <span style="margin-bottom: 0;"></span>
+</button>
+<ul class="dl-menu">
+<li>
+<a href="index.htm">首页</a>
+</li>
+<li>
+<a href="bmgk/bmjj.htm">部门概况</a>
+<ul class="dl-submenu">
+<li class="dl-back"><a>返回上一级</a></li>
+<li><a href="bmgk/bmjj.htm">部门简介</a>
+</li>
+<li><a href="bmgk/xrld.htm">现任领导</a>
+</li>
+<li><a href="bmgk/jgsz.htm">机构设置</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="gzdt.htm">工作动态</a>
+</li>
+<li>
+<a href="https://service.cug.edu.cn/index.htm">师生服务大厅</a>
+</li>
+<li>
+<a href="https://i.cug.edu.cn/web/?CASLOGIN=CASLOGIN#/1jh0mf1newk8w17j2w1qnpkpb21u18t911w1/sys-portal/1jh0mf23swk6w17jlw3qkrkr02tupoic35w1/1jh0mf289wk6w17jnw2o5ru6v2aladpa12w1">办公平台</a>
+</li>
+</ul>
+</div></div>
+                    <a class="search_bar"></a>
+                </div>
+            </div>
+        </div>
+       
+        
+        
+         
+        <div class="banner">    
+
+            <a href=""><img src="images/bandd.png"></a>   
+        
+
+</div>
+        <div class="w100 bg_main">
+            <div class="main">
+                <div class="m_l">
+                    <div class="yjlm">
+                        <h6>
+通知公告</h6>
+                    </div>
+                    <div class="ejdh"><ul>
+                            
+</ul></div>
+                    <div class="sunav"><div id="dl-menu2" class="dl-menuwrapper">
+<button id="dl-menu-button">
+ <span></span>
+ <span></span>
+ <span style="margin-bottom: 0;"></span>
+</button>
+<ul class="dl-menu">
+</ul>
+</div></div>
+                </div>
+                <div class="m_r">
+                    <div class="dqlm">
+                        <h6>
+通知公告</h6>
+                        <div class="dqwz">        
+            
+                <a href="index.htm">首页</a>
+
+             > 
+                <a href="tzgg.htm">通知公告</a>
+</div>
+                    </div>
+                    <div class="btlist">
+
+
+<script language="javascript" src="/system/resource/js/centerCutImg.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><ul>
+                            
+<li id="line_u11_0">
+ <a href="info/1011/6388.htm" title="学校办公室拟聘任科级干部人员公示">学校办公室拟聘任科级干部人员公示</a>
+ <span class="time">2026-11-26</span>
+</li>     
+    <span id="section_u11_0" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+<li id="line_u11_1">
+ <a href="https://i.cug.edu.cn/web/#/current/km-news/kmNewsMain/view/1k2ifb8t1wrlw25oscw22l3ooq3q8aaor7w1" title="关于2026年中秋节、国庆节放假安排及作息时间调整的通知">关于2026年中秋节、国庆节放假安排及作息时间调整的通知</a>
+ <span class="time">2026-09-18</span>
+</li>     
+    <span id="section_u11_1" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+<li id="line_u11_2">
+ <a href="https://oa.cug.edu.cn/seeyon/bulData.do?method=bulView&bulId=-6610371672617956708&rnd=0.1208414597373646&rnd=0.855491895221463" title="关于2025年“五一”放假安排及作息时间调整的通知">关于2025年“五一”放假安排及作息时间调整的通知</a>
+ <span class="time">2025-04-29</span>
+</li>     
+    <span id="section_u11_2" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+<li id="line_u11_3">
+ <a href="info/1011/5129.htm" title="学校办公室2024年秋季学期招聘助管通知">学校办公室2024年秋季学期招聘助管通知</a>
+ <span class="time">2024-09-20</span>
+</li>     
+    <span id="section_u11_3" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+<li id="line_u11_4">
+ <a href="info/1011/5034.htm" title="关于2024年端午节放假安排的通知">关于2024年端午节放假安排的通知</a>
+ <span class="time">2024-05-27</span>
+</li>     
+    <span id="section_u11_4" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+<li id="line_u11_5">
+ <a href="info/1011/5035.htm" title="关于2024年“五一”放假安排及作息时间调整的通知">关于2024年“五一”放假安排及作息时间调整的通知</a>
+ <span class="time">2024-04-17</span>
+</li>     
+    <span id="section_u11_5" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+<li id="line_u11_6">
+ <a href="info/1011/4981.htm" title="关于2024年清明节放假安排的通知">关于2024年清明节放假安排的通知</a>
+ <span class="time">2024-03-27</span>
+</li>     
+    <span id="section_u11_6" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+<li id="line_u11_7">
+ <a href="info/1011/4961.htm" title="学校办公室2024年春季学期招聘助管通知">学校办公室2024年春季学期招聘助管通知</a>
+ <span class="time">2024-03-05</span>
+</li>     
+    <span id="section_u11_7" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+<li id="line_u11_8">
+ <a href="info/1011/4960.htm" title="学校总值班室2024年3月值班安排的通知">学校总值班室2024年3月值班安排的通知</a>
+ <span class="time">2024-02-28</span>
+</li>     
+    <span id="section_u11_8" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+<li id="line_u11_9">
+ <a href="info/1011/4890.htm" title="关于学校总值班室2023年12月值班安排的通知">关于学校总值班室2023年12月值班安排的通知</a>
+ <span class="time">2023-11-30</span>
+</li>     
+    <span id="section_u11_9" style="display:none;"><hr style="height:1px;border:none;border-top:1px dashed #CCCCCC;"></span>
+</ul>
+<div class="fy">
+<link rel="stylesheet" Content-type="text/css" href="/system/resource/css/pagedown/sys.css"><div class="pb_sys_common pb_sys_normal pb_sys_style1" style="margin-top:0px;text-align:center;"><span class="p_pages"><span class="p_first_d p_fun_d">首页</span><span class="p_prev_d p_fun_d">上页</span><span class="p_no_d">1</span><span class="p_no"><a href="tzgg/10.htm">2</a></span><span class="p_no"><a href="tzgg/9.htm">3</a></span><span class="p_no"><a href="tzgg/8.htm">4</a></span><span class="p_no"><a href="tzgg/7.htm">5</a></span><span class="p_dot">...</span><span class="p_no"><a href="tzgg/1.htm">11</a></span><span class="p_next p_fun"><a href="tzgg/10.htm">下页</a></span><span class="p_last p_fun"><a href="tzgg/1.htm">尾页</a></span></span></div>                
+</div><script>_showDynClickBatch(['dynclicks_u11_6388','dynclicks_u11_6268','dynclicks_u11_5528','dynclicks_u11_5129','dynclicks_u11_5034','dynclicks_u11_5035','dynclicks_u11_4981','dynclicks_u11_4961','dynclicks_u11_4960','dynclicks_u11_4890'],[6388,6268,5528,5129,5034,5035,4981,4961,4960,4890],"wbnews", 1963689943)</script></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="foot">
+                <div class="foot_lg">    
+<img src="img/foot_lg.png">
+
+</div>
+                <div class="copy"><!-- 版权内容请在本组件"内容配置-版权"处填写 -->
+<p>Copyright © CUG all rights reserved 版权所有：中国地质大学（武汉）学校办公室</p></div>
+            </div>
+        </div>
+        
+        <script type="text/javascript">
+            $(function() {
+                $('#dl-menu').dlmenu();
+            });$(function() {
+                $('#dl-menu2').dlmenu();
+            });
+        </script>
+        <script>window.onload=function(){  
+ if($(window).scrollTop()<=200){
+    $('.header').removeClass('header1');
+}
+else if($(window).scrollTop()>200){
+    $('.header').addClass('header1');
+} 
+} 
+$(window).scroll(function(){
+ if($(window).scrollTop()<=200){
+    $('.header').removeClass('header1');
+}
+else if($(window).scrollTop()>200){
+    $('.header').addClass('header1');
+} 
+})</script> <script>
+                            jQuery('.search_bar').on('click',function(){
+        jQuery('.bg_search').addClass('block');
+    });
+ jQuery('.search_close').on('click',function(){
+        jQuery('.bg_search').removeClass('block');
+    });
+                </script>
+       <script type="text/javascript" src="js/swiper.js"></script>
+       <script>
+          var swiper = new Swiper(".banSwiper", {
+            spaceBetween: 0,
+            centeredSlides: true,
+            autoplay: {
+              delay: 2500,
+              disableOnInteraction: false,
+            },
+            pagination: {
+              el: ".swiper-pagination",
+              clickable: true,
+            },
+            navigation: {
+              nextEl: ".swiper-button-next",
+              prevEl: ".swiper-button-prev",
+            },
+            
+            
+          });
+          
+        </script>
+        
+    </body>
+</html>

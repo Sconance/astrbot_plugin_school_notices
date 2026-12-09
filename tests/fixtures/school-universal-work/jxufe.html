@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="renderer" content="webkit">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no,date=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <meta name="keywords" content="江西省经济预测与决策研究中心" />
+    <meta name="description" content="江西省经济预测与决策研究中心" />
+    <title>通知公告</title>
+    <link rel="stylesheet" href="/statics/yczx/static/css/reset.css">
+    <link rel="stylesheet" href="/statics/yczx/static/css/aos.css">
+    <link rel="stylesheet" href="/statics/yczx/static/css/index.css">
+    <link rel="stylesheet" href="/statics/yczx/static/css/list.css">
+      <script src="/statics/yczx/static/js/jquery-3.5.0.min.js"></script>
+
+</head>
+
+<body>
+        <div class="search-top-box">
+        <h3>请输入您搜索的信息！</h3>
+        <div class="search-input">
+
+            <input type="text" id="keyword" name="keyword" class="inp">
+            <button type="button" type="submit" id="btnsubmit" class="btn btn-light btn-lg sub">搜 索</button>
+        </div>
+        <div class="close-but">X</div>
+    </div>
+        
+        
+    <script>
+    $(function () {
+        // 你的搜索按钮点击事件
+        $('.sub').click(function () {
+            var search = $('#keyword').val();
+            let obj = {
+                field: "",
+                inputorder: "1",
+                keyword: search,
+                messagetype: "",
+                siteid: "111",
+                size: "8",
+                time: "all"
+            }
+            sessionStorage.setItem("lastname", JSON.stringify(obj))
+            window.location.href = "/fullsearchs/list.html";
+        });
+    });
+    //绑定回车键
+    $('.inp').bind('keypress', function (event) {
+        if (event.keyCode == "13") {
+            var search = $('#keyword').val();
+            let obj = {
+                field: "",
+                inputorder: "1",
+                keyword: search,
+                messagetype: "",
+                siteid: "111",
+                size: "8",
+                time: "all"
+            }
+            sessionStorage.setItem("lastname", JSON.stringify(obj))
+            window.location.href = "/fullsearchs/list.html";
+        }
+    });
+</script>    
+    
+
+<!-- 顶部头部（校徽+标题已合并为一张图片） -->
+    <header class="header">
+        <div class="fixed-container">
+            <div class="header-left">
+              <a href="https://efdrc.jxufe.edu.cn/"> <img src="/statics/yczx/static/images/jjyc.png" alt="" class="header-logo-img" /> </a>
+            </div>
+            <div class="header-right">
+                <a href="https://www.jxufe.edu.cn/" class="school-home">学校主页</a>
+                <img src="/statics/yczx/static/images/search.png" alt="搜索" class="search-icon" />
+            </div>
+        </div>
+    </header>
+    <script>
+        // 搜索
+        $(".search-icon").click(function () {
+            $(".search-top-box").slideToggle().addClass("on");
+        })
+
+        $(".search-top-box .close-but").click(function () {
+            $(".search-top-box").removeClass("on").slideToggle();
+        })
+    </script>
+    <!-- 导航栏（深红底色，大间距） -->
+    <nav class="nav">
+        <div class="fixed-container">
+            <ul>
+                <li><a href="/">首页</a></li>
+                <li><a href="news-list-gkjj.html">概况简介</a></li>
+                <li><a href="news-list-xwdt.html">新闻动态</a></li>
+                <li><a href="news-list-yjtd.html">研究团队</a></li>
+                <li><a href="news-list-djgz.html">党建工作</a></li>
+                <li><a href="news-list-guojijiaoliu.html">国际交流</a></li>
+                <li><a href="news-list-rcpy.html">人才培养</a></li>                                                 
+            </ul>
+        </div>
+    </nav>
+    <div class="bgtp">
+        <img src="/statics/yczx/static/images/lbbjt.png" alt="">
+
+        <div class="lblj">
+            <div class="breadcrumb">
+               
+            <a href="\" class="a1">首页</a><span>></span><a href="news-list-tzgg.html" class="a1">通知公告</a><span>></span>             </div>
+
+            <div class="title">通知公告</div>
+        </div>
+    </div>
+
+    <div class="list-nav">
+        <div class="wp">
+            <ul class="navbox">
+              	            </ul>
+                 
+           <script>
+            $(".list-nav li>a:contains('通知公告')").attr("class", "active");
+          </script>     
+        </div>
+    </div>
+
+    <div class="list-container">
+        <div class="wp-list">
+            <div class="list-box">
+                <ul>
+                    
+                    <script type="text/javascript" src="/statics/js/jquery.min.js"></script>
+
+    <style type="text/css">
+    #mypages_27 a{
+        display: none;
+    }
+    #mypages_27 .first,#mypages_27 .next,#mypages_27 .last,#mypages_27 .active,#mypages_27 .active~a,#mypages_27 .next+a,#mypages_27 .prev{
+        display: inline-block;
+    }
+    #mypages_27 a.hover{
+        display: none;
+    }
+    </style>
+<div id="all_list_27" class="all_list"></div>
+
+    <div id="mypages_27" class="mypages"></div>
+    
+<script>
+
+    $(function(){
+        show_lists_27(1)
+
+        $("#go").click(function(){
+            show_lists_27(parseInt($("#get_currentPage").val()));
+        })
+    })
+
+    function show_lists_27(page){
+        $.ajax({
+          url:"api-ajax_list-"+page+".html",
+          type:"post",
+          async:false,
+          data:{"ajax_type":["111_news",27,111,"news","m-d",60,8,["is_top DESC","displayorder DESC","inputtime DESC"],""],"is_ds":1},
+          dataType:"JSON",
+          success:function(data){
+            if(data.total){
+                if(data.data.length){
+                    
+        var str = "<ul>";
+        $.each(data.data,function(index,result){
+            var ol = result.ol;
+            var url = result.url;
+            var outlink = result.outlink;
+            var category_url = result.category_url;
+              var inputtime = result.inputtime;  var inputtime_year = result.inputtime_year;  var title = result.title;  var description = result.description;
+            str+="<li><a href='"+url+"'><div class='list-left'><div class='month'>"+inputtime+"</div><div class='year'>"+inputtime_year+"</div></div><div class='list-right'><h4>"+title+"</h4><p>"+description+"</p></div></a></li>";
+            
+        }); 
+        str+="</ul>";
+        $("#all_list_27").html(str);
+
+        var total = data.total;
+        var yemashu = Math.ceil(total/8);
+
+        if(total>8){
+            
+        var pages = "共<span class='defalt_total'>"+total+"</span>条";
+
+        pages +="<a class='first' href='javascript:void(0);' onclick='show_lists_27(1)'>首页</a>";
+
+        var shangyiye = page - 1;
+        if (shangyiye > 0) {
+            pages +="<a class='prev' href='javascript:void(0);' onclick='show_lists_27("+shangyiye+")'>上一页</a>";
+        }
+        for (var i = 0; i < yemashu ; i++) {
+            j = i+1;
+            if(page==j){
+                var c = 'class="active"';
+            }else{
+                var c = '';
+            }
+
+            if(j-page>5){
+               pages +="<a class='hover' href='javascript:void(0);' "+c+" onclick='show_lists_27("+j+")'>"+j+"</a>"; 
+            }else{
+                pages +="<a href='javascript:void(0);' "+c+" onclick='show_lists_27("+j+")'>"+j+"</a>";
+            }
+        } 
+        var xiayiye = page + 1;
+        if (xiayiye <= yemashu) {
+           pages+="<a class='next' href='javascript:void(0);' onclick='show_lists_27("+xiayiye+")'>下一页</a>";
+        }
+
+        pages +="<a class='last' href='javascript:void(0);' onclick='show_lists_27("+yemashu+")'>尾页</a>";
+
+        pages+='<span>跳转到</span> <select class="page_zdy" onchange="show_lists_27(parseInt($(this).val()))">';
+        for (var o = 0; o < yemashu ; o++) {
+            p = o + 1;
+            if(page==p){
+                var c = 'selected="selected"';
+            }else{
+                var c = '';
+            }
+            pages+="<option "+c+" value="+p+">"+p+"</option>";
+        } 
+        pages+="</select>";
+
+        }
+        $("#mypages_27").html(pages);
+   
+                }else{
+                    $("#all_list_27").html('暂无数据');
+                }
+            }else{
+                $("#all_list_27").html(data.msg);
+            }
+          },
+           error: function() {}
+        })
+    }
+
+    </script>
+                </ul>
+
+
+                    <!-- ajax的翻页样式 -->
+    <style>
+      .mypages a {
+        display: none;
+      }
+
+      .mypages .first,
+      .mypages .next,
+      .mypages .last,
+      .mypages .active,
+      .mypages .active ~ a,
+      .mypages .next + a,
+      .mypages .prev {
+        display: inline-block;
+        height: 26px;
+        line-height: 26px;
+        padding-left: 10px;
+        padding-right: 10px;
+        margin-left: 5px;
+        border: 1px solid #e3e3e3;
+        border-radius: 5px;
+      }
+
+      .mypages a.hover {
+        display: none;
+      }
+
+      .mypages {
+        margin: 20px auto;
+        display: table;
+        padding-top: 20px;
+      }
+
+      .mypages a {
+        margin-left: 10px;
+        color: #000;
+      }
+
+      .mypages span {
+        margin-left: 10px;
+      }
+
+      .mypages select {
+        height: 26px;
+        line-height: 26px;
+        padding-left: 10px;
+        padding-right: 10px;
+        margin-left: 5px;
+        border: 1px solid #e3e3e3;
+        border-radius: 5px;
+      }
+    </style>
+            </div>
+        </div>
+    </div>
+
+
+
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- 主内容行：左侧(上logo+下联系) + 右侧公众号 -->
+            <div class="footer-main">
+                <!-- 左侧组合区 -->
+                <div class="footer-left-group">
+                    <div class="footer-logo">
+                        <img src="/statics/yczx/static/images/jjyc.png" alt="江西财经大学区域国别研究院" class="footer-logo-img">
+                    </div>
+                    <div class="footer-contact">
+                        <h4>联系我们</h4>
+                        <p><img src="/statics/yczx/static/images/地址 (4).png" alt=""> 江西省南昌市昌北国家经济技术开发区双港东大街169号，江西财经大学蛟桥园校区北区综合楼六楼611室</p>
+                        <p><img src="/statics/yczx/static/images/形状结合.png" alt=""> 330013<img style="margin-left: 40px;" src="/statics/yczx/static/images/邮箱-F.png" alt="">ywang@jxufe.edu.cn</p>
+                    </div>
+                </div>
+                <!-- 
+                <div class="footer-right-group">
+                    <div class="footer-wechat">
+                        <img src="/statics/yczx/static/images/位图.png" alt="微信公众号" class="footer-wechat-img">
+                    </div>
+                    <div><span>微信公众号</span></div>
+                </div>-->
+            </div>
+            <!-- 底部版权行（独立） -->
+            <div class="footer-bottom">
+                <p>Copyright© 2011–2026 All Rights Reserved. 江西省经济预测与决策研究中心 版权所有 技术支持:维网软件</p>
+            </div>
+        </div>
+    </footer>
+    <script src="/statics/yczx/static/js/swiper-bundle.min.js"></script>
+    <script src="/statics/yczx/static/js/jquery.SuperSlide.2.1.3.js"></script>
+    <script src="/statics/yczx/static/js/script.js"></script>
+    <script src="/statics/yczx/static/js/aos.js"></script>
+    <script src="/statics/yczx/static/js/index.js"></script>
+
+    <script>
+        AOS.init();
+    </script>
+    
+
+</body>
+
+</html>

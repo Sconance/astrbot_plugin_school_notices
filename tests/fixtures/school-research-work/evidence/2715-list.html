@@ -1,0 +1,399 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML><HEAD><TITLE>通知公告-陕西师范大学研究生招生信息网</TITLE><meta name="pageType" content="2">
+<meta name="pageTitle" content="通知公告">
+<META Name="keywords" Content="陕西师范大学研究生招生信息网" />
+
+
+
+
+
+<META charset="GB2312">
+<META content="IE=edge" http-equiv="X-UA-Compatible">
+<META name="viewport" content="width=device-width, initial-scale=1"><LINK rel="stylesheet" href="dfiles/9935/statics/shifan/css/bootstrap.min.jpg.css"><LINK rel="stylesheet" href="dfiles/9935/statics/shifan/css/css.jpg.css"><script src="dfiles/12026/jquery.js"></script>
+
+<!--Announced by Visual SiteBuilder 9-->
+<script language="javascript" src="_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:776562626572323069754752535357420004000041524f53 -->
+<link rel="stylesheet" type="text/css" href="list.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/vsbscreen.min.js" id="_vsbscreen" devices="pc|mobile|pad"></script>
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1006,'/list.jsp',-1,1403578136)</script>
+</HEAD>
+<BODY>
+<DIV><NAV role="navigation" class="navbar navbar-default topnavbg" style="background-color: #f8f8f7">
+<DIV class="container">
+<DIV class="navbar-header"><IMG class="logo-s" src="dfiles/9935/statics/shifan/i/logo_s.jpg"> </DIV>
+<DIV>
+<UL class="nav navbar-nav navbar-right">
+<LI><A href="http://www.snnu.edu.cn/" target="_blank" style="padding-left: 5px; padding-right: 5px"><SPAN>学校主页</SPAN></A> 
+<LI><A href="http://newyjs.snnu.edu.cn/index.htm" target="_blank" style="padding-left: 5px; padding-right: 5px"><SPAN>研究生院主页</SPAN></A> 
+<LI><A href="http://http://ygb.snnu.edu.cn/" target="_blank" style="padding-left: 5px; padding-right: 5px"><SPAN>研工部主页</SPAN></A> 
+<LI><A href="http://yt.snnu.edu.cn" target="_blank" style="font-weight: bold; color: #b20000; padding-left: 5px; padding-right: 5px"><SPAN style="color: #b20000">English</SPAN></A> </LI></UL>
+<DIV class="navbar-right" target style="margin-top: 0px; margin-right: 15px"><!-- 3.1.3版本 -->
+
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><script language="javascript" src="/system/resource/openapp/search/js/containsHtmlTags.js"></script><script language="javascript" src="/system/resource/openapp/search/layui/layui.js"></script><div id="divu0" style="float:right;"></div>
+<script type="text/html" id="htmlu0">
+    <div id="appu0">
+        <div v-if="!isError" >
+            <input type="text" style="height:33px; width:266px; border:1px solid #D1D1D1; padding-left:5px; color:#888; float: left;" placeholder="关键字搜索..." autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit">
+            <input  name="submit_button" type="image" src="dfiles/9935/statics/shifan/i/sousuo.jpg" value=" " v-on:click="onSubmit()"/>
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu0").html($("#htmlu0").text());
+</script>
+<script>
+    var appOwner = "1403578136";
+    var token = gettoken(10);
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu0",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/aop_views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+
+<script>
+   var appElementu0 = document.querySelector("#appu0");
+   if (appElementu0 && appElementu0.__vue__) {
+
+   } else {
+      $("#divu0").html($("#htmlu0").text());
+      var appOwner = "1403578136";   
+      var urlPrefix = "/aop_component/";
+      var ifLogin="";
+      var token = ifLogin=='true'?gettoken(10, true).trim():'tourist';
+      if (containsHtmlTags(token) || !token) { 
+         token = 'tourist';
+      }
+      jQuery.support.cors = true;
+      $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+      });
+      var queryInfou0 = {
+        query: {
+            keyWord: "",//搜索关键词
+            owner: appOwner,
+            token: token,
+            urlPrefix: urlPrefix,
+            lang:"i18n_zh_CN"
+        },
+        isError: false
+      };
+      function keyUpFunu0(e){
+        var theEvent = e || window.event;
+        var keyCode = theEvent.keyCode || theEvent.which || theEvent.charCode;
+        if(keyCode == 13){
+          onSubmitu0();
+        }
+      };
+
+      function onSubmitu0(e) {
+        queryInfou0.query.keyWord= $("#appu0  .qwss").val();
+        
+        var url = "/aop_views/search/modules/resultpc/soso.html";      
+        if ("10" == "1" || "10" == "2") {
+           url = "" + url;
+        }
+        var query = queryInfou0.query;
+        if (url.indexOf("?") > -1) {
+            url = url.split("?")[0];
+        }
+        if (query.keyWord) {
+            var query = new Base64().encode(JSON.stringify(query));
+            window.open(url + "?query=" + query);
+        } else {
+            alert("请填写搜索内容")
+        }
+      };
+   }
+</script><A href="http://www.snnu.edu.cn/xxgk/xxdt.htm" target="_blank" style="height: 37px; float: right; line-height: 37px; margin-right: 15px">学校地图</A> 
+<DIV class="clear"></DIV></DIV></DIV></DIV></NAV></DIV><NAV role="navigation" class="navbar navbar-default nav-one">
+<DIV class="container"><ul class="nav navbar-nav mainmenuj">
+
+            <li><a href="index.htm">网站首页<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                    <!--[if lte IE 6]></a><![endif]-->
+                    </li>
+            <li class="dropdown" style="white-space: nowrap;"><a href="zsjz.htm">招生简章<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                    <!--[if lte IE 6]><table><tr><td><![endif]-->
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="zsjz/bsyjszsjz.htm">博士研究生招生简章<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="zsjz/ssyjszsjz.htm">硕士研究生招生简章<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="zsjz/gatyjszsjz.htm">港澳台研究生招生简章<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="zsjz/gfsfbyszzgdjysszsjz.htm">公费师范毕业生在职攻读教育硕士招生简章<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                    </ul>
+                    <!--[if lte IE 6]></td></tr></table></a><![endif]-->
+                    </li>
+            <li class="dropdown" style="white-space: nowrap;"><a href="#">考试大纲<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                    <!--[if lte IE 6]><table><tr><td><![endif]-->
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="zsdg/bsyjs.htm">博士研究生<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="ksdg.htm">硕士研究生<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                    </ul>
+                    <!--[if lte IE 6]></td></tr></table></a><![endif]-->
+                    </li>
+            <li class="dropdown" style="white-space: nowrap;"><a href="zxjh.htm">专项计划<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                    <!--[if lte IE 6]><table><tr><td><![endif]-->
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="zxjh/ssmzgccggrcjh.htm">少数民族高层次骨干人才计划<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="zxjh/gxszgzggjh.htm">高校思政工作骨干计划<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="zxjh/szkjszzgdmkszyllbszxjh.htm">思政课教师在职攻读马克思主义理论博士专项计划<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="zxjh/tydxssbzxjh.htm">退役大学生士兵专项计划<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="zxjh/gjyxzxxjspyjh.htm">国家优秀中小学教师培养计划<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                    </ul>
+                    <!--[if lte IE 6]></td></tr></table></a><![endif]-->
+                    </li>
+            <li class="dropdown" style="white-space: nowrap;"><a href="jzxj.htm">奖助学金<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                    <!--[if lte IE 6]><table><tr><td><![endif]-->
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="jzxj/jzxj.htm">奖助学金<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                    </ul>
+                    <!--[if lte IE 6]></td></tr></table></a><![endif]-->
+                    </li>
+            <li class="dropdown" style="white-space: nowrap;"><a href="ssfc.htm">师生风采<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                    <!--[if lte IE 6]><table><tr><td><![endif]-->
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="ssfc/dsfc.htm">导师风采<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="ssfc/ycmy.htm">英才满园<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                    </ul>
+                    <!--[if lte IE 6]></td></tr></table></a><![endif]-->
+                    </li>
+            <li class="dropdown" style="white-space: nowrap;"><a href="xxgk.htm">信息公开<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                    <!--[if lte IE 6]><table><tr><td><![endif]-->
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="xxgk/nlqmdgs.htm">拟录取名单公示<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                    </ul>
+                    <!--[if lte IE 6]></td></tr></table></a><![endif]-->
+                    </li>
+            <li class="dropdown" style="white-space: nowrap;"><a href="xxcx.htm">信息查询<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                    <!--[if lte IE 6]><table><tr><td><![endif]-->
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="xxcx/zsdwlxfs.htm">招生单位联系方式<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="xxcx/lnfsx.htm">历年分数线<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="xxcx/cjcx.htm">成绩查询<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                    </ul>
+                    <!--[if lte IE 6]></td></tr></table></a><![endif]-->
+                    </li>
+            <li class="dropdown" style="white-space: nowrap;"><a href="xgxz.htm">相关下载<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                    <!--[if lte IE 6]><table><tr><td><![endif]-->
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="xgxz/dxxy.htm">定向协议<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="xgxz/mbyb.htm">模板样表<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                        <li><a href="xgxz/qtzl.htm">其他资料<!--[if gte IE 7]><!--></a><!--<![endif]--> 
+                        </li>
+                    </ul>
+                    <!--[if lte IE 6]></td></tr></table></a><![endif]-->
+                    </li>
+</ul>
+</DIV></NAV>
+<DIV class="sloganbg2" style="height: 230px; background: url(dfiles/9935/uploadfile/2015/0520/20150520102013504.jpg) #fff no-repeat center top">
+<DIV class="container">
+<DIV class="sitetitle2">
+<H2>研究生招生信息网</H2>
+<H3>Graduates Enrollment of Shaanxi Normal University</H3></DIV></DIV></DIV>
+<DIV class="container homemain">
+<DIV class="row">
+<DIV class="col-md-3">
+<DIV class="row">
+<H3 class="underline lightgrey">通知公告</H3>
+<DIV class="list-cat"><ul>
+	 <li><a href="tzgg/bsyjszs.htm" target="_blank">博士研究生招生</a></li><li><a href="tzgg/ssyjszs.htm" target="_blank">硕士研究生招生</a></li><li><a href="tzgg/tmsjs.htm" target="_blank">推免生接收</a></li><li><a href="tzgg/gfsfbyszzgdjyss.htm" target="_blank">公费师范毕业生在职攻读教育硕士</a></li><li><a href="tzgg/gatyjszs.htm" target="_blank">港澳台研究生招生</a></li><li><a href="tzgg/xyzsgzdt.htm" target="_blank">学院招生工作动态</a></li>
+		</ul>
+</DIV></DIV>
+<DIV class="row">
+<H3 class="underline lightgrey"><!--<span class="glyphicon glyphicon-search pull-right lightergrey"></span>-->站内搜索</H3>
+<DIV class="lightgreybox">
+<FORM role="form" class="form-inline" method="get"><!--<input type="text" name="info[title]" id="title" value="" class="input-text search-text">--><INPUT id="keywords" class="form-control" type="input" name="info[keywords]" placeholder="输入要搜索的内容"> <INPUT type="hidden" value="content" name="m"> <INPUT type="hidden" value="search" name="c"> <INPUT type="hidden" value="init" name="a"> <INPUT type="hidden" value="31" name="catid"> <INPUT type="hidden" value="1" name="dosubmit"><BUTTON class="btn btn-success" type="submit">搜索</BUTTON> </FORM></DIV></DIV>
+<DIV class="row"><script type="text/javascript" src="dfiles/9935/statics/js/jquery.min.js"></script>
+<H3 class="underline lightgrey"><FONT color="red">访问人次：</FONT><FONT size="+0"><SPAN id="hits"><IMG src="/system/_component/jsq/counter.jsp?wbtreeid=1005&owner=1403578136&len=7&style=2&basenum=0&countertype=TOTAL_COUNTER"></FONT></H3></DIV></DIV>
+<DIV class="col-md-9">
+<DIV class="hasgap">
+<DIV class="row">
+<DIV class="col-md-12">
+<H3 class="underline lightgrey"><div>
+    当前位置: 
+                        <a href="index.htm">网站首页</a>
+                >>
+                <a href="tzgg.htm">通知公告</a>
+</div></H3>
+<DIV class="lightgreybox">
+
+
+<script language="javascript" src="/system/resource/js/centerCutImg.js"></script><script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><ul>
+                                  <li> <a href="info/1008/8371.htm" target="_blank" title="陕西师范大学2027年硕士研究生招生考试自命题科目试题袋拆封及条形码粘贴说明">陕西师范大学2027年硕士研究生招生考试自命题科目试题袋拆封及条形码粘贴说明</a><span style="color:#900; float:right; margin-right:30px;">2026年12月07日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1010/8361.htm" target="_blank" title="2027年公费师范毕业生攻读非全日制教育硕士拟录取考生名单公示">2027年公费师范毕业生攻读非全日制教育硕士拟录取考生名单公示</a><span style="color:#900; float:right; margin-right:30px;">2026年12月04日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1008/8351.htm" target="_blank" title="2027年硕士研究生招生考试资格审核不通过名单">2027年硕士研究生招生考试资格审核不通过名单</a><span style="color:#900; float:right; margin-right:30px;">2026年11月11日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1008/8321.htm" target="_blank" title="2027年硕士研究生招生考试网报公告">2027年硕士研究生招生考试网报公告</a><span style="color:#900; float:right; margin-right:30px;">2026年10月08日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1008/8311.htm" target="_blank" title="2027年硕士研究生招生章程">2027年硕士研究生招生章程</a><span style="color:#900; float:right; margin-right:30px;">2026年09月30日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="http://newyjs.snnu.edu.cn/info/1044/21390.htm" target="_blank" title="2027年公费师范毕业生攻读非全日制教育硕士招生简章">2027年公费师范毕业生攻读非全日制教育硕士招生简章</a><span style="color:#900; float:right; margin-right:30px;">2026年09月22日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1009/8261.htm" target="_blank" title="2027年招收推荐免试攻读研究生（含直博生）章程">2027年招收推荐免试攻读研究生（含直博生）章程</a><span style="color:#900; float:right; margin-right:30px;">2026年09月15日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1012/8251.htm" target="_blank" title="陕西师范大学2027年研究生招生宣讲会">陕西师范大学2027年研究生招生宣讲会</a><span style="color:#900; float:right; margin-right:30px;">2026年07月23日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1007/8231.htm" target="_blank" title="关于发放2026级博士研究生新生录取通知书的通知">关于发放2026级博士研究生新生录取通知书的通知</a><span style="color:#900; float:right; margin-right:30px;">2026年07月15日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1007/8221.htm" target="_blank" title="关于2026年博士研究生招生考试录取考生下载电子版调档函的通知">关于2026年博士研究生招生考试录取考生下载电子版调档函的通知</a><span style="color:#900; float:right; margin-right:30px;">2026年07月01日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1008/8181.htm" target="_blank" title="2027年硕士研究生招生考试（初试）部分科目调整公告">2027年硕士研究生招生考试（初试）部分科目调整公告</a><span style="color:#900; float:right; margin-right:30px;">2026年06月17日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1008/8191.htm" target="_blank" title="关于发放2026级硕士研究生新生录取通知书的通知">关于发放2026级硕士研究生新生录取通知书的通知</a><span style="color:#900; float:right; margin-right:30px;">2026年06月17日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="http://tyxy.snnu.edu.cn/info/1049/11413.htm" target="_blank" title="陕西师范大学体育学院关于调整体育学硕士研究生招生考试初试科目的公告">陕西师范大学体育学院关于调整体育学硕士研究生招生考试初试科目的公告</a><span style="color:#900; float:right; margin-right:30px;">2026年06月10日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="http://www.lit.snnu.edu.cn/info/1067/12995.htm" target="_blank" title="关于陕西师范大学文学院硕士研究生初试考试要求（867-中外文学综合）变更的说明">关于陕西师范大学文学院硕士研究生初试考试要求（867-中外文学综合）变更的说明</a><span style="color:#900; float:right; margin-right:30px;">2026年06月10日</span></li>
+                                </ul>
+<ul>
+                                  <li> <a href="info/1008/8131.htm" target="_blank" title="关于2026年硕士研究生招生考试录取考生下载电子版调档函的通知">关于2026年硕士研究生招生考试录取考生下载电子版调档函的通知</a><span style="color:#900; float:right; margin-right:30px;">2026年06月03日</span></li>
+                                </ul>
+</br>
+<div id="pages" class="text-c"><link rel="stylesheet" Content-type="text/css" href="/system/resource/css/pagedown/sys.css"><div class="pb_sys_common pb_sys_normal pb_sys_style2" style="margin-top:10px;text-align:center;"><span class="p_pages"><span class="p_first_d p_fun_d">首页</span><span class="p_prev_d p_fun_d">上页</span><span class="p_no_d">1</span><span class="p_no"><a href="tzgg/1.htm">2</a></span><span class="p_next p_fun"><a href="tzgg/1.htm">下页</a></span><span class="p_last p_fun"><a href="tzgg/1.htm">尾页</a></span></span></div></div>
+                                                            <div class="clearfix"></div>
+<script>_showDynClickBatch(['dynclicks_u4_8371','dynclicks_u4_8361','dynclicks_u4_8351','dynclicks_u4_8321','dynclicks_u4_8311','dynclicks_u4_7741','dynclicks_u4_8261','dynclicks_u4_8251','dynclicks_u4_8231','dynclicks_u4_8221','dynclicks_u4_8181','dynclicks_u4_8191','dynclicks_u4_8151','dynclicks_u4_8141','dynclicks_u4_8131'],[8371,8361,8351,8321,8311,7741,8261,8251,8231,8221,8181,8191,8151,8141,8131],"wbnews", 1403578136)</script></DIV></DIV></DIV>
+<DIV style="height: 20px"></DIV></DIV></DIV></DIV></DIV>
+<DIV class="copyright">
+<DIV class="container">办公地址：陕西师范大学长安校区文汇楼A段509室 &nbsp;&nbsp;&nbsp;通讯地址：陕西省西安市长安区西长安街620号陕西师范大学研究生招生办公室<BR>邮编：710119 &nbsp;&nbsp;&nbsp;电子邮件：yjsc4@snnu.edu.cn&nbsp;&nbsp;&nbsp;&nbsp;电话：029-85310346 </DIV></DIV><script src="dfiles/12008/bootstrap/3.3.5/js/bootstrap.min.js"></script><script src="dfiles/9935/statics/shifan/js/slder.js"></script><script>
+    /*  $(function () {
+        new SlideShow({
+        width:"100%",
+        nav: "#controller",
+        effect : "fade",
+        target: "#target",
+        activeClass: "active",
+        next: "#next",
+        prev: "#prev",
+        auto: true
+        })
+        })*/
+    </script><!--<script type="text/javascript">
+        var _bdhmProtocol = (("https:" == document.location.protocol) ? " https://" : " http://");
+        document.write(unescape("%3Cscript src='" + _bdhmProtocol + "hm.baidu.com/h.js%3F2a325015e06faa9499a3cb6104e52d91' type='text/javascript'%3E%3C/script%3E"));
+    </script>--></SPAN>
+
+</BODY></HTML>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

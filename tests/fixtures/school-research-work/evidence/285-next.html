@@ -1,0 +1,645 @@
+﻿<!DOCTYPE html>
+<html>
+    <head><title>通知公告-太原理工大学教务部</title><meta name="pageType" content="2">
+<meta name="pageTitle" content="通知公告">
+<META Name="keywords" Content="太原理工大学教务部，教务部" />
+
+        <meta charset="utf-8">
+        <meta name="referrer" content="no-referrer">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+        <link href="../css/common.css" rel="stylesheet" />
+        <link href="../css/list.css" rel="stylesheet" />
+        <link href="../css/media.css" rel="stylesheet" />
+        <!--[if lte IE 9]>
+        <script src="../js/ie.js"></script>
+        <![endif]-->
+    <!--Announced by Visual SiteBuilder 9-->
+<script language="javascript" src="../_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232307b75465752565742000300024150 -->
+<link rel="stylesheet" type="text/css" href="../list.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1057,'/list.jsp',-1,1396865704)</script>
+</head>
+    <body>
+        <script type="text/javascript" src="../js/jq.js"></script>
+        <script type="text/javascript" src="../js/public.js"></script>
+        <div class="header">
+            <div class="header-top1">
+                <div class="w90">
+                    <div class="h1 flex flex-c-center">
+                        <div class="logo">
+<a href="../index.htm" title="教务部"><img src="../img/logo.png" /></a></div>
+                        <div class="h1-right flexbox flex-c-center">
+                            <div class="h1-link"><script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="/system/resource/js/openlink.js"></script><ul class="flexbox">
+    <li><a href="https://www.tyut.edu.cn/" target="_blank" onclick="_addDynClicks(&#34;wburl&#34;, 1396865704, 112819)">学校首页</a></li>
+</ul>
+                            
+
+</div>
+                            <div class="search">
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script>
+<div id="divu2"></div>
+<script type="text/html" id="htmlu2">
+    <div id="appu2">
+        <div v-if="!isError">
+            <input type="text" class="searchbox qwss" autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit">
+            <input class="searchbutton" name="submit_button" type="submit" value="" v-on:click="onSubmit()"/>
+            <div class="button"></div>
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu2").html($("#htmlu2").text());
+</script>
+<script>
+    var appOwner = "1396865704";
+    var token = gettoken(10);
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu2",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/aop_views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script></div>
+                            <div class="nav-menu selectBut">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav"><ul class="flex">
+<li>
+<h3><a href="../index.htm">网站首页</a></h3>
+</li>                 
+<li>
+<h3><a href="../gk/bmjj.htm">概况</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../gk/bmjj.htm">部门简介</a></li>
+        <li><a href="../gk/jgsz.htm">机构设置</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../zyjs/zysz.htm">专业建设</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../zyjs/zysz.htm">专业设置</a></li>
+        <li><a href="../zyjs/pyms.htm">培养模式</a></li>
+        <li><a href="../zyjs/tsxm.htm">特色项目</a></li>
+        <li><a href="../zyjs/jxcg.htm">教学成果</a></li>
+        <li><a href="../zyjs/jgxm.htm">教改项目</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../kcjs/jpjc.htm">课程建设</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../kcjs/jpjc.htm">精品教材</a></li>
+        <li><a href="../kcjs/yzkc.htm">优质课程</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../sjjx/syjxsfzx.htm">实践教学</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../sjjx/syjxsfzx.htm">实验教学示范中心</a></li>
+        <li><a href="../sjjx/xnfzsyjxzx.htm">虚拟仿真实验教学中心</a></li>
+        <li><a href="../sjjx/yxbysj.htm">优秀毕业设计</a></li>
+        <li><a href="https://sysgx.tyut.edu.cn/index.htm" target="_blank">实验室开放</a></li>
+        <li><a href="../sjjx/jxsjjd.htm">教学实践基地</a></li>
+        <li><a href="../sjjx/xmssjjxgg.htm">项目式实践教学改革</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../jxzl/jcjxzz.htm">教学质量</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../shpg/index.htm">认证评估</a></li>
+        <li><a href="../jxzl/jcjxzz.htm">基层教学组织</a></li>
+        <li><a href="../jxzl/jxdd.htm">教学督导</a></li>
+        <li><a href="../jxzl/zlbg.htm">质量报告</a></li>
+        <li><a href="../jxzl/jxpj.htm">教学评价</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../jxyj.htm">教学研究</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../jxyj/jyzc.htm">教研政策</a></li>
+        <li><a href="../jxyj/jgqy.htm">教改前沿</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../gzzd/xxwj.htm">规章制度</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../gzzd/xxwj.htm">学校文件</a></li>
+        <li><a href="../gzzd/jwbwj.htm">教务部文件</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../fwzn/jxyw.htm">服务指南</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../fwzn/jxyw.htm">教学业务</a></li>
+        <li><a href="../fwzn/jsfw.htm">教师服务</a></li>
+        <li><a href="../fwzn/xsfw.htm">学生服务</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../dyzj.htm">党员之家</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../dyzj/dzbjs.htm">党支部建设</a></li>
+        <li><a href="../dyzj/xxcl.htm">学习材料</a></li>
+        <li><a href="../dyzj/djdt.htm">党建动态</a></li>
+    </ul>
+</div>
+</li>                 
+</ul></div>
+                </div>
+            </div>
+            <div class="list-banner"><img src="../img/list-banner.jpg" /></div>
+        </div>
+        <div class="header-top2">
+            <div class="w90">
+                <div class="nav"><ul class="flex">
+<li>
+<h3><a href="../index.htm">网站首页</a></h3>
+</li>                 
+<li>
+<h3><a href="../gk/bmjj.htm">概况</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../gk/bmjj.htm">部门简介</a></li>
+        <li><a href="../gk/jgsz.htm">机构设置</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../zyjs/zysz.htm">专业建设</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../zyjs/zysz.htm">专业设置</a></li>
+        <li><a href="../zyjs/pyms.htm">培养模式</a></li>
+        <li><a href="../zyjs/tsxm.htm">特色项目</a></li>
+        <li><a href="../zyjs/jxcg.htm">教学成果</a></li>
+        <li><a href="../zyjs/jgxm.htm">教改项目</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../kcjs/jpjc.htm">课程建设</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../kcjs/jpjc.htm">精品教材</a></li>
+        <li><a href="../kcjs/yzkc.htm">优质课程</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../sjjx/syjxsfzx.htm">实践教学</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../sjjx/syjxsfzx.htm">实验教学示范中心</a></li>
+        <li><a href="../sjjx/xnfzsyjxzx.htm">虚拟仿真实验教学中心</a></li>
+        <li><a href="../sjjx/yxbysj.htm">优秀毕业设计</a></li>
+        <li><a href="https://sysgx.tyut.edu.cn/index.htm" target="_blank">实验室开放</a></li>
+        <li><a href="../sjjx/jxsjjd.htm">教学实践基地</a></li>
+        <li><a href="../sjjx/xmssjjxgg.htm">项目式实践教学改革</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../jxzl/jcjxzz.htm">教学质量</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../shpg/index.htm">认证评估</a></li>
+        <li><a href="../jxzl/jcjxzz.htm">基层教学组织</a></li>
+        <li><a href="../jxzl/jxdd.htm">教学督导</a></li>
+        <li><a href="../jxzl/zlbg.htm">质量报告</a></li>
+        <li><a href="../jxzl/jxpj.htm">教学评价</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../jxyj.htm">教学研究</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../jxyj/jyzc.htm">教研政策</a></li>
+        <li><a href="../jxyj/jgqy.htm">教改前沿</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../gzzd/xxwj.htm">规章制度</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../gzzd/xxwj.htm">学校文件</a></li>
+        <li><a href="../gzzd/jwbwj.htm">教务部文件</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../fwzn/jxyw.htm">服务指南</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../fwzn/jxyw.htm">教学业务</a></li>
+        <li><a href="../fwzn/jsfw.htm">教师服务</a></li>
+        <li><a href="../fwzn/xsfw.htm">学生服务</a></li>
+    </ul>
+</div>
+</li>                 
+<li>
+<h3><a href="../dyzj.htm">党员之家</a></h3>
+<div class="sub">
+    <ul class="sub-h">
+        <li><a href="../dyzj/dzbjs.htm">党支部建设</a></li>
+        <li><a href="../dyzj/xxcl.htm">学习材料</a></li>
+        <li><a href="../dyzj/djdt.htm">党建动态</a></li>
+    </ul>
+</div>
+</li>                 
+</ul></div>
+            </div>
+        </div>
+        <div class="masklayer"></div>
+        <div class="navm-box">
+            <div class="link">
+
+
+                <ul class="flex-center flex-wrap">
+                                    <li><a href="https://www.tyut.edu.cn/" target="_blank" onclick="_addDynClicks(&#34;wburl&#34;, 1396865704, 112819)">学校首页</a></li>
+                </ul>
+            
+
+</div>
+            <ul class="nav-wrap"><li>
+    <a href="../index.htm">网站首页</a>
+</li>
+<li>
+    <a href="../gk/bmjj.htm">概况</a>
+    <div class="icon-jia"></div>
+    <dl>
+        <dt><a href="../gk/bmjj.htm">部门简介</a></dt>
+        <dt><a href="../gk/jgsz.htm">机构设置</a></dt>
+    </dl>
+</li>
+<li>
+    <a href="../zyjs/zysz.htm">专业建设</a>
+    <div class="icon-jia"></div>
+    <dl>
+        <dt><a href="../zyjs/zysz.htm">专业设置</a></dt>
+        <dt><a href="../zyjs/pyms.htm">培养模式</a></dt>
+        <dt><a href="../zyjs/tsxm.htm">特色项目</a></dt>
+        <dt><a href="../zyjs/jxcg.htm">教学成果</a></dt>
+        <dt><a href="../zyjs/jgxm.htm">教改项目</a></dt>
+    </dl>
+</li>
+<li>
+    <a href="../kcjs/jpjc.htm">课程建设</a>
+    <div class="icon-jia"></div>
+    <dl>
+        <dt><a href="../kcjs/jpjc.htm">精品教材</a></dt>
+        <dt><a href="../kcjs/yzkc.htm">优质课程</a></dt>
+    </dl>
+</li>
+<li>
+    <a href="../sjjx/syjxsfzx.htm">实践教学</a>
+    <div class="icon-jia"></div>
+    <dl>
+        <dt><a href="../sjjx/syjxsfzx.htm">实验教学示范中心</a></dt>
+        <dt><a href="../sjjx/xnfzsyjxzx.htm">虚拟仿真实验教学中心</a></dt>
+        <dt><a href="../sjjx/yxbysj.htm">优秀毕业设计</a></dt>
+        <dt><a href="https://sysgx.tyut.edu.cn/index.htm" target="_blank">实验室开放</a></dt>
+        <dt><a href="../sjjx/jxsjjd.htm">教学实践基地</a></dt>
+        <dt><a href="../sjjx/xmssjjxgg.htm">项目式实践教学改革</a></dt>
+    </dl>
+</li>
+<li>
+    <a href="../jxzl/jcjxzz.htm">教学质量</a>
+    <div class="icon-jia"></div>
+    <dl>
+        <dt><a href="../shpg/index.htm">认证评估</a></dt>
+        <dt><a href="../jxzl/jcjxzz.htm">基层教学组织</a></dt>
+        <dt><a href="../jxzl/jxdd.htm">教学督导</a></dt>
+        <dt><a href="../jxzl/zlbg.htm">质量报告</a></dt>
+        <dt><a href="../jxzl/jxpj.htm">教学评价</a></dt>
+    </dl>
+</li>
+<li>
+    <a href="../jxyj.htm">教学研究</a>
+    <div class="icon-jia"></div>
+    <dl>
+        <dt><a href="../jxyj/jyzc.htm">教研政策</a></dt>
+        <dt><a href="../jxyj/jgqy.htm">教改前沿</a></dt>
+    </dl>
+</li>
+<li>
+    <a href="../gzzd/xxwj.htm">规章制度</a>
+    <div class="icon-jia"></div>
+    <dl>
+        <dt><a href="../gzzd/xxwj.htm">学校文件</a></dt>
+        <dt><a href="../gzzd/jwbwj.htm">教务部文件</a></dt>
+    </dl>
+</li>
+<li>
+    <a href="../fwzn/jxyw.htm">服务指南</a>
+    <div class="icon-jia"></div>
+    <dl>
+        <dt><a href="../fwzn/jxyw.htm">教学业务</a></dt>
+        <dt><a href="../fwzn/jsfw.htm">教师服务</a></dt>
+        <dt><a href="../fwzn/xsfw.htm">学生服务</a></dt>
+    </dl>
+</li>
+<li>
+    <a href="../dyzj.htm">党员之家</a>
+    <div class="icon-jia"></div>
+    <dl>
+        <dt><a href="../dyzj/dzbjs.htm">党支部建设</a></dt>
+        <dt><a href="../dyzj/xxcl.htm">学习材料</a></dt>
+        <dt><a href="../dyzj/djdt.htm">党建动态</a></dt>
+    </dl>
+</li>
+</ul>
+            <div class="search_m">
+                
+
+
+
+<div id="divu8"></div>
+<script type="text/html" id="htmlu8">
+    <div id="appu8">
+        <div v-if="!isError">
+            <input type="text" class="searchbox qwss" autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit">
+            <input class="searchbutton" name="submit_button" type="submit" value="" v-on:click="onSubmit()"/>
+            <div class="button"></div>
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu8").html($("#htmlu8").text());
+</script>
+<script>
+    var appOwner = "1396865704";
+    var token = gettoken(10);
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu8",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/aop_views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+            </div>
+        </div>
+        <div class="main">
+            <div class="w90 flex flex-wrap">
+                <div class="main-left">
+                    <h3>
+通知公告</h3>
+                    <div class="lm-title flex flex-c-center">
+                        <h2>
+通知公告</h2>
+                        <div class="nav_menu"></div>
+                    </div>
+                    <ul class="nav-list"></ul>
+                </div>
+                <div class="main-right">
+                    <div class="main-title flex">
+                        <h2>
+通知公告</h2>
+                        <span class="local">        
+                <a href="../index.htm">网站首页</a>
+
+                 > 
+                <a href="../tzgg.htm">通知公告</a>
+</span>
+                    </div>
+                    <div class="content">
+
+
+<script language="javascript" src="/system/resource/js/centerCutImg.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><div class="txt-list">
+<ul>                            
+<li class="flex" id="line_u14_0">
+<a href="../info/1057/16705.htm" title="关于太原理工大学推荐2027届优秀本科毕业生免试攻读研究生名单的公示" class="line1">关于太原理工大学推荐2027届优秀本科毕业生免试攻读研究生名单的公示</a>
+<span>2026-09-13</span>
+</li>
+<li class="flex" id="line_u14_1">
+<a href="../content.jsp?urltype=news.NewsContentUrl&wbtreeid=1057&wbnewsid=16665" title="关于2022-2024年级2026-2027学年秋季学期通识选修课的选课通知" class="line1">关于2022-2024年级2026-2027学年秋季学期通识选修课的选课通知</a>
+<span>2026-09-07</span>
+</li>
+<li class="flex" id="line_u14_2">
+<a href="../info/1057/16655.htm" title="2025-2026学年第二学期特殊类型转专业拟录名单公示" class="line1">2025-2026学年第二学期特殊类型转专业拟录名单公示</a>
+<span>2026-09-04</span>
+</li>
+<li class="flex" id="line_u14_3">
+<a href="../info/1057/16625.htm" title="2026年工程系列职称评审综合评议推荐结果公示" class="line1">2026年工程系列职称评审综合评议推荐结果公示</a>
+<span>2026-08-23</span>
+</li>
+<li class="flex" id="line_u14_4">
+<a href="../info/1057/16595.htm" title="关于做好2025/2026学年度本科毕业论文（设计）检查及报送工作的通知" class="line1">关于做好2025/2026学年度本科毕业论文（设计）检查及报送工作的通知</a>
+<span>2026-08-07</span>
+</li>
+<li class="flex" id="line_u14_5">
+<a href="../info/1057/16565.htm" title="关于2025-2026学年第二学期本科生转专业拟录名单公示" class="line1">关于2025-2026学年第二学期本科生转专业拟录名单公示</a>
+<span>2026-07-21</span>
+</li>
+<li class="flex" id="line_u14_6">
+<a href="../content.jsp?urltype=news.NewsContentUrl&wbtreeid=1057&wbnewsid=16555" title="关于2026年推荐省级教育教学改革创新项目（思想政治理论课）的公示" class="line1">关于2026年推荐省级教育教学改革创新项目（思想政治理论课）的公示</a>
+<span>2026-07-07</span>
+</li>
+<li class="flex" id="line_u14_7">
+<a href="../info/1057/16515.htm" title="太原理工大学教务部2026年暑假服务工作指南" class="line1">太原理工大学教务部2026年暑假服务工作指南</a>
+<span>2026-06-30</span>
+</li>
+<li class="flex" id="line_u14_8">
+<a href="../info/1057/16495.htm" title="关于做好2025-2026第二学期本科生转专业工作的通知" class="line1">关于做好2025-2026第二学期本科生转专业工作的通知</a>
+<span>2026-06-26</span>
+</li>
+<li class="flex" id="line_u14_9">
+<a href="../content.jsp?urltype=news.NewsContentUrl&wbtreeid=1057&wbnewsid=16505" title="关于“十五五”职业教育与高等学历继续教育山西省规划教材建设遴选结果的公示" class="line1">关于“十五五”职业教育与高等学历继续教育山西省规划教材建设遴选结果的公示</a>
+<span>2026-06-25</span>
+</li>
+<li class="flex" id="line_u14_10">
+<a href="../content.jsp?urltype=news.NewsContentUrl&wbtreeid=1057&wbnewsid=16475" title="关于开展本科生实验室安全准入工作的通知" class="line1">关于开展本科生实验室安全准入工作的通知</a>
+<span>2026-06-24</span>
+</li>
+<li class="flex" id="line_u14_11">
+<a href="../content.jsp?urltype=news.NewsContentUrl&wbtreeid=1057&wbnewsid=16355" title="关于公布本科实习领域突出问题监督举报渠道的通知" class="line1">关于公布本科实习领域突出问题监督举报渠道的通知</a>
+<span>2026-06-05</span>
+</li>
+<li class="flex" id="line_u14_12">
+<a href="../content.jsp?urltype=news.NewsContentUrl&wbtreeid=1057&wbnewsid=16315" title="关于2026年度教育部大中小学课程教材研究项目拟推荐名单的公示" class="line1">关于2026年度教育部大中小学课程教材研究项目拟推荐名单的公示</a>
+<span>2026-05-26</span>
+</li>
+<li class="flex" id="line_u14_13">
+<a href="../info/1057/16295.htm" title="关于举办本科教育教学改革专题讲座的通知" class="line1">关于举办本科教育教学改革专题讲座的通知</a>
+<span>2026-05-21</span>
+</li>
+<li class="flex" id="line_u14_14">
+<a href="../content.jsp?urltype=news.NewsContentUrl&wbtreeid=1057&wbnewsid=16255" title="关于2026年度太原理工大学本科教育人才培养重大揭榜挂帅拟立项名单的公示" class="line1">关于2026年度太原理工大学本科教育人才培养重大揭榜挂帅拟立项名单的公示</a>
+<span>2026-05-19</span>
+</li>
+</ul>
+</div>
+<link rel="stylesheet" Content-type="text/css" href="/system/resource/css/pagedown/sys.css"><div class="pb_sys_common pb_sys_full pb_sys_style1" style="margin-top:20px;text-align:center;line-height:30px;"><span class="p_t">共805条</span> <span class="p_pages"><span class="p_first p_fun"><a href="../tzgg.htm">首页</a></span><span class="p_prev p_fun"><a href="../tzgg.htm">上页</a></span><span class="p_no"><a href="../tzgg.htm">1</a></span><span class="p_no_d">2</span><span class="p_no"><a href="52.htm">3</a></span><span class="p_no"><a href="51.htm">4</a></span><span class="p_no"><a href="50.htm">5</a></span><span class="p_dot">...</span><span class="p_no"><a href="1.htm">54</a></span><span class="p_next p_fun"><a href="52.htm">下页</a></span><span class="p_last p_fun"><a href="1.htm">尾页</a></span></span> <span class="p_t">共54页</span> <span class="p_t">到第</span><span class="p_goto"><script language="javascript" src="/system/resource/js/gotopage.js"></script><input type="text" class="p_goto_input" maxlength="10" id="u14_goto" onkeydown="if(event.keyCode==13){_simple_list_gotopage_fun(54,&quot;u14_goto&quot;,2)}" spellcheck="false"></span><span class="p_t">页</span> <span class="p_goto"><a href="javascript:;" onclick="_simple_list_gotopage_fun(54,&quot;u14_goto&quot;,2)">跳转</a></span></div><script>_showDynClickBatch(['dynclicks_u14_16705','dynclicks_u14_16665','dynclicks_u14_16655','dynclicks_u14_16625','dynclicks_u14_16595','dynclicks_u14_16565','dynclicks_u14_16555','dynclicks_u14_16515','dynclicks_u14_16495','dynclicks_u14_16505','dynclicks_u14_16475','dynclicks_u14_16355','dynclicks_u14_16315','dynclicks_u14_16295','dynclicks_u14_16255'],[16705,16665,16655,16625,16595,16565,16555,16515,16495,16505,16475,16355,16315,16295,16255],"wbnews", 1396865704)</script></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="w90 flex flex-c-center flex-wrap">
+                <div class="contact"><script language="javascript" src="/system/resource/js/news/mp4video.js"></script>
+<p>版权所有：太原理工大学教务部</p>
+<p>地址：中国山西省晋中市榆次区大学街209号</p>
+<p>邮政编码：030600</p>
+<p><span><span>电话：0351-3176104</span></span></p>
+<p><span><span>邮箱：bksy@tyut.edu.cn</span></span></p></div>
+                <div class="ewm">    <ul class="flexbox">
+                        
+<li><img src="../images/20211228151843.jpg"><p>太原理工大学教务部</p></li>
+                        
+</ul></div>
+            </div>
+        </div>
+        <script type="text/javascript" src="../js/nav.js"></script>
+    </body>
+</html>

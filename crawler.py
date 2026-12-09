@@ -1,0 +1,242 @@
+"""List crawling and per-subscription public metadata enrichment."""
+import asyncio
+import copy
+import json
+import re
+import time
+import hashlib
+from urllib.parse import urljoin
+import aiohttp
+from astrbot.api import logger
+from .parser import (parse_page, next_page, structured_articles, ajax_list_spec,
+                     json_list_url, article_metadata, _soup)
+from .rules import rule_selector
+
+class CrawlerMixin:
+    def crawl_state(self):
+        if not hasattr(self, 'state'):
+            self.state = {'sources': {}, 'pending': {}, 'sent': {}}
+        return self.state.setdefault('cursors', {})
+
+    def parsing_note(self, rule, **fields):
+        if not hasattr(self, 'parsing_status'):
+            self.parsing_status = {}
+        self.parsing_status.setdefault(rule.get('id', rule['name']), {}).update(fields)
+
+    async def fetch_dynamic(self, raw, url, rule, seen, limit):
+        data_url = json_list_url(raw, url)
+        if data_url:
+            from .fetcher import decode_json
+            data = decode_json(await self.fetch_page(data_url))
+            if not isinstance(data, list):
+                raise ValueError('公开列表数据格式已变化')
+            articles = structured_articles(data, url)
+            if not articles:
+                raise ValueError('公开列表数据中没有可识别文章')
+            self.home_links = getattr(self, 'home_links', {})
+            self.home_links[self.source_key({**rule, 'url': rule.get('url', url)})] = {a['url'] for a in articles}
+            self.parsing_note(rule, mode='公开数据列表', region='JSON分页列表')
+            return articles
+        spec = ajax_list_spec(raw)
+        if not spec:
+            raise ValueError('未识别出文章列表或公开动态接口')
+        key = self.source_key({**rule, 'url': rule.get('url', url)})
+        cursors = self.crawl_state()
+        resume = cursors.get(key, {})
+        start = resume.get('number', 2) if resume.get('kind') == 'ajax' else 2
+        numbers = [1] + list(range(start, start + max(1, limit - 1))) if seen else [1]
+        articles, signatures = {}, set()
+        repeated_page = None
+        completed = False
+        for number in numbers:
+            endpoint = urljoin(url, f"{spec['prefix']}{number}{spec['suffix']}")
+            data = await self.dynamic_payload(endpoint, spec['form'], url)
+            if not isinstance(data, dict) or not isinstance(data.get('data'), list):
+                raise ValueError('动态列表接口格式已变化')
+            current = structured_articles(data['data'], url)
+            if not current:
+                if number == 1:
+                    raise ValueError('动态栏目暂无可识别文章，保留原记录')
+                completed = True
+                break
+            if number == 1:
+                self.home_links = getattr(self, 'home_links', {})
+                self.home_links[key] = {a['url'] for a in current}
+            signature = frozenset(a['url'] for a in current)
+            if signature in signatures:
+                repeated_page = number
+                break
+            signatures.add(signature)
+            articles.update({a['url']: a for a in current})
+            try:
+                total = int(data['total']) if 'total' in data else None
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError('动态列表总数格式错误') from exc
+            if total is not None and (total < 0 or total > 10_000_000):
+                raise ValueError('动态列表总数超出合理范围')
+            if total is not None and number * spec['size'] >= total:
+                completed = True
+                break
+        self.parsing_note(rule, mode='动态接口', region='维网列表')
+        if completed:
+            cursors.pop(key, None)
+        else:
+            checkpoint = repeated_page if repeated_page is not None else number + 1
+            cursors[key] = {'kind': 'ajax', 'number': checkpoint, 'updated_at': time.time()}
+            note = '分页异常：动态接口重复返回同一页，下轮复核' if repeated_page is not None else '达到补查上限，可能有遗漏；下轮从第'+str(number+1)+'页继续'
+            self.parsing_note(rule, pagination=note)
+        return list(articles.values())
+
+    async def fetch(self, rule, seen=None):
+        from .urls import canonical_url
+        home = rule['url'].strip()
+        key = self.source_key(rule)
+        cursors = self.crawl_state()
+        saved = copy.deepcopy(cursors.get(key))
+        resume = saved.get('url') if saved and saved.get('kind') == 'html' else None
+        if resume and canonical_url(resume) == canonical_url(home):
+            resume = None
+        articles, visited, signatures = {}, set(), set()
+        limit = max(1, min(50, int(self.config.get('max_pages', 10))))
+        # Always refresh page one, then continue the persisted deep sweep. Old or
+        # pinned articles are never evidence that later pages contain no updates.
+        budget = max(2, limit) if seen else 1
+        url = home
+        following = None
+        pagination_problem = None
+        try:
+            for index in range(budget):
+                identity = canonical_url(url)
+                if identity in visited:
+                    pagination_problem = ('分页异常：分页链接形成循环，下轮复核', url)
+                    break
+                visited.add(identity)
+                raw = await self.fetch_page(url)
+                actual = getattr(self, 'response_urls', {}).get(url, url)
+                if rule_selector(rule) in ('', 'a[href]') and json_list_url(raw, actual):
+                    return await self.complete_metadata(await self.fetch_dynamic(raw, actual, rule, seen, limit), rule)
+                try:
+                    page, detected = parse_page(raw, actual, rule_selector(rule))
+                except ValueError as exc:
+                    if rule_selector(rule) not in ('', 'a[href]') or not ajax_list_spec(raw):
+                        raise exc
+                    return await self.complete_metadata(await self.fetch_dynamic(raw, actual, rule, seen, limit), rule)
+                self.parsing_status = getattr(self, 'parsing_status', {})
+                self.parsing_status[rule.get('id', rule['name'])] = detected
+                page = [{**a, 'url': canonical_url(a['url'])} for a in page]
+                if index == 0:
+                    self.home_links = getattr(self, 'home_links', {})
+                    self.home_links[key] = {a['url'] for a in page}
+                signature = frozenset(a['url'] for a in page)
+                if signature in signatures:
+                    pagination_problem = ('分页异常：重复页面；下轮重新核查', url)
+                    following = None
+                    break
+                signatures.add(signature)
+                articles.update({a['url']: a for a in page})
+                following = next_page(raw, actual)
+                if following and canonical_url(following) in visited:
+                    pagination_problem = ('分页异常：分页链接形成循环，下轮复核', following)
+                    following = None
+                if not following:
+                    for anchor in _soup(raw).select('a[rel~=next][href]'):
+                        if canonical_url(urljoin(actual, anchor['href'])) == canonical_url(actual) and anchor.get('aria-disabled') != 'true' and 'disabled' not in anchor.get('class', []):
+                            pagination_problem = ('分页异常：下一页指向当前页面', actual)
+                if not seen:
+                    if following:
+                        cursors[key] = {'kind': 'html', 'url': following, 'updated_at': time.time()}
+                    break
+                if index == 0 and resume:
+                    url = resume
+                elif following:
+                    url = following
+                else:
+                    break
+            else:
+                if following:
+                    cursors[key] = {'kind': 'html', 'url': following, 'updated_at': time.time()}
+                    self.parsing_note(rule, pagination='达到补查上限，可能有遗漏；下轮继续补查')
+                    return await self.complete_metadata(list(articles.values()), rule)
+            if pagination_problem:
+                note, checkpoint = pagination_problem
+                cursors[key] = {'kind': 'html', 'url': checkpoint, 'updated_at': time.time()}
+                self.parsing_note(rule, pagination=note)
+            elif seen:
+                cursors.pop(key, None)
+            return await self.complete_metadata(list(articles.values()), rule)
+        except BaseException:
+            # Failed pages do not move the continuation checkpoint forward.
+            if saved is not None:
+                cursors[key] = saved
+            else:
+                cursors.pop(key, None)
+            raise
+
+    async def complete_metadata(self, articles, rule):
+        if not rule.get('advanced', {}).get('complete_metadata', True):
+            pending = getattr(self, 'metadata_pending', set())
+            for article in articles:
+                pending.discard((rule.get('id', rule['name']), article['url']))
+            return articles
+        if not hasattr(self, 'metadata_cache'):
+            self.metadata_cache = {}
+        if len(self.metadata_cache) > 1000:
+            self.metadata_cache.clear()
+        if not hasattr(self, '_metadata_gate'):
+            self._metadata_gate = asyncio.Semaphore(3)
+        gate = self._metadata_gate
+        completed, unchanged = 0, 0
+        if not hasattr(self, 'metadata_pending'):
+            self.metadata_pending = set()
+
+        async def read(article):
+            nonlocal completed, unchanged
+            needs_title = bool(re.search(r'(?:\.{3}|…)\s*$', article['title']))
+            needs_date = not article.get('date') and '{date}' in str(rule.get('message_template') or '')
+            if not needs_title and not needs_date:
+                return article
+            cache_key = (article['url'], article['title'], needs_title, needs_date)
+            cached = self.metadata_cache.get(cache_key)
+            cache_complete = bool(cached and cached[1] and (not needs_title or cached[1].get('title')))
+            if not cached or time.time() - cached[0] > (3600 if cache_complete else 60):
+                async with gate:
+                    try:
+                        raw = await asyncio.wait_for(self.fetch_page(article['url']), timeout=8)
+                        fields = article_metadata(raw, article)
+                    except (asyncio.TimeoutError, aiohttp.ClientError, ValueError, RuntimeError):
+                        fields = {}
+                self.metadata_cache[cache_key] = (time.time(), fields)
+            else:
+                fields = cached[1]
+            pending_key = (rule.get('id', rule['name']), article['url'])
+            if fields:
+                if needs_title and not fields.get('title'):
+                    self.metadata_pending.add(pending_key)
+                else:
+                    self.metadata_pending.discard(pending_key)
+                completed += 1
+                return {**article, **fields}
+            unchanged += 1
+            if needs_title:
+                self.metadata_pending.add(pending_key)
+            return article
+
+        result = [None] * len(articles)
+        entries = iter(enumerate(articles))
+
+        async def worker():
+            for index, article in entries:
+                result[index] = await read(article)
+
+        tasks = [asyncio.create_task(worker()) for _ in range(3)]
+        try:
+            await asyncio.gather(*tasks)
+        finally:
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+        if completed or unchanged:
+            self.parsing_status.setdefault(rule.get('id', rule['name']), {})['metadata'] = f'原文补全{completed}条，保留列表信息{unchanged}条'
+        return result
+

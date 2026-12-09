@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE10">
+		<meta http-equiv="X-UA-Compatible" content="IE=10">
+		<meta name="renderer" content="webkit">
+		<title>关于在企业微信中使用邮件功能的说明-上海大学信息化工作办公室</title><meta name="pageType" content="3">
+<meta name="pageTitle" content="关于在企业微信中使用邮件功能的说明">
+<META Name="keywords" Content="上海大学信息化工作办公室,通知公告,中,邮件,使用,功能,微信,说明,企业" />
+<META Name="description" Content="企业微信中包含简易的邮件客户端功能，可以用于接收指定邮箱的邮件内容。如需申请本校邮箱，请点击这里：上海大学邮箱申请。在使用企业微信中的邮件功能接收本校邮箱中的邮件时，可按以下内容配置：1、账号一栏填写本人邮箱地址，例如：mymail@shu.edu.cn（仅限@shu.edu.cn）2、类型选择：IMAP3、收件服务器地址填写：imap.shu.edu.cn，用户名空着并填写本人邮箱密码（密码见下文重要提示），端口993，SSL开启4、发件服务器填写：smtp...." />
+
+		<link rel="stylesheet" href="../../css/index.css">
+		<script src="../../js/jquery.js"></script>
+		<script src="../../js/index.js"></script>
+	<!--Announced by Visual SiteBuilder 9-->
+<link rel="stylesheet" type="text/css" href="../../_sitegray/_sitegray_d.css" />
+<script language="javascript" src="../../_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232307468475d53575742000200034554 -->
+<link rel="stylesheet" type="text/css" href="../../content.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1095,'/content.jsp',6412,1663284523)</script>
+</head>
+	<body>
+		<div id="header">
+			<div class="header container clearfix">
+				<img src="../../img/logo.png">
+
+				
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><div id="divu0" class="fr"></div>
+<script type="text/html" id="htmlu0">
+    <div id="appu0">
+        <div v-if="!isError"> 
+            <div class="ss-div clearfix">
+                    <input class="ss-btn fr" name="submit_button" type="button"  v-on:click="onSubmit()"/>
+                    <input type="text"  class="ss-ipt fl" placeholder="请输入你要搜索的内容" autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit">
+                </div>
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu0").html($("#htmlu0").text());
+</script>
+<script>
+    var appOwner = "1663284523";
+    var token = gettoken(10);
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu0",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "https://2022openlab.shu.edu.cn/" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+				
+			</div>
+			<div id="nav">
+				<div class="container">
+					<div class="nav">
+                        <ul class="fNav clearfix">
+                                                     <li class=""><a href="../../index.htm">首页</a>
+                            </li>
+                            <li class=""><a href="../../bmgk/bmjj.htm">部门概况</a>
+                                <ul class="sNav">
+
+                                    <li><a href="../../bmgk/bmjj.htm">部门简介</a>
+                                    </li>
+
+                                    <li><a href="../../bmgk/jgsz.htm">机构设置</a>
+                                    </li>
+
+                                    <li><a href="../../bmgk/gzzz.htm">工作职责</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class=""><a href="../../gzzd.htm">规章制度</a>
+                            </li>
+                            <li class=""><a href="../../wlaq.htm">网络安全</a>
+                            </li>
+                            <li class=""><a href="../../djgz.htm">党建工作</a>
+                            </li>
+                            <li class=""><a href="https://software.shu.edu.cn/">下载专区</a>
+                            </li>
+                            <li class=""><a href="../../fwdh.htm">服务电话</a>
+                            </li>
+                            <li class=""><a href="https://its.shu.edu.cn">旧版主页</a>
+                            </li>
+                        </ul>
+                    </div>
+				</div>
+
+			</div>
+		</div>
+		<div id="body" class="erBody">
+			<div class="content-page container clearfix">
+				<div class="right-title">
+					 
+                        <a href="../../index.htm">首页</a>
+                -
+                正文
+
+				</div>
+				<div class="content">
+					
+
+<script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="../../_dwr/interface/NewsvoteDWR.js"></script><script language="javascript" src="../../_dwr/engine.js"></script><script language="javascript" src="/system/resource/js/news/newscontent.js"></script><link rel="stylesheet" Content-type="text/css" href="/system/resource/style/component/news/content/format4.css"><script language="javascript" src="/system/resource/js/ajax.js"></script><div>
+    
+<table width="100%" cellspacing="0" cellpadding="0" border="0">
+    <tbody>
+    <tr valign="top">
+        <td align="center">
+<table cellspacing="0" cellpadding="0" align="center">
+        <tbody><tr>
+            <td colspan="2" align="center">
+                        <br>
+                    </td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center"><span class="Head" style="color:#000;font-weight:bold;font-size:20px;">关于在企业微信中使用邮件功能的说明</span></td>
+        </tr>
+        <tr><td height="15"></td></tr>
+        <tr>
+            <td valign="top" height="15" align="center">
+                        <hr height="15" width="100%" style="text-align: left; border-bottom:0px solid #ccc;padding:0px 0 0 0;">
+</td>
+        </tr>
+        <tr valign="middle" height="20" align="center">
+            <td>
+                        <span style="color:#666;font-size:13px;font-weight:bold;">创建时间：&nbsp;&nbsp;</span><span style="color:#666;font-size:13px;">2026/09/02</span>&nbsp;<font face="">
+                            <span style="color:#666;font-size:13px;">高喆</span>&nbsp;<font face="Times New Roman">&nbsp;
+                                <span style="color:#666;font-size:13px;font-weight:bold;">浏览次数：</span>
+                            </font>
+                            <span style="color:#666;font-size:13px;"><script>_showDynClicks("wbnews", 1663284523, 6412)</script></span></font>
+                              &nbsp;&nbsp;
+                            </td>
+        </tr>
+        <tr valign="top" height="15" align="center">
+            <td align="center">
+                        <hr width="100%" height="15" style="text-align: left; border-bottom:0px solid #ccc;padding:0px 0 0px 0;">
+                    </td>
+        </tr>
+    </tbody></table></td>
+    </tr>
+</tbody></table>
+<table width="100%" cellspacing="0" cellpadding="0">
+        <tbody><tr>
+            <td>
+             <div id="vsb_content_4" style="line-height:220%;margin-top:10px;font-size:14px;"><div class="v_news_content">
+<p class="vsbcontent_start">企业微信中包含简易的邮件客户端功能，可以用于接收指定邮箱的邮件内容。</p><p class="vsbcontent_start">如需申请本校邮箱，请点击这里：<a href="https://newsso.shu.edu.cn/oauth2/mailRegister">上海大学邮箱申请</a>。</p><p>在使用企业微信中的邮件功能接收本校邮箱中的邮件时，可按以下内容配置：</p><p>1、账号一栏填写本人邮箱地址，例如：mymail@shu.edu.cn（仅限@shu.edu.cn）</p><p>2、类型选择：IMAP</p><p>3、收件服务器地址填写：imap.shu.edu.cn，用户名空着并填写本人邮箱密码（密码见下文重要提示），端口993，SSL开启</p><p>4、发件服务器填写：smtp.shu.edu.cn，用户名空着并填写本人邮箱密码（密码见下文重要提示），端口465，SSL开启</p><p><span style="color: red;">重要提示</span></p><p>学校邮箱已启用新的安全认证功能，需要使用<span style="color: red;"><strong>客户端专用密码</strong></span>，而非统一身份认证密码。</p><p>详细操作请见：<a href="https://newits.shu.edu.cn/info/1095/6192.htm">上海大学邮件系统web端启用统一身份认证二次验证和客户端启用专用密码的通知</a></p><p>注：</p><p class="vsbcontent_end">企业微信的邮件功能相对于其他邮件客户端工具来说比较简单，如果对邮件依赖度较高，希望有更完整的邮件管理功能并且支持多账号，建议使用例如Forxmail之类的常用邮件工具。</p>
+</div></div>
+        </td>
+        </tr>
+        
+        
+        
+        
+        
+    </tbody></table>
+    
+<table cellspacing="0" cellpadding="0" align="center">
+    <tbody><tr>
+        <td><span class="Head"></span></td>
+    </tr>
+</tbody></table>
+
+</div>
+
+
+
+
+
+    
+        <p align="left" style="margin-top:20px;">
+        上一条：<a href="6422.htm" style="font-size:14px;color:#666">网络故障紧急通知</a><br /><br />
+        下一条：<a href="6402.htm" style="font-size:14px;color:#666">PIM平台更新升级通知</a>
+    </p>
+
+
+				</div>
+			</div>
+		</div>
+		<div id="footer" class="footer">
+			<div class="container clearfix">
+				<div class="copy">
+					<!-- 版权内容请在本组件"内容配置-版权"处填写 -->
+<p style="margin:0;">
+    <span style="color: rgb(255, 255, 255); font-family: 微软雅黑, 黑体, sans-serif; font-size: 12px; text-align: center;">版权所有 ©</span><a href="http://www.shu.edu.cn/" style="padding: 0px; margin: 0px; font-family: 微软雅黑, 黑体, sans-serif; text-decoration-line: none; color: rgb(255, 255, 255); font-size: 12px; text-align: center; white-space: normal">&nbsp;上海大学</a><span style="color: rgb(255, 255, 255); font-family: 微软雅黑, 黑体, sans-serif; font-size: 12px; text-align: center;">&nbsp;&nbsp;&nbsp;</span><a href="http://beian.miit.gov.cn/" style="padding: 0px; margin: 0px; font-family: 微软雅黑, 黑体, sans-serif; text-decoration-line: none; color: rgb(255, 255, 255); font-size: 12px; text-align: center; white-space: normal;">沪ICP备09014157&nbsp;</a><span style="color: rgb(255, 255, 255); font-family: 微软雅黑, 黑体, sans-serif; font-size: 12px; text-align: center;">&nbsp;&nbsp;</span><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=31009102000049" style="padding: 0px; margin: 0px; font-family: 微软雅黑, 黑体, sans-serif; text-decoration-line: none; color: rgb(255, 255, 255); font-size: 12px; text-align: center; white-space: normal">沪公网安备31009102000049号</a><span style="color: rgb(255, 255, 255); font-family: 微软雅黑, 黑体, sans-serif; font-size: 12px; text-align: center">&nbsp;&nbsp;地址：上海市宝山区上大路99号&nbsp;&nbsp; &nbsp;邮编：200444 &nbsp;&nbsp;</span><a href="http://www.shu.edu.cn/dhcx.htm" style="padding: 0px; margin: 0px; font-family: 微软雅黑, 黑体, sans-serif; text-decoration-line: none; color: rgb(255, 255, 255); font-size: 12px; text-align: center; white-space: normal">电话查询&nbsp;</a><br style="padding: 0px; margin: 0px; font-family: 微软雅黑, 黑体, sans-serif; color: rgb(255, 255, 255); font-size: 12px; text-align: center; white-space: normal" /><span style="color: rgb(255, 255, 255); font-family: 微软雅黑, 黑体, sans-serif; font-size: 12px; text-align: center">&nbsp;技术支持：</span><a href="https://its.shu.edu.cn/" style="padding: 0px; margin: 0px; font-family: 微软雅黑, 黑体, sans-serif; text-decoration-line: none; color: rgb(255, 255, 255); font-size: 12px; text-align: center; white-space: normal">上海大学信息化工作办公室&nbsp;&nbsp;&nbsp;</a><a href="mailto:info@shu.edu.cn" style="padding: 0px; margin: 0px; font-family: 微软雅黑, 黑体, sans-serif; text-decoration-line: none; color: rgb(255, 255, 255); font-size: 12px; text-align: center; white-space: normal">联系我们&nbsp;</a><span style="color: rgb(255, 255, 255); font-family: 微软雅黑, 黑体, sans-serif; font-size: 12px; text-align: center">&nbsp;&nbsp;</span>
+</p>
+				</div>
+		
+			</div>
+		
+		</div>
+	</body>
+</html>

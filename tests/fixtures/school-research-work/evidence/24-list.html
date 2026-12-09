@@ -1,0 +1,455 @@
+<!doctype html>
+<html><head><meta content="text/html; charset=UTF-8" http-equiv="Content-Type"> 
+<meta name="viewport" content="width=device-width"> 
+<meta http-equiv="X-UA-Compatible" content="IE=edge"> <!--[if lt IE 9]><script src="../../js/html5shiv.min.js"></script><script src="../../js/respond.min.js"></script><![endif]--> 
+<link href="../../css/bootstrap.min.css" rel="stylesheet"> 
+<link href="../../css/font-awesome.min.css" rel="stylesheet"> 
+<link href="../../css/flexslider.min.css" rel="stylesheet"> 
+<link href="../../css/layout.css" rel="stylesheet"> 
+<title>北京师范大学教务部（研究生院）</title> 
+<script src="../../js/jquery.min.js"></script><meta name="author" content="" /><meta name="description" content="" /><meta name="keywords" content="" /><link rel='shortcut icon' href=''><script type='text/javascript' src='/publish/gPublic/all.js'></script></head><body >
+<script>
+        var jQueryLe = jQuery.noConflict();
+
+        jQueryLe(function(){
+            jQueryLe(".menu li .box").each(function(){
+                var pwidth = jQueryLe(this).parent().width()
+                jQueryLe(this).css("width",pwidth);
+            });
+        });
+
+        jQueryLe(function() {
+
+            jQuery.navlevel = function(level1,dytime) {
+                jQueryLe(level1).mouseenter(function(){
+                    varthis = jQueryLe(this);
+                    delytime=setTimeout(function(){
+                        varthis.css("background-color","#0050a5");
+                        varthis.children('a').css("color","#fff");
+                        varthis.find('div.box').slideDown('fast');
+                    },dytime);
+                });
+                jQueryLe(level1).mouseleave(function(){
+                    clearTimeout(delytime);
+                    varthis.css("background-color","#fff");
+                    varthis.children('a').css("color","#222");
+                    jQueryLe(this).find('div.box').slideUp('fast');
+                });
+            };
+            jQueryLe.navlevel(".menu li",200);
+        });
+
+        jQueryLe(function(){
+            jQueryLe(".flip").click(function(){jQueryLe(".panel").slideToggle("slow");});
+        });
+    </script>
+    
+        <!--top-->
+
+<div class="header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <a href="../../index.htm">
+                            <div class="logo hidden-xs"></div>
+                            <div class="logo_mini visible-xs-block"></div>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 hidden-xs">
+                        <div style="margin-top:15px; color:white; float:right;">
+                           <div class="search"  style="text-align:right;">
+                             <form name="dataForm" action="/cms/web/search/index.jsp" target="_blank" method="post" accept-charset="utf-8" onsubmit="document.charset='utf-8';">
+                                 <input name="siteID" value="335f87da7d9b4f30a20c0abdc81e0612" type ="hidden"> 
+                                 <input name="query"  type="text" Class="SearchTextBox" placeholder="搜索关键字" style="display :none;"  autocomplete="off"  id="keywords" onFocus="if(value==defaultValue){value='';}" onBlur="if(!value){value=defaultValue;}" onclick="if(this.value==''){this.value='';this.form.keywords.style.color='#fff'}"/>
+                                   <input type=hidden name=searchScope value=0 />
+                                    <button type="submit" style="padding:0 0 0 4px;border:0;background:#112769;font-size :18px;"><i class="fa fa-search"></i></button>
+                                </form>              
+                            </div> 
+                            <div class="jwzxx" style="text-align:right;">
+                                <a href="mailto:jwb.bnu.edu.cn" style="color : #fff; padding-right : 4px; display : none;">教务部邮箱：jwb@bnu.edu.cn</a> 
+                                <i class="fa fa-envelope-o" style="font-size :18px;font-weight:bold;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--top/-->
+        <div class="menu_con clearfix hidden-xs">
+            <div class="container">
+                <!--nav-->
+                <div class="menu">
+                    <ul class="nav">
+                        <li><a href="../../index.htm">首页</a></li>
+
+                        <li><a href="../../jgsz/index.htm">机构设置</a>
+                            <div class="box">
+                                <a href="../../jgsz/bmjj/index.htm" target="_self">部门简介</a>
+                                <a href="../../jgsz/zsbgs/index.htm" target="_self">招生处</a>
+                                <a href="../../jgsz/pybgs/index.htm" target="_self">培养处</a>
+                                <a href="../../jgsz/jxzlbgsxwb/index.htm" target="_self">质量处（学位办）</a>
+                                <a href="../../jgsz/zhbgs/index.htm" target="_self">综合处</a>
+                                <a href="../../jgsz/jcyjy/index.htm" target="_self">教材研究院</a>
+                                <a href="../../jgsz/lxwm/index.htm" target="_self">联系我们</a>
+                            </div>
+                        </li>
+                         <li><a href="../../zs/index.htm" target="_blank">招生</a>
+                            <div class="box">
+                                <a href="http://admission.bnu.edu.cn/" target="_self">本科生招生</a>
+                                <a href="http://yz.bnu.edu.cn/" target="_self">研究生招生</a>
+                                <a href="https://admission-is.bnu.edu.cn/" target="_self">留学生招生</a>
+                            </div>
+                        </li>
+                        <li><a href="../index.htm">专业与课程</a>
+                            <div class="box">
+                                <a href="../zysz/index.htm" target="_self">专业设置</a>
+                                <a href="../pyms/index.htm" target="_self">培养模式</a>
+                                <a href="../pyfa/index.htm" target="_self">培养方案</a>
+                                <a href="../tsjy/index.htm" target="_self">通识教育</a>
+                                <a href="../kcjs/index.htm" target="_self">课程建设</a>
+                                <a href="../szkc/index.htm" target="_self">数字课程</a>
+                                <a href="../jcjsygl/index.htm" target="_self">教材建设与管理</a>
+                                <a href="index.htm" target="_self">通知公告</a>
+                            </div>
+                        </li>
+                        <li><a href="../../pygc/index.htm">培养过程</a>
+                            <div class="box">
+                                <a href="../../pygc/gzzd/index.htm" target="_self">规章制度</a>
+                                <a href="../../pygc/xygl/index.htm" target="_self">学业管理</a>
+                                <a href="../../pygc/xjgl/index.htm" target="_self">学籍管理</a>
+                                <a href="../../pygc/sjjx/index.htm" target="_self">实践教学</a>
+                                <a href="../../pygc/gjjl/index.htm" target="_self">国际交流</a>
+                                <a href="../../pygc/gnhz/index.htm" target="_self">国内合作</a>
+                                <a href="../../pygc/bysh/index.htm" target="_self">毕业审核</a>
+                            </div>
+                        </li>
+                        <li><a href="../../jsjy/index.htm">教师教育</a>
+                            <div class="box">
+                                <a href="../../jsjy/jspymsgg/index.htm" target="_self">教师教育综合</a>
+                                <a href="../../jsjy/jsjykcjs/index.htm" target="_self">师范专业建设</a>
+                                <a href="../../jsjy/jysx/index.htm" target="_self">教育教学实践</a>
+                                <a href="../../jsjy/jszgz/index.htm" target="_self">教育教学能力考核与教师资格</a>
+                                <a href="https://jsjyzy.bnu.edu.cn/" target="_self">教师教育资源</a>
+                            </div>
+                        </li>
+                        <li><a href="../../xwxk/index.htm">学位学科</a>
+                            <div class="box">
+                                <a href="../../xwxk/xwsy/index.htm" target="_self">学位授予</a>
+                                <a href="../../xwxk/xkzy/index.htm" target="_self">学科专业</a>
+                                <a href="../../xwxk/dsdw/index.htm" target="_self">导师队伍</a>
+                                <a href="../../xwxk/xwpdwyh/index.htm" target="_self">学位评定委员会</a>
+                                <a href="https://ss.bnu.edu.cn/www/xw/lwdb/bsgkdbh" target="_self">博士学位论文答辩公示</a>
+                                <a href="../../xwxk/gzzdxwxk/index.htm" target="_self">规章制度</a>
+                            </div>
+                        </li>
+                        <li><a href="../../zlbz/index.htm">质量保障</a>
+                            <div class="box">
+                                <a href="../../zlbz/jxzlpg/index.htm" target="_self">教学质量评估</a>
+                                <a href="../../zlbz/jxzljc/index.htm" target="_self">教学质量监测</a>
+                                <a href="../../zlbz/jxgm/index.htm" target="_self">教学观摩</a>
+                            </div>
+                        </li>
+                        <li><a href="../../jxjl/index.htm">教学奖励</a>
+                            <div class="box">
+                                <a href="../../jxjl/wrjhjxms/index.htm" target="_self">“万人计划”教学名师</a>
+                                <a href="../../jxjl/bjsjxmsjqnjxms/index.htm" target="_self">北京市教学名师暨青年教学名师</a>
+                                <a href="../../jxjl/bjgxyxbkyrtdhjxglry/index.htm" target="_self">北京高校优秀本科育人团队和教学管理人员</a>
+                                <a href="../../jxjl/bgjyjsj/index.htm" target="_self">宝钢教育教师奖</a>
+                                <a href="../../jxjl/syhlszscjjhjzjz/index.htm" target="_self">“四有”好老师终身成就奖和金质奖章</a>
+                                <a href="../../jxjl/bjsfdxjxmsj/index.htm" target="_self">北京师范大学教学名师奖</a>
+                                <a href="../../jxjl/bkjxyxj/index.htm" target="_self">本科教学优秀奖</a>
+                                <a href="../../jxjl/dcgxjjj/index.htm" target="_self">大成国学奖教金</a>
+                                <a href="../../jxjl/zsbkshydsjjs/index.htm" target="_self">最受本科生欢迎的十佳教师</a>
+                                <a href="../../jxjl/zsyjshydsjjs/index.htm" target="_self">最受研究生欢迎的十佳教师</a>
+                                <a href="../../jxjl/pnjcqnjsj/index.htm" target="_self">彭年杰出青年教师奖</a>
+                                <a href="../../jxjl/qtjl/index.htm" target="_self">其他奖励</a>
+                            </div>
+                        </li>
+                        <li><a href="../../jxzy/index.htm">教学资源</a>
+                            <div class="box">
+                                <a href="../../jxzy/jxzyjs/index.htm" target="_self">教学资源介绍</a>
+                                <a href="../../jxzy/tzggjxzy/index.htm" target="_self">通知公告</a>
+                                <a href="../../jxzy/glzd/index.htm" target="_self">管理制度</a>
+                                <a href="http://172.24.121.67:8089/web/guest/home" target="_self">语言文字网</a>
+                                <a href="http://zyfw.prsc.bnu.edu.cn/cas/login.action" target="_self">教务管理系统</a>
+                                <a href="https://tycg.bnu.edu.cn/" target="_self">体育场馆预约系统</a>
+                                <a href="../../jxzy/wljxpt/index.htm" target="_self">网络教学平台</a>
+                            </div>
+                        </li>
+                      
+                    </ul>
+                </div>
+                <!--nav/-->
+            </div>
+        </div>
+        <!--Mobile 导航-->
+        <div class="menu_con visible-xs-block">
+            <div class="container">
+                <div class="row menu">
+                    <ul class="nav">
+                        <li class="col-xs-6"><a href="../../index.htm">首页</a></li>
+                        <li class="col-xs-6 flip"><a href="#">导航</a></li>
+                    </ul>
+                    <ul class="nav panel" style="display:none;">
+                        <li class="col-xs-6">
+                            <a href="../../jgsz/index.htm">机构设置</a>
+                        </li>
+                        <li class="col-xs-6">
+                            <a href="../../zs/index.htm">招生</a>
+                        </li>
+                        <li class="col-xs-6">
+                            <a href="../index.htm">专业与课程</a>
+                        </li>
+                        <li class="col-xs-6">
+                            <a href="../../pygc/index.htm">培养过程</a>
+                        </li>
+                        <li class="col-xs-6">
+                            <a href="../../jsjy/index.htm">教师教育</a>
+                        </li>
+                        <li class="col-xs-6">
+                            <a href="../../xwxk/index.htm">学位学科</a>
+                        </li>
+                        <li class="col-xs-6">
+                            <a href="../../zlbz/index.htm">质量保障</a>
+                        </li>
+                        <li class="col-xs-6">
+                            <a href="../../jxjl/index.htm">教学奖励</a>
+                        </li>
+                        <li class="col-xs-6">
+                            <a href="../../jxzy/index.htm">教学资源</a>
+                        </li>
+                       
+                    </ul>
+                </div>
+            </div>
+        </div><!--header end-->
+        <style>
+    .section-content-bg {
+        background:url(../../images/2adbb542ec404e93ac7fd536ade1f04f.gif) no-repeat top center / cover;
+        height : 150px;
+    }
+    .section-content{
+        background: #fff;
+        min-height: 600px;
+        padding : 10px 0 40px 0;
+        width:100%;
+    }
+</style>
+<section class="clearfix">
+    <div class="section-content-bg"></div>
+    <div class="container">
+        <div class="section-content">
+
+<link rel="stylesheet" type="text/css" href="../../css/tab.css" />
+<div class="row">
+
+<div class="col-sm-3">
+        <div class="leftnav">
+            <a class="tit" href = "../index.htm">专业与课程</a>
+            <ul class="leftnav-level2">
+
+                <li class="">
+                    <a href = "../zysz/index.htm" target="_self">专业设置
+                    </a>
+                    <ul class="leftnav-level3">
+                    </ul>
+                </li>
+                <li class="">
+                    <a href = "../pyms/index.htm" target="_self">培养模式
+                        <i class="fa fa-plus"></i>
+                    </a>
+                    <ul class="leftnav-level3">
+                    </ul>
+                </li>
+                <li class="">
+                    <a href = "../pyfa/index.htm" target="_self">培养方案
+                        <i class="fa fa-plus"></i>
+                    </a>
+                    <ul class="leftnav-level3">
+                    </ul>
+                </li>
+                <li class="">
+                    <a href = "../tsjy/index.htm" target="_self">通识教育
+                    </a>
+                    <ul class="leftnav-level3">
+                    </ul>
+                </li>
+                <li class="">
+                    <a href = "../kcjs/index.htm" target="_self">课程建设
+                        <i class="fa fa-plus"></i>
+                    </a>
+                    <ul class="leftnav-level3">
+                    </ul>
+                </li>
+                <li class="">
+                    <a href = "../szkc/index.htm" target="_self">数字课程
+                        <i class="fa fa-plus"></i>
+                    </a>
+                    <ul class="leftnav-level3">
+                    </ul>
+                </li>
+                <li class="">
+                    <a href = "../jcjsygl/index.htm" target="_self">教材建设与管理
+                        <i class="fa fa-plus"></i>
+                    </a>
+                    <ul class="leftnav-level3">
+                    </ul>
+                </li>
+                <li class="active">
+                    <a href = "index.htm" target="_self">通知公告
+                    </a>
+                    <ul class="leftnav-level3">
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>    <div class="col-sm-9">
+        <div class="article-list">
+            <div class="tit">
+                通知公告
+            </div>
+            <div class="boxlist">
+                <ul style="min-height:400px;">
+
+                    <li>
+                        <a href="b749842a4d654d6589211734769d9a08.htm" target="_self"><span>北京师范大学课程教学大纲管理办法</span></a>
+                        <span class="fr text-muted">2023-12-11</span>
+                    </li>
+                    <li>
+                        <a href="63b77ac2243b4e69969371bdf5f9f6ee.htm" target="_self"><span>关于开展2023年度北京师范大学教学建设与改革项目结项验收和中期检查的通知
+
+</span></a>
+                        <span class="fr text-muted">2023-10-31</span>
+                    </li>
+                    <li>
+                        <a href="3a8d85a2eec44816b707b28d41380324.htm" target="_self"><span>学校引入的在线开放课程修读说明</span></a>
+                        <span class="fr text-muted">2026-01-19</span>
+                    </li>
+                    <li>
+                        <a href="95692f923a3249869cb4167812927ce9.htm" target="_self"><span>关于开展学校“十四五”期间高等教育领域教材建设项目结项验收工作的通知</span></a>
+                        <span class="fr text-muted">2025-10-20</span>
+                    </li>
+                    <li>
+                        <a href="ad0c7aec60c84daab76a3cbec4929001.htm" target="_self"><span>关于开展人工智能赋能专业与课程建设项目结项验收的预通知</span></a>
+                        <span class="fr text-muted">2025-10-15</span>
+                    </li>
+                    <li>
+                        <a href="1b721d781a984e1cb260a38fd428fcef.htm" target="_self"><span>关于修订《北京师范大学“强基计划”学生培养管理办法》的通知</span></a>
+                        <span class="fr text-muted">2025-09-22</span>
+                    </li>
+                    <li>
+                        <a href="fc1d2bbd63974934adccdf88bf9ce817.htm" target="_self"><span>关于组织师生收看习近平文化思想大讲堂的通知</span></a>
+                        <span class="fr text-muted">2025-09-18</span>
+                    </li>
+                    <li>
+                        <a href="345aea45ab0d4fac82b3b214332beef9.htm" target="_self"><span>关于为慕课上线运行提供助教支持的通知</span></a>
+                        <span class="fr text-muted">2025-08-27</span>
+                    </li>
+                    <li>
+                        <a href="3a35769878fd4b94914fb912077afa0f.htm" target="_self"><span>关于人工智能赋能专业与课程建设项目中期检查结果的通知</span></a>
+                        <span class="fr text-muted">2025-07-09</span>
+                    </li>
+                    <li>
+                        <a href="0aea29000a4249e2bfb6e025c833a454.htm" target="_self"><span>关于我校认定的学院路共同体课程的说明</span></a>
+                        <span class="fr text-muted">2025-07-01</span>
+                    </li>
+                    <li>
+                        <a href="7381a524ff9c432f8c8b423100493f8a.htm" target="_self"><span>北京师范大学教学改革研究项目管理办法</span></a>
+                        <span class="fr text-muted">2025-06-30</span>
+                    </li>
+                    <li>
+                        <a href="c0f27646f3bb42a892b2c04a909a30ec.htm" target="_self"><span>关于开展人工智能赋能专业与课程建设项目中期检查的通知</span></a>
+                        <span class="fr text-muted">2025-06-20</span>
+                    </li>
+                    <li>
+                        <a href="41fe8e9727f7479cb909532dd3eb8b30.htm" target="_self"><span>学校引入的在线开放课程修读说明</span></a>
+                        <span class="fr text-muted">2025-06-20</span>
+                    </li>
+                    <li>
+                        <a href="11340f026c034301b463a27d04ae11c1.htm" target="_self"><span>关于公示2024-2025学年第二学期本研课程选用教材情况的通知</span></a>
+                        <span class="fr text-muted">2025-06-13</span>
+                    </li>
+                    <li>
+                        <a href="92164504ae454401bb3823d8cba6b215.htm" target="_self"><span>关于开展2025年度北京师范大学教学建设与改革项目中期检查的通知</span></a>
+                        <span class="fr text-muted">2025-06-10</span>
+                    </li>
+                    <li>
+                        <a href="https://book.yunzhan365.com/qvzra/gugr/mobile/index.html" target="_self"><span>海外人才培养基地2023年工作简报</span></a>
+                        <span class="fr text-muted">2025-06-09</span>
+                    </li>
+                    <li>
+                        <a href="https://book.yunzhan365.com/qvzra/ixax/mobile/index.html" target="_self"><span>海外人才培养基地2024年工作简报</span></a>
+                        <span class="fr text-muted">2025-06-09</span>
+                    </li>
+                    <li>
+                        <a href="209f9ad295ec434596edf53e70c9d394.htm" target="_self"><span>关于开展学校“十四五”期间高等教育领域教材建设三期项目中期检查的通知</span></a>
+                        <span class="fr text-muted">2025-05-26</span>
+                    </li>
+                    <li>
+                        <a href="c21c728f7a4142789c2fab9936167554.htm" target="_self"><span>关于面向2023级、2024级本科生增开教师素养类通识必修课程的通知</span></a>
+                        <span class="fr text-muted">2025-05-20</span>
+                    </li>
+                    <li>
+                        <a href="9c689b872ba041b69cebb823a9fc9a20.htm" target="_self"><span>北京高校课程思政建设专家咨询委员会委员拟推荐人选公示</span></a>
+                        <span class="fr text-muted">2025-05-16</span>
+                    </li>
+
+                </ul>  
+            </div>
+            <div class="boxpager">
+                <div class="pagenav-count fl">
+                    <span>当前页：1/7</span>,   
+                    <span>共 128 篇</span>
+                </div>
+                <div class="pagenav-btn fr">
+                    <a href="index.htm">首页</a>  
+                    <a href="index.htm">上一页</a>  
+                    <a href="index1.htm">下一页</a>  
+                    <a href="index6.htm">尾页</a>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+</section>
+        <!--footer-->
+
+<div class="footer">
+            <div class="container">
+                <div>
+                    北京师范大学教务部版权所有
+                </div>
+            </div>
+        </div>
+        <!-- Include all compiled plugins (below), or include individual files as needed -->
+        <script src="../../js/bootstrap.min.js"></script>
+        <script src="../../js/jquery.flexslider.min.js"></script>
+        <script>
+            // Can also be used with $(document).ready()
+            jQueryLe(document).ready(function(){
+                jQueryLe('.flexslider').flexslider({
+                    animation: "slide",
+                    slideshowSpeed: 10000
+                });
+                jQueryLe('.search button').hover(
+                    function(){
+                        jQueryLe('.search input').show();
+                        jQueryLe('.jwzxx a').hide();
+                    });
+                jQueryLe('.jwzxx i').hover(
+                    function(){
+                        jQueryLe('.search input').hide();
+                        jQueryLe('.jwzxx a').show();
+                    });
+                jQueryLe('.header').mouseleave(
+                    function(){
+                        jQueryLe('.search input').hide();
+                        jQueryLe('.jwzxx a').hide();
+                    });
+            });
+        </script><script type='text/javascript' src='../../g_style/g_index.js'></script><script type='text/javascript' src='../../g_style/4b92dac59c2a49c89e8c051a278e9d7d_g_channel_index.js'></script><script src='/cms/web/writeLog.jsp?siteID=335f87da7d9b4f30a20c0abdc81e0612' async='async'></script><style>.selectTdClass{background-color:#edf5fa !important}.gpTable{ border-collapse:collapse;border:1px solid #000 }.gpTable td,.gpTable th{border:1px solid #000;  padding: 2px 3px;}.gpTable caption{border:1px dashed #DDD;border-bottom:0;padding:3px;text-align:center;}.gpTable th{border-top:1px solid #BBB;background-color:#F7F7F7;}.gpTable tr.firstRow th{border-top-width:2px;}.ue-table-interlace-color-single{ background-color: #fcfcfc; } .ue-table-interlace-color-double{ background-color: #f7faff; }td p{margin:0;padding:0;} th p{margin:0;padding:0;}blockquote {padding: 0 0 0 15px;margin: 0 0 18px;border-left: 5px solid #EEE;}</style>
+</body></html>

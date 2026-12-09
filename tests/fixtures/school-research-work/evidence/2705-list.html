@@ -1,0 +1,412 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>通知公告-本科生院 西安电子科技大学</title><meta name="pageType" content="2">
+<meta name="pageTitle" content="通知公告">
+<META Name="keywords" Content="本科生院,西安电子科技大学" />
+
+<link rel="stylesheet" href="css/style.css">
+<script src="js/bdtxk.js"></script>
+<!--Announced by Visual SiteBuilder 9-->
+<script language="javascript" src="_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232306975475350545742000400004256 -->
+<link rel="stylesheet" type="text/css" href="list.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/vsbscreen.min.js" id="_vsbscreen" devices="pc|pad"></script>
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1003,'/list.jsp',-1,1482657449)</script>
+</head>
+<body>
+<!-- top -->
+<div class="top">
+  <div class="wrap">
+    <div class="fl">
+<!-- 网站logo图片地址请在本组件"内容配置-网站logo"处填写 -->
+<a href="index.htm" title="本科生院"><img src="images/logo.png" width="460" height="64" border="0" alt="本科生院" title="本科生院"></a></div>
+    <div class="fr">
+	<DIV class="search">
+<!-- 3.1.3版本 -->
+
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><script language="javascript" src="/system/resource/openapp/search/js/containsHtmlTags.js"></script><script language="javascript" src="/system/resource/openapp/search/layui/layui.js"></script><style>
+    #appu1 .qwss{
+        height: 31px;
+        font-size: 12px;
+        min-width: 190px;
+        max-width: 600px;
+        width: 60%;
+        margin-top: -15px;
+        outline: none;
+        padding-left: 10px;
+        border-radius: 2px;
+        border: 1px solid #e4e7ed;}
+    #appu1 .tj{
+        padding-left: 6px;
+        letter-spacing: 5px;
+        color: white;
+        min-width: 53px;
+        max-width: 150px;
+        height: 32px;
+        border: 0;
+        border-radius: 2px;
+        background-color: #1890FF;
+        position: relative;
+        top: 1px;
+        width: 20%;
+        margin-top: -15px;}
+</style>
+<div id="divu1"></div>
+<script type="text/html" id="htmlu1">
+    <div id="appu1">
+        <div v-if="!isError">
+
+            <INPUT class="ss"  autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit" > 
+            <INPUT class="btn" src="images/search.png" type="image" v-on:click="onSubmit()"> 
+            
+            
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu1").html($("#htmlu1").text());
+</script>
+<script>
+    var appOwner = "1482657449";
+    var token = 'tourist';
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu1",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/aop_views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+
+<script>
+   var appElementu1 = document.querySelector("#appu1");
+   if (appElementu1 && appElementu1.__vue__) {
+
+   } else {
+      $("#divu1").html($("#htmlu1").text());
+      var appOwner = "1482657449";   
+      var urlPrefix = "/aop_component/";
+      var ifLogin="";
+      var token = ifLogin=='true'?gettoken(10, true).trim():'tourist';
+      if (containsHtmlTags(token) || !token) { 
+         token = 'tourist';
+      }
+      jQuery.support.cors = true;
+      $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+      });
+      var queryInfou1 = {
+        query: {
+            keyWord: "",//搜索关键词
+            owner: appOwner,
+            token: token,
+            urlPrefix: urlPrefix,
+            lang:"i18n_zh_CN"
+        },
+        isError: false
+      };
+      function keyUpFunu1(e){
+        var theEvent = e || window.event;
+        var keyCode = theEvent.keyCode || theEvent.which || theEvent.charCode;
+        if(keyCode == 13){
+          onSubmitu1();
+        }
+      };
+
+      function onSubmitu1(e) {
+        queryInfou1.query.keyWord= $("#appu1  .qwss").val();
+        
+        var url = "/aop_views/search/modules/resultpc/soso.html";      
+        if ("10" == "1" || "10" == "2") {
+           url = "" + url;
+        }
+        var query = queryInfou1.query;
+        if (url.indexOf("?") > -1) {
+            url = url.split("?")[0];
+        }
+        if (query.keyWord) {
+            var query = new Base64().encode(JSON.stringify(query));
+            window.open(url + "?query=" + query);
+        } else {
+            alert("请填写搜索内容")
+        }
+      };
+   }
+</script>
+
+</DIV>
+
+
+
+      <ul>
+            <li><a href="index.htm" title="网站首页">网站首页</a></li>
+    <li><a href="bmjs.htm" title="部门介绍">部门介绍</a></li>
+    <li><a href="tzgg.htm" title="通知公告">通知公告</a></li>
+    <li><a href="gzdt.htm" title="工作动态">工作动态</a></li>
+    <li><a href="https://bksy.xidian.edu.cn/info/1020/4366.htm" title="书院风采">书院风采</a></li>
+    <li><a href="bszn.htm" title="办事指南">办事指南</a></li>
+    <li><a href="xzzq.htm" title="下载专区">下载专区</a></li>
+
+      </ul>
+      <div class="clear"></div>
+    </div>
+    <div class="en"><script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="/system/resource/js/openlink.js"></script><a href="https://www.xidian.edu.cn/" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1482657449, 41785)">学校主页</a>
+<a href="English.htm" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1482657449, 41786)">English</a>
+		<a href="javascript:void(0);" title="手机版" onclick="_vsb_multiscreen.setDevice('mobile')">手机版</a>
+</div>
+  </div>
+</div>
+
+<!-- banner-in -->
+<div class="banner-in"><img src="images/zwy.png" /></div>
+<div class="main">
+  <div class="wrap">
+    <div class="list">
+      <div class="now">
+        <div class="fl">
+通知公告</div>
+        <div class="fr">位置: 
+                        <a href="index.htm">网站首页</a>
+               &gt;
+                <a href="tzgg.htm">通知公告</a>
+</div>
+      </div>
+     
+
+
+<script language="javascript" src="/system/resource/js/centerCutImg.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script>    <UL>
+    
+ <li id="line_u8_0"> <a href="info/1003/30912.htm" target="_blank">【人工智能赋能】关于召开“人工智能赋能高校教师教...</a> <span>2025-11-13</span> </li>
+
+
+ <li id="line_u8_1"> <a href="info/1003/37362.htm" target="_blank">关于对2026年冬寒补助拟推荐名单（第二批）进行公示...</a> <span>2026-12-08</span> </li>
+
+
+ <li id="line_u8_2"> <a href="info/1003/37352.htm" target="_blank">关于做好2026~2027学年第一学期期末考试工作的通知</a> <span>2026-12-07</span> </li>
+
+
+ <li id="line_u8_3"> <a href="info/1003/37342.htm" target="_blank">关于2026年秋季计算机应用  “实验实践能力达标测试...</a> <span>2026-12-07</span> </li>
+
+
+ <li id="line_u8_4"> <a href="info/1003/37282.htm" target="_blank">关于开展2026年“本科生校长奖”评选工作的通知</a> <span>2026-12-01</span> </li>
+
+
+ <li id="line_u8_5"> <a href="info/1003/37272.htm" target="_blank">关于开展2026年冬寒补助申请工作的补充通知</a> <span>2026-11-30</span> </li>
+
+
+ <li id="line_u8_6"> <a href="info/1003/37242.htm" target="_blank">关于对2026年社会奖助学金拟推荐学生名单进行公示的...</a> <span>2026-11-30</span> </li>
+
+
+ <li id="line_u8_7"> <a href="info/1003/37032.htm" target="_blank">2026年12月12日全国大学英语四六级考试考生须知</a> <span>2026-11-27</span> </li>
+
+
+ <li id="line_u8_8"> <a href="info/1003/37012.htm" target="_blank">关于对2026年冬寒补助拟推荐名单进行公示的通知</a> <span>2026-11-27</span> </li>
+
+
+ <li id="line_u8_9"> <a href="info/1003/36982.htm" target="_blank">关于2025级“大学生物理实验能力达标测试（C1-2）”...</a> <span>2026-11-26</span> </li>
+
+
+ <li id="line_u8_10"> <a href="info/1003/36952.htm" target="_blank">关于组织培育2027年校级大学生创新训练计划项目的通...</a> <span>2026-11-23</span> </li>
+
+
+ <li id="line_u8_11"> <a href="info/1003/36902.htm" target="_blank">关于2025-2026学年先进班级评选结果的公示</a> <span>2026-11-19</span> </li>
+
+
+ <li id="line_u8_12"> <a href="info/1003/36882.htm" target="_blank">关于2025-2026学年“四好”宿舍评选结果的公示</a> <span>2026-11-19</span> </li>
+
+
+ <li id="line_u8_13"> <a href="info/1003/36862.htm" target="_blank">【名师西电】我校教师在第六届RIGOL杯·全国高校电子...</a> <span>2026-11-19</span> </li>
+
+
+ <li id="line_u8_14"> <a href="info/1003/36852.htm" target="_blank">西电在第三届电子信息类专业高校教师智慧教学案例竞...</a> <span>2026-11-19</span> </li>
+
+
+ <li id="line_u8_15"> <a href="info/1003/36842.htm" target="_blank">【教学培训】“概率论与数理统计”两个教学点的剖析...</a> <span>2026-11-19</span> </li>
+
+
+ <li id="line_u8_16"> <a href="info/1003/36822.htm" target="_blank">关于2026年西安电子科技大学学生体质测试补测的通知</a> <span>2026-11-17</span> </li>
+
+
+ <li id="line_u8_17"> <a href="info/1003/36802.htm" target="_blank">2026年下半年全国大学英语四六级口语考试考生须知</a> <span>2026-11-16</span> </li>
+
+
+ <li id="line_u8_18"> <a href="info/1003/36782.htm" target="_blank">关于开展2026年新生冬寒补助申请工作的通知</a> <span>2026-11-13</span> </li>
+
+
+ <li id="line_u8_19"> <a href="info/1003/36772.htm" target="_blank">关于开展第七届陕西本科高校教师教学创新大赛校内遴...</a> <span>2026-11-13</span> </li>
+
+
+ <li id="line_u8_20"> <a href="info/1003/36742.htm" target="_blank">关于开展2027年度教师教学鉴定工作的通知</a> <span>2026-11-09</span> </li>
+
+
+ <li id="line_u8_21"> <a href="info/1003/36732.htm" target="_blank">关于开展2026年下学期本科教学准入证办理工作的通知</a> <span>2026-11-09</span> </li>
+
+
+ <li id="line_u8_22"> <a href="info/1003/36622.htm" target="_blank">关于开展2026年本科生社会奖助学金申报评选工作的通...</a> <span>2026-11-09</span> </li>
+
+
+ <li id="line_u8_23"> <a href="info/1003/36722.htm" target="_blank">【人工智能赋能】AI赋能《管理学》教学改革与教改论...</a> <span>2026-11-06</span> </li>
+
+
+ <li id="line_u8_24"> <a href="info/1003/36712.htm" target="_blank">【人工智能赋能】AI赋能信号与系统课程改革</a> <span>2026-11-06</span> </li>
+
+
+ <li id="line_u8_25"> <a href="info/1003/36702.htm" target="_blank">【教学示范】中国花鸟画赏析与实践</a> <span>2026-11-06</span> </li>
+
+
+ <li id="line_u8_26"> <a href="info/1003/36692.htm" target="_blank">【教学示范】习近平经济思想概论</a> <span>2026-11-06</span> </li>
+
+
+ <li id="line_u8_27"> <a href="info/1003/36682.htm" target="_blank">【人工智能赋能】AI赋能程序设计基础及数据库原理课...</a> <span>2026-11-06</span> </li>
+
+
+ <li id="line_u8_28"> <a href="info/1003/36672.htm" target="_blank">【人工智能赋能】AI赋能“造型材料与工艺”专业核心...</a> <span>2026-11-06</span> </li>
+
+
+ <li id="line_u8_29"> <a href="info/1003/36662.htm" target="_blank">【教学培训】项目管理视角下的电商及大数据专业</a> <span>2026-11-06</span> </li>
+
+
+ <li id="line_u8_30"> <a href="info/1003/36652.htm" target="_blank">公开课【音频程序设计与应用(I)】</a> <span>2026-11-06</span> </li>
+
+
+ <li id="line_u8_31"> <a href="info/1003/36642.htm" target="_blank">【人工智能赋能】AI赋能的概率论与数理统计课程“教...</a> <span>2026-11-06</span> </li>
+
+
+ <li id="line_u8_32"> <a href="info/1003/36612.htm" target="_blank">关于举办2026年西安电子科技大学实验类  教师教学竞...</a> <span>2026-11-04</span> </li>
+
+
+ <li id="line_u8_33"> <a href="info/1003/36602.htm" target="_blank">【教学示范】古代汉语（下）</a> <span>2026-11-03</span> </li>
+
+
+ <li id="line_u8_34"> <a href="info/1003/36592.htm" target="_blank">【教学培训】毕业要求观测点的科学分解与课程支撑矩...</a> <span>2026-11-03</span> </li>
+
+
+ <li id="line_u8_35"> <a href="info/1003/36582.htm" target="_blank">【教学培训】操作系统内核设计与实现教学专题研讨会</a> <span>2026-11-03</span> </li>
+
+
+ <li id="line_u8_36"> <a href="info/1003/36572.htm" target="_blank">【人工智能赋能】从信息化到智能化-信管专业的时代使...</a> <span>2026-11-03</span> </li>
+
+
+ <li id="line_u8_37"> <a href="info/1003/36562.htm" target="_blank">【人工智能赋能】AI 赋能程序设计类作业智能考核创新...</a> <span>2026-11-03</span> </li>
+
+
+ <li id="line_u8_38"> <a href="info/1003/36552.htm" target="_blank">【人工智能赋能】知识图谱与“智财小精灵”协同赋能...</a> <span>2026-11-03</span> </li>
+
+
+ <li id="line_u8_39"> <a href="info/1003/36542.htm" target="_blank">【教学培训】“习近平经济思想概论”课程教学设计研讨</a> <span>2026-11-03</span> </li>
+
+    </UL>
+   <div class="switch"><link rel="stylesheet" Content-type="text/css" href="/system/resource/css/pagedown/sys.css"><div class="pb_sys_common pb_sys_normal pb_sys_style1" style="margin-top:10px;text-align:center;"><span class="p_pages"><span class="p_first_d p_fun_d">首页</span><span class="p_prev_d p_fun_d">上页</span><span class="p_no_d">1</span><span class="p_no"><a href="tzgg/107.htm">2</a></span><span class="p_no"><a href="tzgg/106.htm">3</a></span><span class="p_no"><a href="tzgg/105.htm">4</a></span><span class="p_no"><a href="tzgg/104.htm">5</a></span><span class="p_dot">...</span><span class="p_no"><a href="tzgg/1.htm">108</a></span><span class="p_next p_fun"><a href="tzgg/107.htm">下页</a></span><span class="p_last p_fun"><a href="tzgg/1.htm">尾页</a></span></span> <span class="p_t">共4313条</span> <span class="p_t">第</span><span class="p_goto"><script language="javascript" src="/system/resource/js/gotopage.js"></script><input type="text" class="p_goto_input" maxlength="10" id="u8_goto" value="1" onkeydown="if(event.keyCode==13){_simple_list_gotopage_fun(108,&quot;u8_goto&quot;,2)}" spellcheck="false"></span><span class="p_t">/108页</span> <span class="p_goto"><a href="javascript:;" onclick="_simple_list_gotopage_fun(108,&quot;u8_goto&quot;,2)">跳转</a></span></div></div><script>_showDynClickBatch(['dynclicks_u8_30912','dynclicks_u8_37362','dynclicks_u8_37352','dynclicks_u8_37342','dynclicks_u8_37282','dynclicks_u8_37272','dynclicks_u8_37242','dynclicks_u8_37032','dynclicks_u8_37012','dynclicks_u8_36982','dynclicks_u8_36952','dynclicks_u8_36902','dynclicks_u8_36882','dynclicks_u8_36862','dynclicks_u8_36852','dynclicks_u8_36842','dynclicks_u8_36822','dynclicks_u8_36802','dynclicks_u8_36782','dynclicks_u8_36772','dynclicks_u8_36742','dynclicks_u8_36732','dynclicks_u8_36622','dynclicks_u8_36722','dynclicks_u8_36712','dynclicks_u8_36702','dynclicks_u8_36692','dynclicks_u8_36682','dynclicks_u8_36672','dynclicks_u8_36662','dynclicks_u8_36652','dynclicks_u8_36642','dynclicks_u8_36612','dynclicks_u8_36602','dynclicks_u8_36592','dynclicks_u8_36582','dynclicks_u8_36572','dynclicks_u8_36562','dynclicks_u8_36552','dynclicks_u8_36542'],[30912,37362,37352,37342,37282,37272,37242,37032,37012,36982,36952,36902,36882,36862,36852,36842,36822,36802,36782,36772,36742,36732,36622,36722,36712,36702,36692,36682,36672,36662,36652,36642,36612,36602,36592,36582,36572,36562,36552,36542],"wbnews", 1482657449)</script>
+    </div>
+  </div>
+</div>
+
+<!-- copyright -->
+<div class="copyright">
+  <div class="wrap"><!-- 版权内容请在本组件"内容配置-版权"处填写 -->
+<p>
+    版权所有©西安电子科技大学本科生院 &nbsp; &nbsp; &nbsp;地址：西安市西沣路兴隆段266号&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;技术支持 西安聚力</p></div>
+</div>
+
+
+<script>
+
+$('.search').hover(function(){
+			$(this).find('.ss').stop().slideToggle();
+			$(this).find('.btn').stop().slideToggle();
+		})
+
+</script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

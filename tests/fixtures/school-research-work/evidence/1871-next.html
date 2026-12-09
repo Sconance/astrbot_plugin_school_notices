@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+<html>
+<head lang="en">
+  
+<meta name="renderer" content="webkit">  
+<META content="IE=edge" http-equiv="X-UA-Compatible">
+<META charset="UTF-8">
+
+    <title>公告通知-湖南师范大学</title><meta name="pageType" content="2">
+<meta name="pageTitle" content="公告通知">
+<META Name="keywords" Content="湖南师范大学" />
+
+    <link rel="stylesheet" href="../css/style.css" />
+   <script src="../js/jquery.js"></script>
+    
+<!--[if IE 7 ]>
+    <link rel="stylesheet" href="../css/ie7.css" />
+<![endif]-->
+<!--Announced by Visual SiteBuilder 9-->
+<script language="javascript" src="../_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:7765626265723230747a465753545742000400024052 -->
+<link rel="stylesheet" type="text/css" href="../list.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/vsbscreen.min.js" id="_vsbscreen" devices="pc|pad"></script>
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1011,'/list.jsp',-1,1404295593)</script>
+</head>
+<body>
+<!--头部-->
+<div class="header">
+    <div class="top">
+        <div class="box">
+            <div class="rt">
+
+
+<a title="英文版" href="http://english.hunnu.edu.cn/" target="_blank">English</a>
+
+<a href="http://xxgk.hunnu.edu.cn/" target="_blank">信息公开</a>
+
+<a title="服务大厅" href="https://e.hunnu.edu.cn/" target="_blank">服务大厅</a>
+
+ <a class="oa" href="https://oa.hunnu.edu.cn/" target="_blank"><i></i>办公</a> 
+
+<a class="email"><i></i>邮箱</a>
+<ul id="email-list">
+    <li><a href="https://exmail.hunnu.edu.cn" target="_blank">统一认证登录&nbsp;&nbsp;<span>&gt;</span></a></li>
+    <li><a href="http://mail.hunnu.edu.cn/" target="_blank">原登录入口&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>&gt;</span></a></li>
+</ul>
+  <!--  
+<a class="login" href="http://portal.hunnu.edu.cn" target="_blank">信息门户</a> 
+-->
+<a class="login" href="https://front.hunnu.edu.cn/index" target="_blank">信息门户</a> 
+
+                <span style="font-size:9pt;color:black;line-height:120%;font-weight:normal;display: flex">
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><div id="divu1"></div>
+<script type="text/html" id="htmlu1">
+    <div id="appu1">
+        <div v-if="!isError">
+            <input placeholder="" autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit" type="text" class="search">
+            <input name="submit_button" type="button" value="" v-on:click="onSubmit()" class="image">
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu1").html($("#htmlu1").text());
+</script>
+<script>
+    var appOwner = "1404295593";
+    var token = gettoken(10);
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu1",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/aop_views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script></span>
+            </div>
+        </div>
+    </div>
+   <DIV class="logo">
+<DIV class="box">
+<!-- 网站logo图片地址请在本组件"内容配置-网站logo"处填写 -->
+<a href="../index.htm" title="湖南师范大学(new)"><IMG alt="湖南师大" src="../images/logo.png"></a> </DIV></DIV>
+<DIV class="nav">
+        <div class="box">
+            <ul class="menu">
+    <li>
+        <a href="../index.htm" style="cursor:pointer;">首页</a>
+    </li>
+    <li>
+        <a href="../xxgk1.htm" style="cursor:pointer;">学校概况</a>
+            <ul class="sub-menu">
+                    <li><a href="../xxgk1/xxjj.htm">学校简介</a></li>
+                    <li><a href="../xxgk1/xrld.htm">现任领导</a></li>
+                    <li><a href="../xxgk1/lrld.htm">历任领导</a></li>
+                    <li><a href="../xxgk1/xxyg1.htm">学校沿革</a></li>
+                    <li><a href="../xxgk1/xxzc.htm">学校章程</a></li>
+                    <li><a href="../xxgk1/xxfj.htm">学校风景</a></li>
+                    <li><a href="https://720yun.com/t/b8vks787Of7?from=timeline#scene_id=49191976">全景校园</a></li>
+                    <li><a href="../xxgk1/xxbs1.htm">学校标识</a></li>
+                    <li><a href="../xxgk1/xxxg1.htm">校训校歌</a></li>
+            </ul>
+    </li>
+    <li>
+        <a href="../xxjg/gljg.htm" style="cursor:pointer;">学校机构</a>
+            <ul class="sub-menu">
+                    <li><a href="../xxjg/jjjcjg.htm">纪检监察机构</a></li>
+                    <li><a href="../xxjg/gljg.htm">管理机构</a></li>
+                    <li><a href="../xxjg/jxjg.htm">教学机构</a></li>
+                    <li><a href="../xxjg/jfjg.htm">教辅机构</a></li>
+                    <li><a href="../xxjg/kyjg.htm">科研机构</a></li>
+                    <li><a href="../xxjg/qtzz.htm">群团组织</a></li>
+                    <li><a href="../xxjg/fsdw.htm">附属单位</a></li>
+            </ul>
+    </li>
+    <li>
+        <a href="../szdw/lyys1.htm" style="cursor:pointer;">师资队伍</a>
+            <ul class="sub-menu">
+                    <li><a href="../szdw/lyys1.htm">院士</a></li>
+                    <li><a href="../szdw/xbwy.htm">学部委员</a></li>
+                    <li><a href="../szdw/gtzj.htm">国突专家</a></li>
+                    <li><a href="../szdw/gjjcqnkxjjhdz.htm">国家杰出青年科学基金获得者</a></li>
+                    <li><a href="../szdw/gwyxkpyzcy.htm">国务院学科评议组成员</a></li>
+                    <li><a href="../szdw/gjjxms.htm">国家教学名师</a></li>
+            </ul>
+    </li>
+    <li>
+        <a href="#" style="cursor:pointer;">科学研究</a>
+            <ul class="sub-menu">
+                    <li><a href="https://kjc.hunnu.edu.cn">自然科学</a></li>
+                    <li><a href="https://skc.hunnu.edu.cn">人文社科</a></li>
+            </ul>
+    </li>
+    <li>
+        <a href="#" style="cursor:pointer;">人才培养</a>
+            <ul class="sub-menu">
+                    <li><a href="https://jwc.hunnu.edu.cn">本科生教育</a></li>
+                    <li><a href="https://yjsy.hunnu.edu.cn">研究生教育</a></li>
+                    <li><a href="https://oiec.hunnu.edu.cn">留学生教育</a></li>
+                    <li><a href="https://jxjyxy.hunnu.edu.cn">继续教育</a></li>
+            </ul>
+    </li>
+    <li>
+        <a href="http://oiec.hunnu.edu.cn/" target="_blank" style="cursor:pointer;">交流合作</a>
+    </li>
+    <li>
+        <a href="https://sdzp.hunnu.edu.cn/product/recruit/website/RecruitIndex.jsp?FM_SYS_ID=hnsfdx" target="_blank" style="cursor:pointer;">人才招聘</a>
+    </li>
+    <li>
+        <a href="http://zsjy.hunnu.edu.cn/" target="_blank" style="cursor:pointer;">招生就业</a>
+    </li>
+</ul>
+        </div>
+    </div>
+</div>
+<!--主体-->
+<div class="section">
+    <div class="container">
+        <!-- 左侧导航-->
+        <div class="aside lf">
+            
+<p>公告通知</p>
+            <ul>
+</ul>
+        <div class="mask">
+                <img src="../images/mask.png" alt="" />
+            </div>
+        </div>
+        <!-- 右侧内容-->
+        <div class="detail rt">
+            <div class="bread">
+                <div class="rt">
+    您所在的位置：
+                        <a href="../index.htm">首页</a>
+</div>
+                
+<p>公告通知</p>
+            </div>
+            <ul class="newsList">
+
+
+<script language="javascript" src="/system/resource/js/centerCutImg.js"></script><script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script>    <UL class="newsList">
+            <li>
+            <div class="date">
+            <h1>2026-11-19</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="../info/1011/33238.htm" target="_blank">关于开展无人机除虫消杀作业的通知</a></h3>
+            <p>各位师生、居民：近期校园部分路段大型乔木病虫害呈多发态势，为有效遏制虫害蔓延，保护行道乔木健康生长，消除虫害对师生出行的影响，我中心定于11月21日（周六）全天，聘请专业消杀团队对...</p>
+            <span>浏览次数：<span id="dynclicks_u8_33238" name="dynclicks_u8_33238"></span></span>
+            </div>
+    </li> 
+        <li>
+            <div class="date">
+            <h1>2026-11-16</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="../info/1011/32998.htm" target="_blank">关于申报2027—2029年信息化预算项目库的通知</a></h3>
+            <p>各二级单位：根据《湖南省财政厅关于编制2027年省级部门预算的通知》《湖南省教育厅关于编制2027年省本级教育部门预算的通知》《湖南师范大学专项资金项目库管理办法（试行）》《湖南师范大...</p>
+            <span>浏览次数：<span id="dynclicks_u8_32998" name="dynclicks_u8_32998"></span></span>
+            </div>
+    </li> 
+        <li>
+            <div class="date">
+            <h1>2026-11-12</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="https://skc.hunnu.edu.cn/info/1055/3757.htm" target="_blank">关于申报2026年国家社会科学基金重大项目的通知</a></h3>
+            <p></p>
+            <span>浏览次数：<span id="dynclicks_u8_32958" name="dynclicks_u8_32958"></span></span>
+            </div>
+    </li> 
+        <li>
+            <div class="date">
+            <h1>2026-10-29</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="../info/1011/32408.htm" target="_blank">关于组织师生参加2026年“礼敬中华优秀传统文化”宣传教育活动的通知</a></h3>
+            <p>各单位：近日，教育部办公厅印发《关于举办 2026 年高校“礼敬中华优秀传统文化”宣传教育活动的通知》（教思政厅函〔2026〕21 号），对组织开展 2026 年高校“礼敬中华优秀传统文化”宣传教...</p>
+            <span>浏览次数：<span id="dynclicks_u8_32408" name="dynclicks_u8_32408"></span></span>
+            </div>
+    </li> 
+        <li>
+            <div class="date">
+            <h1>2026-10-28</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="../info/1011/32428.htm" target="_blank">关于召开校党委理论学习中心组（扩大）学习会的通知</a></h3>
+            <p>各二级单位：学校定于10月30日召开校党委理论学习中心组（扩大）学习会。现将有关事项通知如下：一、会议时间 ：10月30日（周五）下午3点二、会议地点：图书馆报告厅三、参会人员：1.全体校...</p>
+            <span>浏览次数：<span id="dynclicks_u8_32428" name="dynclicks_u8_32428"></span></span>
+            </div>
+    </li> 
+        <li>
+            <div class="date">
+            <h1>2026-10-27</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="../info/1011/32308.htm" target="_blank">关于2026年度湖南省科学技术奖拟提名项目的公示</a></h3>
+            <p>各有关单位和个人： 根据湖南省科学技术厅《关于做好2026年度湖南省科学技术奖提名工作的通知》的要求，现按照相关要求对我校拟提名自然科学奖的30项成果、技术发明奖的2项成果、科学技术进...</p>
+            <span>浏览次数：<span id="dynclicks_u8_32308" name="dynclicks_u8_32308"></span></span>
+            </div>
+    </li> 
+        <li>
+            <div class="date">
+            <h1>2026-10-23</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="../info/1011/31848.htm" target="_blank">关于公布2026年湖南师范大学“我与法治”故事征集比赛结果的通知</a></h3>
+            <p>各单位：为深入贯彻习近平法治思想，夯实法治教育力量，提升法治教学质量，根据《关于举办湖南省第十一届学生 “学宪法 讲宪法”活动的通知》部署，学校举办了2026年“我与法治”故事征集比...</p>
+            <span>浏览次数：<span id="dynclicks_u8_31848" name="dynclicks_u8_31848"></span></span>
+            </div>
+    </li> 
+        <li>
+            <div class="date">
+            <h1>2026-10-23</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="../info/1011/31838.htm" target="_blank">关于遴选2026年度湖南师范大学交叉科学研究团队的通知</a></h3>
+            <p>为深入推进教育科技人才一体化改革，以多学科交叉融合带动传统学科提质升级，持续完善青年人才支持体系，构建跨学院、跨学科的研究团队，培育高显示度科研成果，现就2026年度湖南师范大学交...</p>
+            <span>浏览次数：<span id="dynclicks_u8_31838" name="dynclicks_u8_31838"></span></span>
+            </div>
+    </li> 
+        <li>
+            <div class="date">
+            <h1>2026-10-21</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="http://skc.hunnu.edu.cn/info/1055/3745.htm" target="_blank">关于申报2026年度教育部哲学社会科学研究重大课题攻关项目和高校思政课教师研究专...</a></h3>
+            <p></p>
+            <span>浏览次数：<span id="dynclicks_u8_31748" name="dynclicks_u8_31748"></span></span>
+            </div>
+    </li> 
+        <li>
+            <div class="date">
+            <h1>2026-10-19</h1>
+            <p></p>
+            </div>
+            <div class="news-details">
+            <h3><a href="../info/1011/31688.htm" target="_blank">经济责任审计公告</a></h3>
+            <p>根据中共中央办公厅、国务院办公厅《党政主要领导干部和国有企事业单位主要领导人员经济责任审计规定》（中办发〔2019〕45号）、《湖南省内部审计办法》（湖南省人民政府令第305号）、《湖南...</p>
+            <span>浏览次数：<span id="dynclicks_u8_31688" name="dynclicks_u8_31688"></span></span>
+            </div>
+    </li> 
+    </UL>
+   <link rel="stylesheet" Content-type="text/css" href="/system/resource/css/pagedown/sys.css"><div class="pb_sys_common pb_sys_normal pb_sys_style2" style="margin:10px 0px 20px;text-align:center;"><span class="p_pages"><span class="p_first p_fun"><a href="../ggtz.htm">首页</a></span><span class="p_prev p_fun"><a href="../ggtz.htm">上页</a></span><span class="p_no"><a href="../ggtz.htm">1</a></span><span class="p_no_d">2</span><span class="p_no"><a href="27.htm">3</a></span><span class="p_no"><a href="26.htm">4</a></span><span class="p_no"><a href="25.htm">5</a></span><span class="p_dot">...</span><span class="p_no"><a href="1.htm">29</a></span><span class="p_next p_fun"><a href="27.htm">下页</a></span><span class="p_last p_fun"><a href="1.htm">尾页</a></span></span> <span class="p_t">到第</span><span class="p_goto"><script language="javascript" src="/system/resource/js/gotopage.js"></script><input type="text" class="p_goto_input" maxlength="10" id="u8_goto" onkeydown="if(event.keyCode==13){_simple_list_gotopage_fun(29,&quot;u8_goto&quot;,2)}" spellcheck="false"></span><span class="p_t">页</span> <span class="p_goto"><a href="javascript:;" onclick="_simple_list_gotopage_fun(29,&quot;u8_goto&quot;,2)">跳转</a></span></div>
+<script>_showDynClickBatch(['dynclicks_u8_33238','dynclicks_u8_32998','dynclicks_u8_32958','dynclicks_u8_32408','dynclicks_u8_32428','dynclicks_u8_32308','dynclicks_u8_31848','dynclicks_u8_31838','dynclicks_u8_31748','dynclicks_u8_31688'],[33238,32998,32958,32408,32428,32308,31848,31838,31748,31688],"wbnews", 1404295593)</script></ul>
+        </div>
+    </div>
+    <div class="left-aside">
+        <img src="../images/left-aside.png" alt="" />
+    </div>
+    <div class="right-aside">
+        <img src="../images/right-aside.png" alt="" />
+    </div>
+</div>
+<!--尾部-->
+<div class="footer">
+    <div class="container">
+        <div class="rt">
+        <div class="blog">
+                <a href="http://tv.hunnu.edu.cn/" target="_blank">
+                    <img src="../images/tv.png" alt="" />
+                    <p>师大视频</p>
+                </a>
+            </div>
+            <div class="blog">
+                <a href="http://news.hunnu.edu.cn/sdxw/dzxb.htm" target="_blank">
+                    <img src="../images/sdxb.png" alt="" />
+                    <p>师大校报</p>
+                </a>
+            </div>
+<div class="blog">
+                <a href="https://weibo.com/hunnuuni?is_hot=1" target="_blank">
+                    <img src="../images/blog.png" alt="" />
+                    <p>官方微博</p>
+                </a>
+            </div>
+<div class="weChat">
+                <img src="../images/wechat.png" alt="" />
+                <p>官方微信</p>
+                <div class="wx">
+                    <img src="../images/wx.jpg" alt="" />
+                </div>
+            </div>
+<div class="blog">
+                <a href="http://bszs.conac.cn/sitename?method=show&id=26FC65331DEA56E7E053012819AC7FE3" target="_blank">
+                    <img src="../images/unit.png" alt="" />
+                </a>
+            </div>
+        </div>
+        <p>
+            已有 <script language="javascript" src="../_dwr/engine.js"></script><script language="javascript" src="../_dwr/util.js"></script><script language="javascript" src="../_dwr/interface/PageCounterDWR.js"></script><span id="a45784" name="a45784"></span>   
+
+<script>
+function getvisittimea45784()
+{       
+    PageCounterDWR.getVisittime('1404295593','1011','TOTAL_COUNTER','10256182','10',callbackdataa45784)
+}
+function callbackdataa45784(data)
+{
+    document.getElementById("a45784").innerHTML = data; 
+}
+getvisittimea45784();
+</script> 人访问本站 <br />
+            访问 <a href="http://news.hunnu.edu.cn/" target="_blank">旧版门户网站</a> <a href="http://news.hunnu.edu.cn/" target="_blank">旧版新闻网</a> 湘ICP备14009182号-2 <br />
+            CopyRight &copy; 2013   维护与管理：党委宣传部&nbsp&nbsp&nbsp&nbsp技术支持：<a href="http://io.hunnu.edu.cn/">数据与信息化建设管理处</a> <br>            
+      
+            地址：长沙市麓山路36号 邮政编码：410081 <br />
+        </p>
+    </div>
+</div>
+<script src="../js/common.js"></script>
+<script>
+    if(user.name){
+        $("a.login").html("<img src=\'http://photo.f.hunnu.edu.cn/api/photo/"+user.workno+"\' class=\'avatar\'/>信息门户");
+    }
+</script>
+</body>
+</html>

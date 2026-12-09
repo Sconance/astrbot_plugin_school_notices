@@ -163,7 +163,7 @@
     "type": "int",
     "description": "一次最多补查多少页",
     "default": 10,
-    "hint": "默认10页。更新较多时沿下一页补查，遇到已记录文章后停止。",
+    "hint": "默认10页；达到上限后保存进度，下轮继续补查。",
     "condition": {
       "show_advanced": true
     },
