@@ -56,11 +56,4 @@ python -m unittest discover -s tests -v
 
 无 AstrBot 环境时使用最小适配器 Mock；有 AstrBot 时使用实际 API 类型配合 Mock 客户端，不向 QQ 发真实消息。`SCHOOL_TEST_STUBS=1` 可强制使用 CI Mock。原有57项测试的业务断言保留，另有安全、故障、并发和状态事务测试。
 
-112份公开栏目快照与未修改1.4.4提取结果固定在 tests/fixtures/corpus_expected.json，含文件哈希。解析算法变更后运行全部测试；不得用新算法自动覆盖预期结果来掩盖回归。
-
-```sh
-python tools/audit_public.py --output docs/adaptation-offline.json
-python tools/audit_public.py --online --output docs/adaptation-online.json
-```
-
-联网核验只访问公开页面，不进入登录、验证码或校内权限页面。在线失败不等同于算法失败，也不计为适配成功。GitHub Actions 会在推送和 Pull Request 时运行 Linux、Windows 与 Python 3.10、3.12、3.13 测试矩阵，运行结果见仓库 Actions 页面。
+GitHub Actions 会在推送和 Pull Request 时运行 Linux、Windows 与 Python 3.10、3.12、3.13 测试矩阵，运行结果见仓库 Actions 页面。
