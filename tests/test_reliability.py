@@ -286,19 +286,34 @@ class StorageTests(unittest.TestCase):
     def test_lossless_legacy_import_and_restart(self):
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)/'state.json'
-            state={'sources':{'a':['https://public.example/a'],'empty':[]},'sent':{'old':123},'pending':{},'groups':{'label':'bot:GroupMessage:123'}}
+            state={'sources':{'a':['https://public.example/a'],'empty':[]},'sent':{'old':time.time()},'pending':{},'groups':{'label':'bot:GroupMessage:123'}}
             raw=json.dumps(state);p.write_text(raw,'utf-8')
             store=StateStore(p);self.assertEqual(store.load(),state);self.assertEqual(p.read_text('utf-8'),raw)
             state['sources']['a'].append('https://public.example/b');store.save(state)
             self.assertEqual(StateStore(p).load(),state)
             store.export(Path(folder)/'export.json');self.assertEqual(json.loads((Path(folder)/'export.json').read_text('utf-8')),state)
 
+    def test_old_sent_fingerprints_are_pruned(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store=StateStore(Path(folder)/'state.json')
+            old=time.time()-StorageTests.retention_seconds()-1
+            current=time.time()
+            state={'sources':{},'pending':{},'sent':{'old':old,'current':current}}
+            store.save(state)
+            loaded=StateStore(store.legacy).load()
+            self.assertEqual(set(loaded['sent']),{'current'})
+
+    @staticmethod
+    def retention_seconds():
+        from school_under_test.storage import SENT_RETENTION_SECONDS
+        return SENT_RETENTION_SECONDS
+
     def test_failed_transaction_keeps_previous_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
             store=StateStore(Path(folder)/'state.json');state=store.load()
             state['sources']={'a':['https://public.example/a']};store.save(state)
             broken=copy.deepcopy(state);broken['sent']={'bad':None};broken['pending']={}
-            with self.assertRaises(sqlite3.IntegrityError):store.save(broken)
+            with self.assertRaises(ValueError):store.save(broken)
             self.assertEqual(StateStore(store.legacy).load(),state)
 
     def test_removed_source_history_is_deleted_from_database(self):
