@@ -57,6 +57,14 @@ class SchedulerMixin:
         for stale in list(cursors):
             if stale not in valid_sources:
                 cursors.pop(stale, None)
+        sources = self.state.setdefault('sources', {})
+        for stale in list(sources):
+            if stale not in valid_sources:
+                sources.pop(stale, None)
+        latest = self.state.setdefault('latest', {})
+        for stale in list(latest):
+            if stale not in valid_sources:
+                latest.pop(stale, None)
         baselines = self.state.setdefault('baseline_sources', {})
         for stale in list(baselines):
             if stale not in valid_sources:

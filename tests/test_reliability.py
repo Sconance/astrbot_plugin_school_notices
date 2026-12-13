@@ -311,6 +311,16 @@ class StorageTests(unittest.TestCase):
             self.assertEqual(StateStore(store.legacy).load()['sources'],
                              {'a':['https://public.example/a']})
 
+    def test_existing_source_history_is_not_deleted_by_article_rotation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store=StateStore(Path(folder)/'state.json');state=store.load()
+            state['sources']={'a':['https://public.example/a','https://public.example/b']}
+            store.save(state)
+            state['sources']={'a':['https://public.example/b','https://public.example/c']}
+            store.save(state)
+            loaded=StateStore(store.legacy).load()['sources']['a']
+            self.assertIn('https://public.example/a', loaded)
+
 
     def test_corrupt_database_and_legacy_fail_closed(self):
         for suffix,raw in [('json','{bad'),('sqlite3','not a database')]:
