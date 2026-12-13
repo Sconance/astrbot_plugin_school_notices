@@ -69,6 +69,14 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(articles),2);self.assertTrue(detected['mode'])
         self.assertEqual(b.state,before);await b._http.close()
 
+    async def test_successful_empty_check_clears_stale_latest_article(self):
+        b=self.bot;key=b.source_key(self.rule)
+        b.state['sources'][key]=[]
+        b.state['latest']={key:{'title':'旧通知','url':'https://school.test/info/1/old.htm','date':'2026-12-01','at':time.time()}}
+        b.fetch=AsyncMock(return_value=[])
+        await b.check()
+        self.assertNotIn(key,b.state['latest'])
+
     async def test_onebot_requires_message_id_and_uses_text_component(self):
         b=self.bot;api=SimpleNamespace(call_action=AsyncMock(return_value={'message_id':123}))
         platform=SimpleNamespace(meta=lambda:SimpleNamespace(id='bot',name='aiocqhttp'),get_client=lambda:SimpleNamespace(api=api))
@@ -292,6 +300,17 @@ class StorageTests(unittest.TestCase):
             broken=copy.deepcopy(state);broken['sent']={'bad':None};broken['pending']={}
             with self.assertRaises(sqlite3.IntegrityError):store.save(broken)
             self.assertEqual(StateStore(store.legacy).load(),state)
+
+    def test_removed_source_history_is_deleted_from_database(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store=StateStore(Path(folder)/'state.json');state=store.load()
+            state['sources']={'a':['https://public.example/a'],'b':['https://public.example/b']}
+            store.save(state)
+            state['sources']={'a':['https://public.example/a']}
+            store.save(state)
+            self.assertEqual(StateStore(store.legacy).load()['sources'],
+                             {'a':['https://public.example/a']})
+
 
     def test_corrupt_database_and_legacy_fail_closed(self):
         for suffix,raw in [('json','{bad'),('sqlite3','not a database')]:

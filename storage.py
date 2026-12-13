@@ -81,6 +81,12 @@ class StateStore:
             with db:
                 db.executemany('INSERT OR IGNORE INTO history VALUES (?,?)',
                     ((source, url) for source, urls in state['sources'].items() for url in set(urls) - self._history.get(source, set())))
+                for source in set(self._history) - set(state['sources']):
+                    db.execute('DELETE FROM history WHERE source=?', (source,))
+                for source, urls in state['sources'].items():
+                    stale = set(self._history.get(source, set())) - set(urls)
+                    db.executemany('DELETE FROM history WHERE source=? AND url=?',
+                                   ((source, url) for url in stale))
                 db.executemany('INSERT INTO sent VALUES (?,?) ON CONFLICT(id) DO NOTHING', ((key, stamp) for key, stamp in state['sent'].items() if key not in self._sent))
                 db.execute('INSERT OR REPLACE INTO snapshot VALUES (1,?)', (encoded,))
             self._history = {key: set(urls) for key, urls in state['sources'].items()}

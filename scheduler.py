@@ -158,6 +158,8 @@ class SchedulerMixin:
                             self.state.setdefault('latest', {})[key] = {
                                 'title': latest['title'], 'url': latest['url'],
                                 'date': latest.get('date') or '', 'at': time.time()}
+                        else:
+                            self.state.setdefault('latest', {}).pop(key, None)
                         notes = [getattr(self, 'parsing_status', {}).get(r.get('id', r['name']), {}) for r in group]
                         warning = next((n.get('pagination') for n in notes if n.get('pagination')), '')
                         metric.update(last_success=time.time(), failures=0, category='pagination' if warning else 'ok', count=len(articles), new=len(added), error='', pagination=warning)
