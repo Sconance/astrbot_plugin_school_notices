@@ -293,20 +293,23 @@ class StorageTests(unittest.TestCase):
             self.assertEqual(StateStore(p).load(),state)
             store.export(Path(folder)/'export.json');self.assertEqual(json.loads((Path(folder)/'export.json').read_text('utf-8')),state)
 
-    def test_old_sent_fingerprints_are_pruned(self):
+    def test_old_sent_fingerprints_are_retained(self):
         with tempfile.TemporaryDirectory() as folder:
             store=StateStore(Path(folder)/'state.json')
-            old=time.time()-StorageTests.retention_seconds()-1
+            old=time.time()-(400*24*60*60)
             current=time.time()
             state={'sources':{},'pending':{},'sent':{'old':old,'current':current}}
             store.save(state)
             loaded=StateStore(store.legacy).load()
-            self.assertEqual(set(loaded['sent']),{'current'})
+            self.assertEqual(set(loaded['sent']),{'old','current'})
 
-    @staticmethod
-    def retention_seconds():
-        from school_under_test.storage import SENT_RETENTION_SECONDS
-        return SENT_RETENTION_SECONDS
+    def test_invalid_sent_fingerprint_time_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store=StateStore(Path(folder)/'state.json')
+            for timestamp in (float('nan'),float('inf'),-1):
+                state={'sources':{},'pending':{},'sent':{'bad':timestamp}}
+                with self.subTest(timestamp=timestamp),self.assertRaises(ValueError):
+                    store.save(state)
 
     def test_failed_transaction_keeps_previous_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:

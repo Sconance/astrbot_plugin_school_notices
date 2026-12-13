@@ -1,14 +1,11 @@
 """Transactional state, with lossless import of the previous state.json format."""
 import json
+import math
 import sqlite3
-import time
 from pathlib import Path
 
 # 状态结构版本：1=JSON 迁移期，2=SQLite + schema_version 校验（1.6.0）。
 SCHEMA_VERSION = 2
-# Sent fingerprints are only delivery deduplication records. Keeping 180 days
-# bounds SQLite growth while article history remains retained indefinitely.
-SENT_RETENTION_SECONDS = 180 * 24 * 60 * 60
 
 
 class StateStore:
@@ -51,19 +48,11 @@ class StateStore:
         for delivery, timestamp in state['sent'].items():
             if not isinstance(delivery, str) or isinstance(timestamp, bool) or not isinstance(timestamp, (int, float)):
                 raise ValueError('发送指纹格式错误')
+            if not math.isfinite(timestamp) or timestamp < 0:
+                raise ValueError('发送指纹时间格式错误')
         for item in state['pending'].values():
             if not isinstance(item, dict) or not isinstance(item.get('article'), dict) or not isinstance(item.get('target'), str):
                 raise ValueError('待发任务格式错误')
-        return state
-
-    @staticmethod
-    def _prune_sent_records(state, now=None):
-        cutoff = (time.time() if now is None else now) - SENT_RETENTION_SECONDS
-        state['sent'] = {
-            delivery: timestamp
-            for delivery, timestamp in state['sent'].items()
-            if timestamp >= cutoff
-        }
         return state
 
     def load(self):
@@ -76,9 +65,6 @@ class StateStore:
                 for source, url in db.execute('SELECT source,url FROM history ORDER BY source,url'):
                     state['sources'].setdefault(source, []).append(url)
                 state['sent'] = dict(db.execute('SELECT id,timestamp FROM sent'))
-                cutoff = time.time() - SENT_RETENTION_SECONDS
-                db.execute('DELETE FROM sent WHERE timestamp<?', (cutoff,))
-                state = self._prune_sent_records(state)
                 self._history = {key: set(urls) for key, urls in state['sources'].items()}
                 self._sent = set(state['sent'])
                 return self.validate(state)
@@ -93,15 +79,12 @@ class StateStore:
 
     def save(self, state):
         self.validate(state)
-        state = self._prune_sent_records(state)
-        cutoff = time.time() - SENT_RETENTION_SECONDS
         snapshot = {k: v for k, v in state.items() if k not in ('sources', 'sent')}
         snapshot['_source_keys'] = list(state['sources'])
         encoded = json.dumps(snapshot, ensure_ascii=False, allow_nan=False)
         db = self.connect()
         try:
             with db:
-                db.execute('DELETE FROM sent WHERE timestamp<?', (cutoff,))
                 db.executemany('INSERT OR IGNORE INTO history VALUES (?,?)',
                     ((source, url) for source, urls in state['sources'].items() for url in set(urls) - self._history.get(source, set())))
                 for source in set(self._history) - set(state['sources']):
