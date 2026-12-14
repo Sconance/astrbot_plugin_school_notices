@@ -281,11 +281,12 @@ class CrawlerMixin:
         for index, article in enumerate(articles):
             listed_date = normalize_publication_date(article.get('date'))
             normalized_articles.append({**article, 'date': listed_date})
-            if listed_date and not is_recent_publication(listed_date):
-                continue
-            needs_detail = (not listed_date
-                            or 'T' not in listed_date
-                            and (not home_links or article['url'] in home_links))
+            is_home_article = not home_links or article['url'] in home_links
+            needs_detail = (
+                not listed_date
+                or not is_recent_publication(listed_date) and is_home_article
+                or 'T' not in listed_date and is_home_article
+            )
             if needs_detail and len(detail_indices) < 24:
                 detail_indices.add(index)
 

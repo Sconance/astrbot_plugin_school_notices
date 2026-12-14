@@ -236,6 +236,26 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn((self.article['url'],normalize_publication_date(published)),
                       b.store.existing_article_versions(key,[(self.article['url'],published)]))
 
+    async def test_stale_or_future_list_dates_use_detail_timestamp(self):
+        b=self.bot;key=b.source_key(self.rule);b.state['sources'][key]=[]
+        now=datetime.now(PUBLICATION_TIMEZONE)
+        published=(now-timedelta(minutes=1)).replace(microsecond=0)
+        b.state['publication_starts'][key]=(published-timedelta(seconds=1)).timestamp()
+        articles=[
+            {**self.article,'url':'https://school.test/info/1/stale.htm',
+             'date':(now-timedelta(days=31)).isoformat(timespec='seconds')},
+            {**self.article,'url':'https://school.test/info/1/future.htm',
+             'date':(now+timedelta(days=1)).isoformat(timespec='seconds')},
+        ]
+        b.fetch=AsyncMock(return_value=articles)
+        detail_date=published.isoformat(timespec='seconds')
+        b.fetch_page=AsyncMock(return_value=f'<meta name="pubdate" content="{detail_date}">')
+        await b.check()
+        self.assertEqual(b.fetch_page.await_count,2)
+        self.assertEqual(b.context.send_message.await_count,2)
+        versions={(url,detail_date) for url in (article['url'] for article in articles)}
+        self.assertEqual(b.store.existing_article_versions(key,list(versions)),versions)
+
     async def test_conflicting_detail_publication_dates_are_not_sent(self):
         b=self.bot;key=b.source_key(self.rule);b.state['sources'][key]=[]
         now=datetime.now(PUBLICATION_TIMEZONE)
