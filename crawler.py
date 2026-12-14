@@ -54,7 +54,9 @@ class CrawlerMixin:
         cache = self.listing_cache()
         headers = self.conditional_headers(url) if conditional else {}
         try:
-            raw = await self.fetch_page(url, headers=headers or None)
+            # 没有校验值时保持旧签名调用，外部/测试替换 fetch_page 仍然可用。
+            raw = await (self.fetch_page(url, headers=headers) if headers
+                         else self.fetch_page(url))
         except NotModified:
             entry = cache.setdefault(url, {})
             entry['skips'] = int(entry.get('skips') or 0) + 1
