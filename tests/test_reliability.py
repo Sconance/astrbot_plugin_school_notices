@@ -8,7 +8,7 @@ import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, call
 from tests.support import load_plugin
 
 m=load_plugin()
@@ -255,6 +255,24 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(b.context.send_message.await_count,2)
         versions={(url,detail_date) for url in (article['url'] for article in articles)}
         self.assertEqual(b.store.existing_article_versions(key,list(versions)),versions)
+
+    async def test_stale_home_page_dates_are_completed_without_deep_archive_fetch(self):
+        b=self.bot;key=b.source_key(self.rule)
+        old_date=(datetime.now(PUBLICATION_TIMEZONE)-timedelta(days=31)).isoformat(timespec='seconds')
+        detail_date=(datetime.now(PUBLICATION_TIMEZONE)-timedelta(minutes=1)).isoformat(timespec='seconds')
+        home_url='https://school.test/info/1/home.htm'
+        archive_url='https://school.test/info/1/archive.htm'
+        b.home_links={key:{home_url}}
+        b.page_soup=lambda _:None
+        b.fetch_page=AsyncMock(return_value=f'<meta name="pubdate" content="{detail_date}">')
+        articles=[
+            {**self.article,'url':home_url,'date':old_date},
+            {**self.article,'url':archive_url,'date':old_date},
+        ]
+        completed=await b.complete_publication_dates(articles,self.rule)
+        self.assertEqual(b.fetch_page.await_args_list,[call(home_url)])
+        self.assertEqual(completed[0]['date'],detail_date)
+        self.assertEqual(completed[1]['date'],old_date)
 
     async def test_conflicting_detail_publication_dates_are_not_sent(self):
         b=self.bot;key=b.source_key(self.rule);b.state['sources'][key]=[]
