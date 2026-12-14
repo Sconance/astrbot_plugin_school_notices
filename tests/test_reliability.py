@@ -19,9 +19,10 @@ from school_under_test.publication import (
 )
 
 
-def page(ids, following=None):
+def page(ids, following=None, published_at=None):
+    published_at = published_at or datetime.now(PUBLICATION_TIMEZONE).isoformat(timespec="seconds")
     return '<ul class="notices">'+''.join(
-        f'<li><a href="/info/1/{i}.htm">关于考试报名安排{i}的通知</a><time>{datetime.now(PUBLICATION_TIMEZONE).isoformat(timespec="seconds")}</time></li>' for i in ids
+        f'<li><a href="/info/1/{i}.htm">关于考试报名安排{i}的通知</a><time>{published_at}</time></li>' for i in ids
         )+'</ul>'+ (f'<a rel="next" href="{following}">下一页</a>' if following else '')
 
 
@@ -50,12 +51,16 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_upgrade_baseline_skips_archives_but_delivers_later_home_updates(self):
         b=self.bot;key=b.source_key(self.rule);b.state['sources'][key]=['https://school.test/info/1/1.htm']
+        published_at=datetime.now(PUBLICATION_TIMEZONE).replace(microsecond=0)
+        b.state['publication_starts'][key]=(published_at-timedelta(minutes=1)).timestamp()
         b.state['baseline_sources']={key:{'home_recorded':False,'started_at':time.time()}}
-        pages={'list.htm':page([1,2],'p2.htm'),'p2.htm':page([3,4],'p3.htm'),'p3.htm':page([5,6])}
+        published=published_at.isoformat(timespec='seconds')
+        pages={'list.htm':page([1,2],'p2.htm',published),'p2.htm':page([3,4],'p3.htm',published),
+               'p3.htm':page([5,6],published_at=published)}
         b.fetch_page=AsyncMock(side_effect=lambda url:pages[url.rsplit('/',1)[-1]])
         await b.check();self.assertFalse(b.context.send_message.called)
         self.assertIn(key,b.state['baseline_sources']);b.state=StateStore(b.path).load()
-        pages['list.htm']=page([7,1],'p2.htm')
+        pages['list.htm']=page([7,1],'p2.htm',published)
         await b.check()
         self.assertEqual(b.context.send_message.await_count,1)
         self.assertFalse(b.state['baseline_sources'])
@@ -371,7 +376,8 @@ class StorageTests(unittest.TestCase):
     def test_publication_date_normalization_and_window(self):
         today=date.today()
         self.assertEqual(normalize_publication_date(today.strftime('%Y/%m/%d')),today.isoformat())
-        self.assertEqual(normalize_publication_date(today.strftime('%Y年%m月%d日')),today.isoformat())
+        chinese_date=f'{today.year}年{today.month:02d}月{today.day:02d}日'
+        self.assertEqual(normalize_publication_date(chinese_date),today.isoformat())
         self.assertEqual(normalize_publication_date('2026年1月2日 11时04分'),'2026-01-02T11:04+08:00')
         self.assertEqual(normalize_publication_date('2026-01-02T03:04:05Z'),'2026-01-02T11:04:05+08:00')
         self.assertFalse(normalize_publication_date('not a date'))
