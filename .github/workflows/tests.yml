@@ -15,5 +15,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check crawler.py delivery.py fetcher.py main.py parser publication.py rules.py scheduler.py storage.py targets.py urls.py
       - run: python -m unittest discover -s tests -v
