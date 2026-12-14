@@ -18,7 +18,7 @@ class TemplateTests(unittest.IsolatedAsyncioTestCase):
         raw = '<script type="application/ld+json">' + json.dumps({'@type':'ItemList','itemListElement':[{'@type':'NewsArticle','headline':'关于选课报名的通知','url':'/news/12345.html','datePublished':'2026-12-08T08:00:00+08:00'}]}) + '</script>'
         articles, info = m.parse_page(raw, BASE)
         self.assertEqual(info['mode'], '内嵌数据')
-        self.assertEqual(articles[0]['date'], '2026-12-08')
+        self.assertEqual(articles[0]['date'], '2026-12-08T08:00:00+08:00')
 
     def test_metadata_over_summary_dates(self):
         raw = '<ul><li><a href="/2026/1208/c1a2/page.htm">关于考试活动安排的通知</a><a href="/2026/1208/c1a2/page.htm">考试时间2026-12-31</a><span class="news_meta">2026-12-08</span></li><li><a href="/2026/1208/c1a3/page.htm">关于选课活动安排的通知</a></li></ul>'

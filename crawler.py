@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 import aiohttp
 from .parser import (parse_page, next_page, structured_articles, ajax_list_spec,
                      json_list_url, article_metadata, _soup)
+from .publication import is_recent_publication, normalize_publication_date
 from .rules import rule_selector
 
 class CrawlerMixin:
@@ -260,4 +261,76 @@ class CrawlerMixin:
             await asyncio.gather(*tasks, return_exceptions=True)
         if completed or unchanged:
             self.parsing_status.setdefault(rule.get('id', rule['name']), {})['metadata'] = f'原文补全{completed}条，保留列表信息{unchanged}条'
+        return result
+
+    async def complete_publication_dates(self, articles, rule):
+        """Resolve missing or day-only dates before the scheduler decides eligibility."""
+        if not callable(getattr(self, 'fetch_page', None)):
+            return articles
+        if not hasattr(self, 'publication_metadata_cache'):
+            self.publication_metadata_cache = {}
+        cache = self.publication_metadata_cache
+        if len(cache) > 1000:
+            cache.clear()
+        if not hasattr(self, '_publication_metadata_gate'):
+            self._publication_metadata_gate = asyncio.Semaphore(3)
+
+        home_links = set(getattr(self, 'home_links', {}).get(self.source_key(rule), set()))
+        normalized_articles = []
+        detail_indices = set()
+        for index, article in enumerate(articles):
+            listed_date = normalize_publication_date(article.get('date'))
+            normalized_articles.append({**article, 'date': listed_date})
+            if listed_date and not is_recent_publication(listed_date):
+                continue
+            needs_detail = (not listed_date
+                            or 'T' not in listed_date
+                            and (not home_links or article['url'] in home_links))
+            if needs_detail and len(detail_indices) < 24:
+                detail_indices.add(index)
+
+        async def read(article):
+            listed_date = normalize_publication_date(article.get('date'))
+            cache_key = (article['url'], listed_date)
+            cached = cache.get(cache_key)
+            if not cached or time.time() - cached[0] >= 300:
+                fields = {}
+                async with self._publication_metadata_gate:
+                    try:
+                        raw = await asyncio.wait_for(self.fetch_page(article['url']), timeout=8)
+                        fields = await asyncio.wait_for(
+                            self.offload(article_metadata, raw, article, self.page_soup(article['url'])),
+                            timeout=8)
+                    except (asyncio.TimeoutError, aiohttp.ClientError, OSError, ValueError, RuntimeError):
+                        fields = {}
+                cached = (time.time(), fields)
+                cache[cache_key] = cached
+            fields = cached[1]
+            if fields.get('publication_date_conflict'):
+                return {**article, 'publication_date_conflict': True}
+            return {**article, **fields} if fields.get('date') else {**article, 'date': listed_date}
+
+        result = list(normalized_articles)
+        entries = iter((index, normalized_articles[index]) for index in sorted(detail_indices))
+
+        async def worker():
+            for index, article in entries:
+                result[index] = await read(article)
+
+        tasks = [asyncio.create_task(worker()) for _ in range(3)]
+        try:
+            await asyncio.gather(*tasks)
+        finally:
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+        unresolved = sum(
+            not normalize_publication_date(article.get('date')) or bool(article.get('publication_date_conflict'))
+            for article in result)
+        rule_id = rule.get('id', rule['name'])
+        if unresolved:
+            self.parsing_status.setdefault(rule_id, {})['publication_date'] = (
+                f'{unresolved}条文章未能确认明确的发布日期，已跳过')
         return result
