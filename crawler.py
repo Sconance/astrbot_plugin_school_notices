@@ -4,6 +4,7 @@ import copy
 import functools
 import re
 import time
+from datetime import date as date_type
 from urllib.parse import urljoin
 import aiohttp
 from .parser import (parse_page, next_page, structured_articles, ajax_list_spec,
@@ -16,6 +17,24 @@ from .rules import rule_selector
 DEFAULT_MAX_PAGES = 2
 # 列表页校验值最多保留的网址数。
 VALIDATOR_LIMIT = 300
+# 详情页补查：每轮只把有限条“只有日期”的文章升级成精确时间，缺日期的另计。
+DETAIL_OPTIONAL_LIMIT = 8
+DETAIL_TOTAL_LIMIT = 24
+# 详情页缓存：当天文章半小时后复核，两天前的发布时间不会再变，失败两分钟后重试。
+DETAIL_TTL_FRESH = 1800
+DETAIL_TTL_STABLE = 6 * 3600
+DETAIL_TTL_RETRY = 120
+
+
+def detail_cache_ttl(listed_date, fields):
+    """文章越旧，详情页里的发布时间越不可能变，缓存就可以放久一点。"""
+    if not fields:
+        return DETAIL_TTL_RETRY
+    try:
+        published = date_type.fromisoformat(str(listed_date)[:10])
+    except (TypeError, ValueError):
+        return DETAIL_TTL_FRESH
+    return DETAIL_TTL_STABLE if (date_type.today() - published).days > 2 else DETAIL_TTL_FRESH
 
 
 class CrawlerMixin:
@@ -345,6 +364,7 @@ class CrawlerMixin:
         home_links = set(getattr(self, 'home_links', {}).get(self.source_key(rule), set()))
         normalized_articles = []
         detail_indices = set()
+        optional = 0
         for index, article in enumerate(articles):
             listed_date = normalize_publication_date(article.get('date'))
             normalized_articles.append({**article, 'date': listed_date})
@@ -354,14 +374,19 @@ class CrawlerMixin:
                 or not is_recent_publication(listed_date) and is_home_article
                 or 'T' not in listed_date and is_home_article
             )
-            if needs_detail and len(detail_indices) < 24:
+            if not needs_detail or len(detail_indices) >= DETAIL_TOTAL_LIMIT:
+                continue
+            # 完全没有日期的文章决定“能不能推送”，不受名额限制；只有日期的按名额升级。
+            if not listed_date or optional < DETAIL_OPTIONAL_LIMIT:
                 detail_indices.add(index)
+                if listed_date:
+                    optional += 1
 
         async def read(article):
             listed_date = normalize_publication_date(article.get('date'))
             cache_key = (article['url'], listed_date)
             cached = cache.get(cache_key)
-            if not cached or time.time() - cached[0] >= 300:
+            if not cached or time.time() - cached[0] >= detail_cache_ttl(listed_date, cached[1]):
                 fields = {}
                 async with self._publication_metadata_gate:
                     try:

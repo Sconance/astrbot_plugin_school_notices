@@ -62,7 +62,7 @@ def migrate_settings_layout(config):
     config['_settings_version'] = 1
 
 
-@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.6.8")
+@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.6.9")
 class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, Star):
     def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
