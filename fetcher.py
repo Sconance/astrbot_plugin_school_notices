@@ -171,8 +171,8 @@ class PublicFetcher:
 
     @staticmethod
     def pace():
-        """同域两次请求的间隔：0.35–0.85 秒之间随机，不留固定节奏。"""
-        return random.uniform(0.35, 0.85)
+        """同域两次请求的间隔：0.5 秒起步，再随机加 0–0.4 秒，下限不变、节奏不固定。"""
+        return 0.5 + random.uniform(0, 0.4)
 
     async def _session(self):
         if self.closed:
