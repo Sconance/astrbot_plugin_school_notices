@@ -169,8 +169,18 @@
   "max_pages": {
     "type": "int",
     "description": "一次最多补查多少页",
-    "default": 10,
-    "hint": "默认10页；达到上限后保存进度，下轮继续补查。",
+    "default": 2,
+    "hint": "默认2页；每轮只往前补一点，达到上限后保存进度，下轮接着补。调大只会让首次建档更快，也更频繁地访问网站。",
+    "condition": {
+      "show_advanced": true
+    },
+    "show_key": false
+  },
+  "full_recheck_minutes": {
+    "type": "int",
+    "description": "完整下载间隔（分钟）",
+    "default": 30,
+    "hint": "默认30分钟；未变化时用缓存校验跳过下载，但至少隔这么久真正读一次页面，避免校验值失真漏掉通知。",
     "condition": {
       "show_advanced": true
     },

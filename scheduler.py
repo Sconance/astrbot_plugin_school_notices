@@ -6,7 +6,7 @@ import aiohttp
 from astrbot.api import logger
 from .rules import configured_interval
 from .urls import canonical_url
-from .fetcher import FetchError
+from .fetcher import FetchError, ListingUnchanged
 from .publication import is_after_start, is_recent_publication, normalize_publication_date
 
 
@@ -98,6 +98,8 @@ class SchedulerMixin:
                     worker = copy.copy(self)
                     worker._http = self.http()
                     worker.state = {'sources': {}, 'pending': {}, 'sent': {}, 'cursors': {}}
+                    # 条件请求的校验值要与主状态共用同一个 dict，否则 worker 写完就丢。
+                    worker.state['validators'] = self.state.setdefault('validators', {})
                     if saved_cursor is not None:
                         worker.state['cursors'][key] = saved_cursor
                     worker.parsing_status = {}
@@ -156,21 +158,29 @@ class SchedulerMixin:
                                 if re.search(r'(?:\.{3}|…)\s*$', article['title']):
                                     self.metadata_pending.add((rule.get('id', rule['name']), article['url']))
                         prepared.append((rule, parsed))
-                    return key, group, previous, seen, articles, prepared, versions, known_versions, None, time.monotonic() - started, worker.state['cursors'].get(key)
+                    return key, group, previous, seen, articles, prepared, versions, known_versions, None, time.monotonic() - started, worker.state['cursors'].get(key), False
+                except ListingUnchanged:
+                    # 服务端确认列表页没变：不解析、不补全、不推送，也不改动已有记录。
+                    return key, group, previous, seen, [], [], [], set(), None, time.monotonic() - started, None, True
                 except Exception as exc:
-                    return key, group, previous, seen, [], [], [], set(), exc, time.monotonic() - started, None
+                    return key, group, previous, seen, [], [], [], set(), exc, time.monotonic() - started, None, False
 
         retry_task = asyncio.create_task(self.retry_deferred())
         tasks = [asyncio.create_task(discover(key, group)) for key, group in groups.items()]
         try:
             for future in asyncio.as_completed(tasks):
-                key, group, previous, seen, articles, prepared, versions, known_versions, error, duration, continuation = await future
+                key, group, previous, seen, articles, prepared, versions, known_versions, error, duration, continuation, unchanged = await future
                 async with self.lock:
                     metric = self.metrics.setdefault(key, {})
                     metric.update(checked_at=time.time(), duration=round(duration, 3))
                     if error is not None:
                         metric.update(failures=metric.get('failures', 0) + 1, category=error_category(error), error=str(error)[:500])
                         self.status[key] = f"失败[{metric['category']}]：{type(error).__name__}: {error}"
+                        self.save()
+                    elif unchanged:
+                        metric.update(failures=0, category='ok', error='',
+                                      skips=metric.get('skips', 0) + 1)
+                        self.status[key] = '未变化：列表页与上次相同，本轮未下载'
                         self.save()
                     else:
                         if continuation is None:
@@ -213,7 +223,7 @@ class SchedulerMixin:
                         notes = [getattr(self, 'parsing_status', {}).get(r.get('id', r['name']), {}) for r in group]
                         warning = next((n.get('pagination') for n in notes if n.get('pagination')), '')
                         date_warning = next((n.get('publication_date') for n in notes if n.get('publication_date')), '')
-                        metric.update(last_success=time.time(), failures=0,
+                        metric.update(last_success=time.time(), failures=0, skips=0,
                                       category='pagination' if warning else 'publication-date' if date_warning else 'ok',
                                       count=len(articles), new=len(added), error='', pagination=warning,
                                       publication_date=date_warning)
@@ -225,6 +235,8 @@ class SchedulerMixin:
                         if date_warning:
                             self.status[key] += '；' + date_warning
                         self.save()
+                if unchanged:
+                    continue
                 if error is not None:
                     logger.warning(f"[学校通知] {group[0]['name']} {self.status[key]}")
                     continue

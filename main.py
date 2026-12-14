@@ -19,7 +19,7 @@ from .rules import rule_selector, matches, official_origins
 from .targets import TargetsMixin
 from .delivery import DeliveryMixin
 from .scheduler import SchedulerMixin
-from .crawler import CrawlerMixin
+from .crawler import CrawlerMixin, DEFAULT_MAX_PAGES
 
 from .rules import configured_interval, INTERVAL_PRESETS
 
@@ -49,7 +49,8 @@ def migrate_settings_layout(config):
     except (TypeError, ValueError):
         seconds = 180
     config['interval_preset'] = next((name for name, value in INTERVAL_PRESETS.items() if value == seconds), '自定义')
-    config['show_advanced'] = config.get('max_pages', 10) != 10 or config.get('pending_expiry_hours', 168) != 168
+    config['show_advanced'] = (config.get('max_pages', DEFAULT_MAX_PAGES) != DEFAULT_MAX_PAGES
+                               or config.get('pending_expiry_hours', 168) != 168)
     for rule in config.get('subscriptions', []):
         advanced = rule.get('advanced', {})
         custom = (bool(rule.get('exclude'))
@@ -61,7 +62,7 @@ def migrate_settings_layout(config):
     config['_settings_version'] = 1
 
 
-@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.6.6")
+@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.6.7")
 class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, Star):
     def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
@@ -206,8 +207,18 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
     def page_soup(self, url):
         return getattr(self, 'page_soups', {}).get(url)
 
-    async def fetch_page(self, url):
-        raw, final_url = await self.http().request(url)
+    async def fetch_page(self, url, headers=None):
+        meta = {}
+        raw, final_url = await self.http().request(url, extra_headers=headers, meta=meta)
+        response_headers = meta.get('headers')
+        if response_headers is not None:
+            # 缓存校验值（ETag/Last-Modified），下一轮用它做条件请求。
+            store = getattr(self, 'response_headers', None)
+            if store is None:
+                store = self.response_headers = {}
+            if len(store) >= 1000:
+                store.clear()
+            store[url] = response_headers
         # 公开 JSON 名单不是网页，不做 HTML 解析；网页则解析一次供后续复用。
         head = bytes(raw[:512]) if isinstance(raw, (bytes, bytearray)) else str(raw)[:512]
         is_json = head.lstrip()[:1] in (b'{', b'[', '{', '[')
@@ -237,6 +248,7 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
         preview.home_links = {}
         preview.metadata_pending = set()
         preview.page_soups = {}
+        preview.response_headers = {}
         articles = await preview.fetch(rule)
         return articles, preview.parsing_status.get(rule.get('id', rule['name']), {})
 

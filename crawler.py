@@ -8,14 +8,67 @@ from urllib.parse import urljoin
 import aiohttp
 from .parser import (parse_page, next_page, structured_articles, ajax_list_spec,
                      json_list_url, article_metadata, _soup)
+from .fetcher import ListingUnchanged, NotModified
 from .publication import is_recent_publication, normalize_publication_date
 from .rules import rule_selector
+
+# 每轮最多补查的页数；翻页靠游标跨轮推进，不必一轮扫完整个栏目。
+DEFAULT_MAX_PAGES = 2
+# 列表页校验值最多保留的网址数。
+VALIDATOR_LIMIT = 300
+
 
 class CrawlerMixin:
     async def offload(self, func, *args):
         """HTML/JSON 解析是纯 CPU 活，放到线程里跑，别长时间占住事件循环。"""
         loop = asyncio.get_running_loop()
         return await loop.run_in_executor(None, functools.partial(func, *args))
+
+    def listing_cache(self):
+        """列表页的 ETag/Last-Modified 存在状态文件里，重启后仍然有效。"""
+        cache = self.state.setdefault('validators', {})
+        if len(cache) > VALIDATOR_LIMIT:
+            oldest = sorted(cache.items(), key=lambda item: (item[1] or {}).get('fetched_at') or 0)
+            for url, _ in oldest[:len(cache) - VALIDATOR_LIMIT]:
+                cache.pop(url, None)
+        return cache
+
+    def conditional_headers(self, url):
+        """离上次完整下载太久就不再带校验值，保证至少每 N 分钟真正读一次页面。"""
+        entry = self.listing_cache().get(url) or {}
+        try:
+            window = max(1, int(self.config.get('full_recheck_minutes', 30) or 30)) * 60
+        except (TypeError, ValueError):
+            window = 1800
+        if not entry or time.time() - float(entry.get('fetched_at') or 0) >= window:
+            return {}
+        headers = {}
+        if entry.get('etag'):
+            headers['If-None-Match'] = entry['etag']
+        if entry.get('last_modified'):
+            headers['If-Modified-Since'] = entry['last_modified']
+        return headers
+
+    async def fetch_listing(self, url, conditional=True):
+        """抓列表页；页面没变时抛 ListingUnchanged，本轮直接跳过。"""
+        cache = self.listing_cache()
+        headers = self.conditional_headers(url) if conditional else {}
+        try:
+            raw = await self.fetch_page(url, headers=headers or None)
+        except NotModified:
+            entry = cache.setdefault(url, {})
+            entry['skips'] = int(entry.get('skips') or 0) + 1
+            raise ListingUnchanged(url)
+        response = getattr(self, 'response_headers', {}).get(url) or {}
+        etag = response.get('ETag') or ''
+        modified = response.get('Last-Modified') or ''
+        if etag or modified:
+            cache[url] = {'etag': etag, 'last_modified': modified,
+                          'fetched_at': time.time(), 'skips': 0}
+        else:
+            # 服务端不给校验值就不留旧记录，免得一直发条件请求拿不到 304。
+            cache.pop(url, None)
+        return raw
 
     async def soup_for(self, raw, url):
         """优先复用抓取时已解析好的 soup，避免同一页面重复解析。"""
@@ -115,10 +168,16 @@ class CrawlerMixin:
         if resume and canonical_url(resume) == canonical_url(home):
             resume = None
         articles, visited, signatures = {}, set(), set()
-        limit = max(1, min(50, int(self.config.get('max_pages', 10))))
+        try:
+            configured = int(self.config.get('max_pages', DEFAULT_MAX_PAGES))
+        except (TypeError, ValueError):
+            configured = DEFAULT_MAX_PAGES
+        limit = max(1, min(50, configured))
         # Always refresh page one, then continue the persisted deep sweep. Old or
         # pinned articles are never evidence that later pages contain no updates.
         budget = max(2, limit) if seen else 1
+        # 条件请求只在没有待补查游标时使用：正在跨轮补查的栏目必须看到真实页面。
+        conditional = bool(seen) and saved is None
         url = home
         following = None
         pagination_problem = None
@@ -131,7 +190,13 @@ class CrawlerMixin:
                     pagination_problem = ('分页异常：分页链接形成循环，下轮复核', url)
                     break
                 visited.add(identity)
-                raw = await self.fetch_page(url)
+                try:
+                    raw = await self.fetch_listing(url, conditional=conditional)
+                except ListingUnchanged:
+                    if index == 0:
+                        # 首页没变才算整栏没变；深层页没变只说明后面没有新内容。
+                        raise
+                    break
                 actual = getattr(self, 'response_urls', {}).get(url, url)
                 soup = await self.soup_for(raw, url)
                 if selector in ('', 'a[href]') and json_list_url(raw, actual, soup):

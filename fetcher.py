@@ -28,6 +28,14 @@ class ResponseTooLarge(FetchError):
     category = 'response'
 
 
+class NotModified(Exception):
+    """服务端确认页面与缓存版本一致（HTTP 304），不需要重新下载。"""
+
+
+class ListingUnchanged(Exception):
+    """列表页未变化，本轮可以跳过解析与原文补全。"""
+
+
 def public_ip(value):
     try:
         if '%' in str(value):
@@ -176,7 +184,8 @@ class PublicFetcher:
                          'Accept-Encoding': 'gzip, deflate'})
         return self.session
 
-    async def request_once(self, url, *, method='GET', data=None, referer=None):
+    async def request_once(self, url, *, method='GET', data=None, referer=None,
+                           extra_headers=None, meta=None):
         validate_url(url)
         session = await self._session()
         current = url
@@ -193,7 +202,9 @@ class PublicFetcher:
                 await asyncio.sleep(max(0, 0.5 - (time.monotonic() - self.last_request.get(host, 0))))
                 self.last_request[host] = time.monotonic()
                 async with self.gate:
-                    headers = {'Referer': referer} if referer else {}
+                    headers = dict(extra_headers or {})
+                    if referer:
+                        headers['Referer'] = referer
                     async with session.request(method, current, data=data, headers=headers,
                                                allow_redirects=False, proxy=None) as response:
                         if response.status in (301, 302, 303, 307, 308):
@@ -209,17 +220,28 @@ class PublicFetcher:
                             continue
                         if response.status in (401, 403, 412):
                             raise AccessRestricted(f'网站限制公开访问（HTTP {response.status}）')
+                        if response.status == 304:
+                            # 校验值命中：页面没变，调用方按“未变化”处理。
+                            if meta is not None:
+                                meta['status'] = 304
+                            raise NotModified(current)
                         response.raise_for_status()
                         if response.status != 200:
                             raise FetchError(f'网站未返回文章内容（HTTP {response.status}）')
+                        if meta is not None:
+                            meta['status'] = 200
+                            meta['headers'] = response.headers
                         return await bounded_body(response), str(response.url)
         raise FetchError('网站跳转超过5次')
 
     async def request(self, url, **kwargs):
         validate_url(url)
+        meta = kwargs.pop('meta', None)
         for attempt in range(3):
             try:
-                return await self.request_once(url, **kwargs)
+                if meta is not None:
+                    meta.clear()
+                return await self.request_once(url, meta=meta, **kwargs)
             except (asyncio.TimeoutError, aiohttp.ClientConnectionError,
                     aiohttp.ClientPayloadError, aiohttp.ClientResponseError) as exc:
                 if isinstance(exc, aiohttp.ClientResponseError) and exc.status not in (408, 429, 500, 502, 503, 504):

@@ -91,10 +91,21 @@ class StateStore:
                 raise ValueError('待解析任务接收目标格式错误')
             StateStore._validate_task_metadata(item, '待解析任务')
         for field in ('cursors', 'latest', 'metrics', 'baseline_sources', 'groups', 'active_groups',
-                      'article_versions', 'publication_starts'):
+                      'article_versions', 'publication_starts', 'validators'):
             value = state.get(field)
             if value is not None and not isinstance(value, dict):
                 raise ValueError(f'状态字段{field}格式错误')
+        validators = state.get('validators') or {}
+        for url in list(validators):
+            entry = validators[url]
+            if (not isinstance(url, str) or not url or not isinstance(entry, dict)
+                    or not isinstance(entry.get('etag', ''), str)
+                    or not isinstance(entry.get('last_modified', ''), str)
+                    or isinstance(entry.get('fetched_at'), bool)
+                    or not isinstance(entry.get('fetched_at'), (int, float))
+                    or not math.isfinite(entry['fetched_at'])):
+                # 校验值只决定要不要重新下载，坏条目直接丢掉，不能挡住启动。
+                validators.pop(url, None)
         for source, versions in state.get('article_versions', {}).items():
             if not isinstance(source, str) or not source or not isinstance(versions, list):
                 raise ValueError('文章版本状态格式错误')
