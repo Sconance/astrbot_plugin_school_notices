@@ -62,7 +62,7 @@ def migrate_settings_layout(config):
     config['_settings_version'] = 1
 
 
-@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.6.7")
+@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.6.8")
 class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, Star):
     def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
@@ -373,7 +373,7 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
 
     def latest_digest(self):
         """检查指令的回报：保持紧凑的单行列表，每个栏目给最新一条。"""
-        lines = [f"学校通知：{'开启' if self.config.get('enabled', True) else '关闭'}，间隔{configured_interval(self.config)}秒"]
+        lines = [f"学校通知：{'开启' if self.config.get('enabled', True) else '关闭'}，间隔约{configured_interval(self.config)}秒"]
         for rule in self.rules():
             key = self.source_key(rule)
             item = self.state.get('latest', {}).get(key)
@@ -394,7 +394,7 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
         return '\n'.join(lines)
 
     def describe(self):
-        lines = [f"学校通知：{'开启' if self.config.get('enabled', True) else '关闭'}，间隔{configured_interval(self.config)}秒"]
+        lines = [f"学校通知：{'开启' if self.config.get('enabled', True) else '关闭'}，间隔约{configured_interval(self.config)}秒"]
         for rule in self.rules():
             try:
                 total = len(self.targets(rule))

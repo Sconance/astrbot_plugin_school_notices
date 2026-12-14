@@ -1,3 +1,4 @@
+import random
 import re
 
 def rule_selector(rule):
@@ -57,5 +58,14 @@ def configured_interval(config):
         return max(60, int(config.get('interval_seconds', 180)))
     except (TypeError, ValueError):
         return 180
+
+
+def jittered_interval(seconds):
+    """每轮间隔上下浮动 12%，不让抓取节奏精确到秒、可被直接识别。"""
+    try:
+        base = max(60, int(seconds))
+    except (TypeError, ValueError):
+        base = 180
+    return base * random.uniform(0.88, 1.12)
 
 

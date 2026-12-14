@@ -4,7 +4,7 @@ import copy
 import time
 import aiohttp
 from astrbot.api import logger
-from .rules import configured_interval
+from .rules import configured_interval, jittered_interval
 from .urls import canonical_url
 from .fetcher import FetchError, ListingUnchanged
 from .publication import is_after_start, is_recent_publication, normalize_publication_date
@@ -271,4 +271,4 @@ class SchedulerMixin:
                 raise
             except Exception:
                 logger.exception('[学校通知] 检查任务异常，下轮继续')
-            await asyncio.sleep(configured_interval(self.config))
+            await asyncio.sleep(jittered_interval(configured_interval(self.config)))

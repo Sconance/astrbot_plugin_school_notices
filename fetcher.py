@@ -2,6 +2,7 @@
 import asyncio
 import ipaddress
 import json
+import random
 import re
 import socket
 import time
@@ -168,6 +169,11 @@ class PublicFetcher:
         self.last_request = {}
         self.closed = False
 
+    @staticmethod
+    def pace():
+        """同域两次请求的间隔：0.35–0.85 秒之间随机，不留固定节奏。"""
+        return random.uniform(0.35, 0.85)
+
     async def _session(self):
         if self.closed:
             raise RuntimeError('请求服务已关闭')
@@ -199,7 +205,8 @@ class PublicFetcher:
                     raise FetchError('本轮访问的不同主机过多')
                 self.host_gates[host] = asyncio.Lock()
             async with self.host_gates[host]:
-                await asyncio.sleep(max(0, 0.5 - (time.monotonic() - self.last_request.get(host, 0))))
+                gap = self.pace()
+                await asyncio.sleep(max(0, gap - (time.monotonic() - self.last_request.get(host, 0))))
                 self.last_request[host] = time.monotonic()
                 async with self.gate:
                     headers = dict(extra_headers or {})
@@ -248,7 +255,8 @@ class PublicFetcher:
                     raise
                 if attempt == 2:
                     raise
-                await asyncio.sleep(attempt + 1)
+                # 1s、2s 的固定退避太规整，加一点随机，避免重试节奏同步。
+                await asyncio.sleep(attempt + 1 + random.uniform(0, 0.9))
 
     async def close(self):
         self.closed = True
