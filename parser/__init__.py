@@ -3,6 +3,7 @@ import json
 import re
 from urllib.parse import urljoin, urlsplit, parse_qs
 from bs4 import BeautifulSoup
+from ..publication import normalize_publication_date
 
 DATE_PATTERN = re.compile(r"(20\d{2})\s*[-./年]\s*(\d{1,2})\s*[-./月]\s*(\d{1,2})(?:日)?")
 PAGE_TEXT = re.compile(r"^(?:首页|末页|尾页|上页|下页|上一页|下一页|返回|更多|首页|next|previous|last|first|[<>»«›‹]+|\d+)$", re.I)
@@ -64,6 +65,16 @@ def _link_counts(soup):
 
 def _date_near(anchor, cache=None):
     def parse_date(text):
+        precise = normalize_publication_date(text)
+        if precise:
+            return precise
+        timestamp = re.search(
+            r'20\d{2}[-./年]\d{1,2}[-./月]\d{1,2}(?:日)?[ T]+\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?',
+            text, re.I)
+        if timestamp:
+            precise = normalize_publication_date(timestamp[0])
+            if precise:
+                return precise
         match = DATE_PATTERN.search(text)
         if not match:
             # 部分模板把年月、日期拆成两个节点。
@@ -220,6 +231,14 @@ def _excluded_region(anchor, cache=None):
     return False
 
 
+def _valid_port(parts):
+    try:
+        parts.port
+    except ValueError:
+        return False
+    return True
+
+
 def _article(anchor, base, manual=False, allow_attachments=False, cache=None):
     href = str(anchor.get('href', '')).strip()
     if not href or len(href) > 8192 or href.startswith(('#', 'javascript:', 'mailto:', 'tel:')):
@@ -227,7 +246,8 @@ def _article(anchor, base, manual=False, allow_attachments=False, cache=None):
     try:
         link = urljoin(base, href)
         parts, source = urlsplit(link), urlsplit(base)
-        port = parts.port
+        if not _valid_port(parts):
+            return None
     except ValueError:
         return None
     if parts.username is not None or parts.password is not None:
@@ -448,13 +468,7 @@ def structured_articles(data, url):
                         raw_date = '-'.join(str(node['inputtime_' + part]) for part in ('year', 'month', 'day'))
                     if not raw_date and all(node.get('publish' + part) is not None for part in ('Year', 'Month', 'Day')):
                         raw_date = '-'.join(str(node['publish' + part]) for part in ('Year', 'Month', 'Day'))
-                    match = DATE_PATTERN.search(raw_date)
-                    if match:
-                        from datetime import date
-                        try:
-                            article['date'] = date(*map(int, match.groups())).isoformat()
-                        except ValueError:
-                            pass
+                    article['date'] = normalize_publication_date(raw_date)
                     result.setdefault(article['url'], article)
             # Records with a title+URL are leaves; avoid traversing large article bodies.
             if not (isinstance(title, str) and isinstance(link, str)):
@@ -565,7 +579,8 @@ def _page_link(href, base):
     try:
         link = urlsplit(urljoin(base, href))._replace(fragment='')
         source = urlsplit(base)._replace(fragment='')
-        port = link.port
+        if not _valid_port(link):
+            return None
     except ValueError:
         return None
     if link.username is not None or link.password is not None:
@@ -590,11 +605,31 @@ def article_metadata(raw, article, soup=None):
             candidates.append(value)
         if key in ('pubdate', 'publishdate', 'datepublished', 'article:published_time', 'dc.date', 'dcterms.date'):
             dates.append(value)
+    for node in soup.select('[itemprop~="datePublished"]'):
+        dates.append(str(node.get('content') or node.get('datetime') or node.get_text(' ', strip=True)))
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(script.get_text())
+        except (ValueError, TypeError):
+            continue
+        pending = [data]
+        visited = 0
+        while pending and visited < 20000:
+            node = pending.pop()
+            visited += 1
+            if isinstance(node, dict):
+                value = node.get('datePublished')
+                if isinstance(value, str):
+                    dates.append(value)
+                pending.extend(value for value in node.values() if isinstance(value, (dict, list)))
+            elif isinstance(node, list):
+                pending.extend(value for value in node if isinstance(value, (dict, list)))
     for node in soup.select('h1, h2, h3, .article-title, .arti_title, .Article_Title, .articleTitle, .v_news_content_title'):
         candidates.append(node.get_text(' ', strip=True))
     for node in soup.select('.pubdate, .publish-time, .arti_metas .arti_update, .article-meta .date'):
         dates.append(node.get_text(' ', strip=True))
-    normalize = lambda text: re.sub(r'\s+', '', text)
+    def normalize(text):
+        return re.sub(r'\s+', '', text)
     prefix = re.sub(r'(?:\.{3}|…)+\s*$', '', article['title'])
     result = {}
     if prefix != article['title']:
@@ -603,16 +638,17 @@ def article_metadata(raw, article, soup=None):
             if normalize(title).startswith(normalize(prefix)) and len(title) > len(prefix):
                 result['title'] = title
                 break
-    if not article.get('date'):
-        from datetime import date
-        for value in dates:
-            match = DATE_PATTERN.search(value)
-            if match:
-                try:
-                    result['date'] = date(*map(int, match.groups())).isoformat()
-                    break
-                except ValueError:
-                    continue
+    normalized_dates = {normalize_publication_date(value) for value in dates}
+    normalized_dates.discard('')
+    if len(normalized_dates) == 1:
+        result['date'] = next(iter(normalized_dates))
+    elif normalized_dates:
+        day_values = {value[:10] for value in normalized_dates}
+        timestamps = {value for value in normalized_dates if 'T' in value}
+        if len(day_values) == 1 and len(timestamps) == 1:
+            result['date'] = next(iter(timestamps))
+        else:
+            result['publication_date_conflict'] = True
     return result
 
 

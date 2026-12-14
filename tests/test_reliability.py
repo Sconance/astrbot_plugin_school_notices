@@ -5,19 +5,24 @@ import sqlite3
 import tempfile
 import time
 import unittest
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, call
 from tests.support import load_plugin
 
 m=load_plugin()
-from school_under_test.storage import StateStore
+from school_under_test.storage import SCHEMA_VERSION, StateStore
 from school_under_test.urls import canonical_url
+from school_under_test.publication import (
+    PUBLICATION_TIMEZONE, is_after_start, is_recent_publication, normalize_publication_date,
+)
 
 
-def page(ids, following=None):
+def page(ids, following=None, published_at=None):
+    published_at = published_at or datetime.now(PUBLICATION_TIMEZONE).isoformat(timespec="seconds")
     return '<ul class="notices">'+''.join(
-        f'<li><a href="/info/1/{i}.htm">关于考试报名安排{i}的通知</a><time>2026-12-08</time></li>' for i in ids
+        f'<li><a href="/info/1/{i}.htm">关于考试报名安排{i}的通知</a><time>{published_at}</time></li>' for i in ids
         )+'</ul>'+ (f'<a rel="next" href="{following}">下一页</a>' if following else '')
 
 
@@ -31,7 +36,11 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
         b.context=SimpleNamespace(send_message=AsyncMock(return_value=True))
         self.rule={'id':'a','name':'通知','url':'https://school.test/list.htm','targets':['group'],'keywords':['报名']}
         b.config={'subscriptions':[self.rule],'max_pages':2}
-        self.article={'title':'关于报名的通知','url':'https://school.test/info/1/9.htm','date':'2026-12-08'}
+        now=datetime.now(PUBLICATION_TIMEZONE)
+        b.state['publication_starts']={b.source_key(self.rule):now.replace(
+            hour=0,minute=0,second=0,microsecond=0).timestamp()}
+        self.article={'title':'关于报名的通知','url':'https://school.test/info/1/9.htm','date':now.isoformat(timespec='seconds')}
+        b.fetch_page=AsyncMock(return_value=f'<meta name="pubdate" content="{self.article["date"]}">')
 
     async def test_old_article_on_first_page_does_not_hide_new_page(self):
         b=self.bot;pages={'list.htm':page([1,2],'p2.htm'),'p2.htm':page([3,4])}
@@ -42,23 +51,29 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_upgrade_baseline_skips_archives_but_delivers_later_home_updates(self):
         b=self.bot;key=b.source_key(self.rule);b.state['sources'][key]=['https://school.test/info/1/1.htm']
+        published_at=datetime.now(PUBLICATION_TIMEZONE).replace(microsecond=0)
+        b.state['publication_starts'][key]=(published_at-timedelta(minutes=1)).timestamp()
         b.state['baseline_sources']={key:{'home_recorded':False,'started_at':time.time()}}
-        pages={'list.htm':page([1,2],'p2.htm'),'p2.htm':page([3,4],'p3.htm'),'p3.htm':page([5,6])}
+        published=published_at.isoformat(timespec='seconds')
+        pages={'list.htm':page([1,2],'p2.htm',published),'p2.htm':page([3,4],'p3.htm',published),
+               'p3.htm':page([5,6],published_at=published)}
         b.fetch_page=AsyncMock(side_effect=lambda url:pages[url.rsplit('/',1)[-1]])
         await b.check();self.assertFalse(b.context.send_message.called)
         self.assertIn(key,b.state['baseline_sources']);b.state=StateStore(b.path).load()
-        pages['list.htm']=page([7,1],'p2.htm')
+        pages['list.htm']=page([7,1],'p2.htm',published)
         await b.check()
         self.assertEqual(b.context.send_message.await_count,1)
         self.assertFalse(b.state['baseline_sources'])
-        self.assertIn('https://school.test/info/1/6.htm',b.state['sources'][key])
+        persisted=StateStore(b.path).load()
+        self.assertIn('https://school.test/info/1/6.htm',persisted['sources'][key])
 
     async def test_new_subscription_records_deep_archives_without_sending(self):
         b=self.bot;pages={'list.htm':page([1,2],'p2.htm'),'p2.htm':page([3,4])}
         b.fetch_page=AsyncMock(side_effect=lambda url:pages[url.rsplit('/',1)[-1]])
         await b.check();await b.check()
         self.assertFalse(b.context.send_message.called)
-        self.assertEqual(len(b.state['sources'][b.source_key(self.rule)]),4)
+        persisted=StateStore(b.path).load()
+        self.assertEqual(len(persisted['sources'][b.source_key(self.rule)]),4)
 
     async def test_preview_does_not_change_cursors_or_history(self):
         b=self.bot;key=b.source_key(self.rule)
@@ -76,6 +91,52 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
         b.fetch=AsyncMock(return_value=[])
         await b.check()
         self.assertNotIn(key,b.state['latest'])
+
+    async def test_first_scan_baselines_recent_articles_without_sending(self):
+        b=self.bot
+        b.store=StateStore(b.path)
+        b.fetch=AsyncMock(return_value=[self.article])
+        await b.check()
+        self.assertFalse(b.context.send_message.called)
+        self.assertEqual(len(b.store.existing_article_versions(
+            b.source_key(self.rule),[(self.article['url'],self.article['date'])])),1)
+        await b.check()
+        self.assertFalse(b.context.send_message.called)
+
+    async def test_publication_before_subscription_start_is_not_recorded_or_sent(self):
+        b=self.bot;key=b.source_key(self.rule)
+        b.store=StateStore(b.path)
+        started=(date.today()-timedelta(days=2)).isoformat()
+        old_date=(date.today()-timedelta(days=3)).isoformat()
+        b.state['sources'][key]=[]
+        b.state['publication_starts']={key:time.mktime(time.strptime(started,'%Y-%m-%d'))}
+        b.fetch_page=AsyncMock(return_value=f'<meta name="pubdate" content="{old_date}">')
+        b.fetch=AsyncMock(return_value=[{**self.article,'date':old_date}])
+        await b.check()
+        self.assertFalse(b.context.send_message.called)
+        self.assertFalse(b.store.existing_article_versions(key,[(self.article['url'],old_date)]))
+
+    async def test_sqlite_republishing_same_url_with_new_date_is_new_version(self):
+        b=self.bot;key=b.source_key(self.rule)
+        old_date=(date.today()-timedelta(days=5)).isoformat()
+        republished_date=(date.today()-timedelta(days=1)).isoformat()
+        old={**self.article,'url':'https://school.test/info/1/old.htm','date':old_date}
+        republished={**old,'date':republished_date}
+        b.state['sources'][key]=[]
+        b.state['publication_starts']={key:time.mktime((date.today()-timedelta(days=6)).timetuple())}
+        b.state['article_versions']={key:[{'url':old['url'],'published_at':old['date']}]}
+        b.store=StateStore(b.path)
+        b.store.save(b.state)
+        b.state=b.store.load(include_sent=False)
+        b.fetch_page=AsyncMock(return_value='<h1>无发布日期</h1>')
+        b.fetch=AsyncMock(return_value=[republished])
+        await b.check()
+        self.assertEqual(b.context.send_message.await_count,1)
+        self.assertEqual(b.state['sources'][key],[])
+        self.assertIn((old['url'],old['date']),
+                      b.store.existing_article_versions(key,[(old['url'],old['date'])]))
+        self.assertIn((republished['url'],republished['date']),
+                      b.store.existing_article_versions(key,[(republished['url'],republished['date'])]))
 
     async def test_onebot_requires_message_id_and_uses_text_component(self):
         b=self.bot;api=SimpleNamespace(call_action=AsyncMock(return_value={'message_id':123}))
@@ -153,14 +214,77 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
         await b.check()
         self.assertEqual(b.context.send_message.await_count,1);self.assertFalse(b.state['deferred'])
 
-    async def test_date_only_completion_stays_pending_for_title(self):
+    async def test_missing_publication_date_is_skipped(self):
         b=self.bot;self.rule['keywords']=['完整'];self.rule['message_template']='{title} {date}'
         b.state['sources'][b.source_key(self.rule)]=[]
         b.fetch=AsyncMock(return_value=[{**self.article,'title':'关于...','date':''}])
-        b.fetch_page=AsyncMock(return_value='<meta name="pubdate" content="2026-12-08">')
+        b.fetch_page=AsyncMock(return_value='<h1>关于完整报名通知</h1><p>活动时间：2026-12-08</p>')
         await b.check()
-        self.assertFalse(b.context.send_message.called);self.assertEqual(len(b.state['deferred']),1)
-        self.assertTrue(next(iter(b.state['deferred'].values()))['article']['_metadata_pending'])
+        self.assertFalse(b.context.send_message.called)
+        self.assertFalse(b.state['deferred'])
+
+    async def test_day_only_list_uses_explicit_detail_timestamp(self):
+        b=self.bot;key=b.source_key(self.rule);b.state['sources'][key]=[]
+        now=datetime.now(PUBLICATION_TIMEZONE)
+        started=now.replace(hour=0,minute=0,second=0,microsecond=0)
+        b.state['publication_starts'][key]=started.timestamp()
+        published=(now-timedelta(minutes=1)).isoformat(timespec='seconds')
+        b.fetch=AsyncMock(return_value=[{**self.article,'date':now.date().isoformat()}])
+        b.fetch_page=AsyncMock(return_value=f'<meta name="pubdate" content="{published}">')
+        await b.check()
+        self.assertEqual(b.context.send_message.await_count,1)
+        self.assertIn((self.article['url'],normalize_publication_date(published)),
+                      b.store.existing_article_versions(key,[(self.article['url'],published)]))
+
+    async def test_stale_or_future_list_dates_use_detail_timestamp(self):
+        b=self.bot;key=b.source_key(self.rule);b.state['sources'][key]=[]
+        now=datetime.now(PUBLICATION_TIMEZONE)
+        published=(now-timedelta(minutes=1)).replace(microsecond=0)
+        b.state['publication_starts'][key]=(published-timedelta(seconds=1)).timestamp()
+        articles=[
+            {**self.article,'url':'https://school.test/info/1/stale.htm',
+             'date':(now-timedelta(days=31)).isoformat(timespec='seconds')},
+            {**self.article,'url':'https://school.test/info/1/future.htm',
+             'date':(now+timedelta(days=1)).isoformat(timespec='seconds')},
+        ]
+        b.fetch=AsyncMock(return_value=articles)
+        detail_date=published.isoformat(timespec='seconds')
+        b.fetch_page=AsyncMock(return_value=f'<meta name="pubdate" content="{detail_date}">')
+        await b.check()
+        self.assertEqual(b.fetch_page.await_count,2)
+        self.assertEqual(b.context.send_message.await_count,2)
+        versions={(url,detail_date) for url in (article['url'] for article in articles)}
+        self.assertEqual(b.store.existing_article_versions(key,list(versions)),versions)
+
+    async def test_stale_home_page_dates_are_completed_without_deep_archive_fetch(self):
+        b=self.bot;key=b.source_key(self.rule)
+        old_date=(datetime.now(PUBLICATION_TIMEZONE)-timedelta(days=31)).isoformat(timespec='seconds')
+        detail_date=(datetime.now(PUBLICATION_TIMEZONE)-timedelta(minutes=1)).isoformat(timespec='seconds')
+        home_url='https://school.test/info/1/home.htm'
+        archive_url='https://school.test/info/1/archive.htm'
+        b.home_links={key:{home_url}}
+        b.page_soup=lambda _:None
+        b.fetch_page=AsyncMock(return_value=f'<meta name="pubdate" content="{detail_date}">')
+        articles=[
+            {**self.article,'url':home_url,'date':old_date},
+            {**self.article,'url':archive_url,'date':old_date},
+        ]
+        completed=await b.complete_publication_dates(articles,self.rule)
+        self.assertEqual(b.fetch_page.await_args_list,[call(home_url)])
+        self.assertEqual(completed[0]['date'],detail_date)
+        self.assertEqual(completed[1]['date'],old_date)
+
+    async def test_conflicting_detail_publication_dates_are_not_sent(self):
+        b=self.bot;key=b.source_key(self.rule);b.state['sources'][key]=[]
+        now=datetime.now(PUBLICATION_TIMEZONE)
+        b.fetch=AsyncMock(return_value=[{**self.article,'date':now.date().isoformat()}])
+        b.fetch_page=AsyncMock(return_value=(
+            '<meta name="pubdate" content="2026-01-02T10:00:00+08:00">'
+            '<meta property="article:published_time" content="2026-01-03T10:00:00+08:00">'))
+        await b.check()
+        self.assertFalse(b.context.send_message.called)
+        self.assertFalse(b.state.get('article_versions', {}).get(key))
+        self.assertEqual(b.state['metrics'][key]['category'],'publication-date')
 
     async def test_disabling_completion_clears_stale_retry_marker(self):
         b=self.bot;self.rule['advanced']={'complete_metadata':False}
@@ -198,7 +322,9 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
     async def test_parallel_sources_allow_fast_site_to_send(self):
         b=self.bot;second={**copy.deepcopy(self.rule),'id':'b','url':'https://other.test/list.htm'}
         b.config['subscriptions'].append(second)
-        for rule in b.rules():b.state['sources'][b.source_key(rule)]=[]
+        start=datetime.now(PUBLICATION_TIMEZONE).replace(hour=0,minute=0,second=0,microsecond=0).timestamp()
+        for rule in b.rules():
+            key=b.source_key(rule);b.state['sources'][key]=[];b.state['publication_starts'][key]=start
         slow=asyncio.Event();fast_sent=asyncio.Event()
         async def fetch(rule, seen):
             if rule['id']=='a':await slow.wait()
@@ -214,7 +340,9 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
         b=self.bot;second={**copy.deepcopy(self.rule),'id':'b','url':'https://other.test/list.htm'}
         b.config['subscriptions'].append(second)
         key=b.source_key(self.rule)
-        for rule in b.rules():b.state['sources'][b.source_key(rule)]=[]
+        start=datetime.now(PUBLICATION_TIMEZONE).replace(hour=0,minute=0,second=0,microsecond=0).timestamp()
+        for rule in b.rules():
+            source=b.source_key(rule);b.state['sources'][source]=[];b.state['publication_starts'][source]=start
         metadata_started=asyncio.Event();allow_metadata=asyncio.Event();other_sent=asyncio.Event()
         async def fetch_page(url):return page([1,2],'p2.htm') if 'school.test' in url else page([3,4])
         async def metadata(articles,rule):
@@ -283,55 +411,155 @@ class ReliabilityTests(unittest.IsolatedAsyncioTestCase):
 
 
 class StorageTests(unittest.TestCase):
+    def test_publication_date_normalization_and_window(self):
+        today=date.today()
+        self.assertEqual(normalize_publication_date(today.strftime('%Y/%m/%d')),today.isoformat())
+        chinese_date=f'{today.year}年{today.month:02d}月{today.day:02d}日'
+        self.assertEqual(normalize_publication_date(chinese_date),today.isoformat())
+        self.assertEqual(normalize_publication_date('2026年1月2日 11时04分'),'2026-01-02T11:04+08:00')
+        self.assertEqual(normalize_publication_date('2026-01-02T03:04:05Z'),'2026-01-02T11:04:05+08:00')
+        self.assertFalse(normalize_publication_date('not a date'))
+        self.assertTrue(is_recent_publication(today.isoformat(),today))
+        self.assertFalse(is_recent_publication((today-timedelta(days=31)).isoformat(),today))
+        start=time.mktime((today-timedelta(days=2)).timetuple())
+        self.assertFalse(is_after_start((today-timedelta(days=3)).isoformat(),start))
+        self.assertTrue(is_after_start(today.isoformat(),start))
+        same_day_start=datetime.combine(today,datetime.min.time(),PUBLICATION_TIMEZONE).timestamp()
+        self.assertFalse(is_after_start(today.isoformat(),same_day_start))
+        self.assertTrue(is_after_start(
+            normalize_publication_date(datetime.combine(today,datetime.min.time(),PUBLICATION_TIMEZONE)
+                                       .replace(hour=1).isoformat()),same_day_start))
+
+    def test_unknown_newer_schema_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,'高于当前支持版本'):
+            StateStore.validate({'schema_version':SCHEMA_VERSION+1})
+
     def test_lossless_legacy_import_and_restart(self):
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)/'state.json'
             state={'sources':{'a':['https://public.example/a'],'empty':[]},'sent':{'old':time.time()},'pending':{},'groups':{'label':'bot:GroupMessage:123'}}
             raw=json.dumps(state);p.write_text(raw,'utf-8')
-            store=StateStore(p);self.assertEqual(store.load(),state);self.assertEqual(p.read_text('utf-8'),raw)
+            store=StateStore(p);loaded=store.load()
+            self.assertEqual(loaded['sources'],state['sources'])
+            self.assertEqual(loaded['sent'],state['sent'])
+            self.assertEqual(p.read_text('utf-8'),raw)
             state['sources']['a'].append('https://public.example/b');store.save(state)
-            self.assertEqual(StateStore(p).load(),state)
-            store.export(Path(folder)/'export.json');self.assertEqual(json.loads((Path(folder)/'export.json').read_text('utf-8')),state)
+            self.assertEqual(StateStore(p).load()['sources'],{'a':[],'empty':[]})
+            store.export(Path(folder)/'export.json')
+            self.assertEqual(json.loads((Path(folder)/'export.json').read_text('utf-8'))['sources'],
+                             {'a':[],'empty':[]})
 
-    def test_old_sent_fingerprints_are_pruned(self):
+    def test_sent_fingerprints_and_article_versions_expire_after_30_days(self):
         with tempfile.TemporaryDirectory() as folder:
             store=StateStore(Path(folder)/'state.json')
-            old=time.time()-StorageTests.retention_seconds()-1
+            old=time.time()-(31*24*60*60)
             current=time.time()
-            state={'sources':{},'pending':{},'sent':{'old':old,'current':current}}
+            state={'sources':{'source':[]},'pending':{},'sent':{'old':old,'current':current},
+                   'article_versions':{'source':[
+                       {'url':'https://public.example/old','published_at':(date.today()-timedelta(days=31)).isoformat()},
+                       {'url':'https://public.example/recent','published_at':time.strftime('%Y-%m-%d')}]}}
             store.save(state)
             loaded=StateStore(store.legacy).load()
             self.assertEqual(set(loaded['sent']),{'current'})
+            self.assertEqual(StateStore(store.legacy).load(include_sent=False)['sent'],{})
+            self.assertFalse(store.has_sent('old'))
+            self.assertEqual(loaded['sources']['source'],['https://public.example/recent'])
 
-    @staticmethod
-    def retention_seconds():
-        from school_under_test.storage import SENT_RETENTION_SECONDS
-        return SENT_RETENTION_SECONDS
+    def test_application_save_drops_loaded_history_from_memory(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'state.json'
+            store=StateStore(path)
+            state={'sources':{'source':['https://public.example/a']},'pending':{},'sent':{}}
+            state['article_versions']={'source':[{'url':'https://public.example/a',
+                                                   'published_at':time.strftime('%Y-%m-%d')}]}
+            store.save(state)
+            bot=object.__new__(m.SchoolNotices)
+            bot.path=path
+            bot.store=StateStore(path)
+            bot.state=bot.store.load(include_sent=False)
+            self.assertTrue(bot.state['sources']['source'])
+            bot.save()
+            self.assertEqual(bot.state['sources']['source'],[])
+            self.assertEqual(StateStore(path).load()['sources']['source'],
+                             ['https://public.example/a'])
+
+    def test_load_can_skip_full_article_history(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'state.json'
+            store=StateStore(path)
+            state={'sources':{'source':['https://public.example/a','https://public.example/b']},
+                   'pending':{},'sent':{},'article_versions':{'source':[
+                       {'url':'https://public.example/a','published_at':time.strftime('%Y-%m-%d')},
+                       {'url':'https://public.example/b','published_at':time.strftime('%Y-%m-%d')}]}}
+            store.save(state)
+            loaded=StateStore(path).load(include_sent=False,include_sources=False)
+            self.assertEqual(loaded['sources'],{'source':[]})
+            self.assertEqual(store.existing_articles('source',state['sources']['source']),
+                             set(state['sources']['source']))
+
+    def test_invalid_sent_fingerprint_time_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store=StateStore(Path(folder)/'state.json')
+            for timestamp in (float('nan'),float('inf'),-1):
+                state={'sources':{},'pending':{},'sent':{'bad':timestamp}}
+                with self.subTest(timestamp=timestamp),self.assertRaises(ValueError):
+                    store.save(state)
 
     def test_failed_transaction_keeps_previous_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
             store=StateStore(Path(folder)/'state.json');state=store.load()
-            state['sources']={'a':['https://public.example/a']};store.save(state)
-            broken=copy.deepcopy(state);broken['sent']={'bad':None};broken['pending']={}
-            with self.assertRaises(ValueError):store.save(broken)
-            self.assertEqual(StateStore(store.legacy).load(),state)
+            store.save(state)
+            db=store.connect()
+            try:
+                db.execute("""CREATE TRIGGER reject_sent BEFORE INSERT ON sent
+                              BEGIN SELECT RAISE(ABORT, 'sent insert rejected'); END""")
+            finally:
+                db.close()
+            broken=copy.deepcopy(state)
+            broken['sources']={'a':['https://public.example/a']}
+            broken['sent']={'new-delivery':time.time()}
+            with self.assertRaises(sqlite3.IntegrityError):store.save(broken)
+            loaded=StateStore(store.legacy).load()
+            self.assertEqual(loaded['sources'],state['sources'])
+            self.assertEqual(loaded['sent'],state['sent'])
 
-    def test_removed_source_history_is_deleted_from_database(self):
+    def test_invalid_persisted_task_fields_are_rejected(self):
+        valid_article={'title':'通知','url':'https://public.example/a'}
+        invalid_states=[
+            {'pending':{'p':{'target':'group','article':valid_article,'rule_ids':'rule'}}},
+            {'pending':{'p':{'target':'group','article':{'title':'通知'},'rule_ids':['rule']}}},
+            {'deferred':{'d':{'rule_id':'rule','article':valid_article,'targets':'group'}}},
+            {'deferred':{'d':{'rule_id':'rule','article':valid_article,'targets':['group'],'created_at':float('inf')}}},
+            {'cursors':{'source':{'kind':'ajax','number':0}}},
+            {'latest':{'source':{'title':12,'url':'https://public.example/a'}}},
+        ]
+        for extra in invalid_states:
+            with self.subTest(extra=extra),self.assertRaises(ValueError):
+                StateStore.validate({'sources':{},'pending':{},'sent':{},**extra})
+
+    def test_removed_source_versions_are_deleted_from_database(self):
         with tempfile.TemporaryDirectory() as folder:
             store=StateStore(Path(folder)/'state.json');state=store.load()
-            state['sources']={'a':['https://public.example/a'],'b':['https://public.example/b']}
+            today=date.today().isoformat()
+            state['sources']={'a':[],'b':[]}
+            state['article_versions']={'a':[{'url':'https://public.example/a','published_at':today}],
+                                       'b':[{'url':'https://public.example/b','published_at':today}]}
             store.save(state)
-            state['sources']={'a':['https://public.example/a']}
+            state['sources']={'a':[]}
+            state['article_versions']={}
             store.save(state)
             self.assertEqual(StateStore(store.legacy).load()['sources'],
                              {'a':['https://public.example/a']})
 
-    def test_existing_source_history_is_not_deleted_by_article_rotation(self):
+    def test_article_versions_survive_rotation_until_retention_expires(self):
         with tempfile.TemporaryDirectory() as folder:
             store=StateStore(Path(folder)/'state.json');state=store.load()
-            state['sources']={'a':['https://public.example/a','https://public.example/b']}
+            today=date.today().isoformat()
+            state['sources']={'a':[]}
+            state['article_versions']={'a':[{'url':'https://public.example/a','published_at':today},
+                                             {'url':'https://public.example/b','published_at':today}]}
             store.save(state)
-            state['sources']={'a':['https://public.example/b','https://public.example/c']}
+            state['article_versions']={'a':[{'url':'https://public.example/c','published_at':today}]}
             store.save(state)
             loaded=StateStore(store.legacy).load()['sources']['a']
             self.assertIn('https://public.example/a', loaded)

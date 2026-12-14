@@ -64,14 +64,26 @@ class AutoParserTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)
             old_key = hashlib.sha256((BASE + '|a.news-title').encode()).hexdigest()
-            state = {'sources': {old_key: ['https://school.test/info/1/2.htm']}, 'pending': {}, 'sent': {}}
+            state = {
+                'sources': {old_key: ['https://school.test/info/1/2.htm']},
+                'pending': {'old-delivery': {
+                    'target': 'bot:GroupMessage:123',
+                    'article': {'title': '旧通知', 'url': 'https://school.test/info/1/2.htm',
+                                'date': '2026-12-12'},
+                    'rule_ids': ['stable'],
+                }},
+                'deferred': {}, 'sent': {},
+            }
             (path / 'state.json').write_text(json.dumps(state), 'utf-8')
             rule = {'name': '通知', 'id': 'stable', 'url': BASE, 'selector': 'a.news-title', 'targets': ['bot:GroupMessage:123']}
             config = Config(subscriptions=[rule])
             with patch.object(m.Star, '__init__', lambda *args: None), patch.object(m.StarTools, 'get_data_dir', return_value=path):
                 bot = m.SchoolNotices(SimpleNamespace(), config)
             self.assertEqual(m.rule_selector(rule), '')
-            self.assertEqual(bot.state['sources'][bot.source_key(rule)], state['sources'][old_key])
+            migrated=bot.store.load()['sources']
+            self.assertEqual(migrated[bot.source_key(rule)], [])
+            self.assertNotIn(old_key,migrated)
+            self.assertFalse(bot.state['pending'])
             self.assertEqual(rule['targets'], ['bot:GroupMessage:123'])
             self.assertEqual(rule['id'], 'stable')
 

@@ -5,6 +5,7 @@ import time
 from astrbot.api import logger
 from astrbot.api.event import MessageChain
 from .rules import matches, render_notice
+from .publication import is_recent_publication, normalize_publication_date
 
 class DeliveryMixin:
     async def send_notice(self, target: str, message: str):
@@ -63,6 +64,10 @@ class DeliveryMixin:
         changed = False
         for key, item in list(self.state['pending'].items()):
             owners = []
+            if not is_recent_publication(item['article'].get('date')):
+                del self.state['pending'][key]
+                changed = True
+                continue
             for rid in item.get('rule_ids', []):
                 rule = rules.get(rid)
                 if rule is None or not matches(item['article']['title'], rule):
@@ -81,9 +86,13 @@ class DeliveryMixin:
 
     def enqueue_article(self, rule, article, target):
         from .urls import canonical_url
-        article = {**article, 'url': canonical_url(article['url'])}
-        delivery = hashlib.sha256((article['url'] + '|' + target).encode()).hexdigest()
-        if delivery in self.state['sent']:
+        published_at = normalize_publication_date(article.get('date'))
+        if not is_recent_publication(published_at):
+            return
+        article = {**article, 'url': canonical_url(article['url']), 'date': published_at}
+        delivery = hashlib.sha256((article['url'] + '|' + published_at + '|' + target).encode()).hexdigest()
+        store = getattr(self, 'store', None)
+        if delivery in self.state['sent'] or store is not None and store.has_sent(delivery):
             return
         item = self.state['pending'].setdefault(delivery, {
             'target': target, 'article': article, 'rule_ids': [],
@@ -93,6 +102,10 @@ class DeliveryMixin:
 
     def remember_article(self, rule, article):
         article = dict(article)
+        published_at = normalize_publication_date(article.get('date'))
+        if not is_recent_publication(published_at):
+            return
+        article['date'] = published_at
         if (rule.get('id', rule['name']), article['url']) in getattr(self, 'metadata_pending', set()):
             article['_metadata_pending'] = True
         if not matches(article['title'], rule) and not article.get('_metadata_pending'):
@@ -106,7 +119,7 @@ class DeliveryMixin:
             pass
         if not values:
             return
-        key = hashlib.sha256((rule['id'] + '|' + article['url']).encode()).hexdigest()
+        key = hashlib.sha256((rule['id'] + '|' + article['url'] + '|' + published_at).encode()).hexdigest()
         item = self.state.setdefault('deferred', {}).setdefault(key, {
             'rule_id': rule['id'], 'article': article, 'targets': values,
             'created_at': time.time(), 'next_retry': 0})
@@ -148,7 +161,8 @@ class DeliveryMixin:
         eligible = []
         for key, item in list(queue.items()):
             rule = rules.get(item['rule_id'])
-            if not rule or time.time() - item['created_at'] > expiry:
+            if (not rule or time.time() - item['created_at'] > expiry
+                    or not is_recent_publication(item['article'].get('date'))):
                 queue.pop(key, None)
                 if rule:
                     events = self.state.setdefault('queue_events', {})
@@ -204,6 +218,10 @@ class DeliveryMixin:
         gate = asyncio.Semaphore(3)
 
         async def deliver(delivery, item):
+            if not is_recent_publication(item['article'].get('date')):
+                self.state['pending'].pop(delivery, None)
+                self.save()
+                return
             if delivery in self.state['sent']:
                 self.state['pending'].pop(delivery, None)
                 self.save()

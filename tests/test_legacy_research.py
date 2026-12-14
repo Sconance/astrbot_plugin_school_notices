@@ -50,6 +50,11 @@ class ResearchTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(m.article_metadata(raw,a),{'title':'关于本学期考试安排的通知','date':'2026-12-08'})
         self.assertEqual(m.article_metadata('<h1>不相关的标题</h1><p>活动2027-01-15</p>',a),{})
         with self.assertRaisesRegex(ValueError,'登录'):m.article_metadata('<title>统一身份认证平台</title>',a)
+
+    def test_metadata_uses_jsonld_datepublished_not_datemodified(self):
+        a={'title':'考试通知','url':'https://school.test/info/1/1.htm','date':'2026-12-08'}
+        raw='<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"2026-12-08T09:30:00Z","dateModified":"2026-12-10T12:00:00Z"}</script>'
+        self.assertEqual(m.article_metadata(raw,a),{'date':'2026-12-08T17:30:00+08:00'})
     async def test_metadata_cache_and_restricted_details(self):
         bot=object.__new__(m.SchoolNotices);bot.parsing_status={};calls=[]
         async def get(url):

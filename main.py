@@ -13,6 +13,7 @@ from astrbot.api.star import Context, Star, StarTools, register
 from .parser import public_page_reason, _soup
 from .fetcher import PublicFetcher, decode_json
 from .storage import StateStore, SCHEMA_VERSION
+from .publication import is_recent_publication
 
 from .rules import rule_selector, matches, official_origins
 from .targets import TargetsMixin
@@ -60,7 +61,7 @@ def migrate_settings_layout(config):
     config['_settings_version'] = 1
 
 
-@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.6.4")
+@register("astrbot_plugin_school_notices", "Sconance", "网站栏目订阅、标题筛选与自定义多群推送", "1.6.6")
 class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, Star):
     def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
@@ -69,7 +70,7 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
         self.path = StarTools.get_data_dir("astrbot_plugin_school_notices") / "state.json"
         # 损坏的状态不静默重置，以免重复推送或丢失待发送通知。
         self.store = StateStore(self.path)
-        self.state = self.store.load()
+        self.state = self.store.load(include_sent=False, include_sources=False)
         self.lock = asyncio.Lock()
         self.task = None
         self.status = {}
@@ -98,6 +99,8 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
                 if old_key != new_key and old_key in self.state['sources']:
                     history = set(self.state['sources'].get(new_key, [])) | set(self.state['sources'][old_key])
                     self.state['sources'][new_key] = sorted(history)
+                    self.state['sources'].pop(old_key, None)
+                    self.store.rename_source(old_key, new_key)
             # 兼容上一版分开的官方平台配置，统一存入接收群聊。
             if rule.get('official_group_openids'):
                 try:
@@ -114,9 +117,31 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
                 if key in self.state['sources']:
                     baseline.setdefault(key, {'home_recorded': False, 'started_at': time.time()})
             self.state['storage_version'] = 1
+        if self.state.get('storage_version', 0) < 2:
+            baseline = self.state.setdefault('baseline_sources', {})
+            starts = self.state.setdefault('publication_starts', {})
+            started_at = time.time()
+            self.state['pending'].clear()
+            self.state['deferred'] = {}
+            for rule in self.rules():
+                key = self.source_key(rule)
+                if key in self.state['sources']:
+                    baseline[key] = {'home_recorded': False, 'started_at': time.time()}
+                    starts[key] = started_at
+            self.state['storage_version'] = 2
+        starts = self.state.setdefault('publication_starts', {})
+        for rule in self.rules():
+            starts.setdefault(self.source_key(rule), time.time())
+        self.state['schema_version'] = SCHEMA_VERSION
         for item in self.state['pending'].values():
             item.setdefault('created_at', time.time())
             item.setdefault('rule_ids', [r['id'] for r in self.config.get('subscriptions', []) if r['name'] == item.get('source')])
+        for key, item in list(self.state['pending'].items()):
+            if not is_recent_publication(item['article'].get('date')):
+                self.state['pending'].pop(key, None)
+        for key, item in list(self.state.get('deferred', {}).items()):
+            if not is_recent_publication(item['article'].get('date')):
+                self.state['deferred'].pop(key, None)
         self.save()
 
     async def initialize(self):
@@ -127,7 +152,14 @@ class SchoolNotices(CrawlerMixin, TargetsMixin, DeliveryMixin, SchedulerMixin, S
     def save(self):
         if not hasattr(self, 'store'):
             self.store = StateStore(self.path)
+        for source, article in list(self.state.get('latest', {}).items()):
+            if not is_recent_publication(article.get('date')):
+                self.state['latest'].pop(source, None)
         self.store.save(self.state)
+        for source in self.state['sources']:
+            self.state['sources'][source] = []
+        self.state['article_versions'] = {}
+        self.state['sent'].clear()
 
     def schedule_group_refresh(self):
         """后台补齐群列表；失败只记日志，不影响消息处理。"""

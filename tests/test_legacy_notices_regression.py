@@ -4,6 +4,7 @@ import importlib.util
 import tempfile
 import time
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from tests.support import load_plugin
@@ -43,7 +44,16 @@ class Regression(unittest.IsolatedAsyncioTestCase):
         self.rule = dict(id='stable-id', name='原名称', url='https://site.test/list.htm',
                          targets=[self.label], keywords=['测试'], enabled=True)
         self.bot.config = Config(subscriptions=[self.rule])
-        self.article = dict(title='测试通知', url='https://site.test/info/1/2.htm', date='')
+        self.article = dict(title='测试通知', url='https://site.test/info/1/2.htm', date=time.strftime('%Y-%m-%d'))
+        start = datetime.now(timezone(timedelta(hours=8))).replace(
+            hour=0, minute=0, second=0, microsecond=0)
+        self.bot.state['publication_starts'] = {self.bot.source_key(self.rule): start.timestamp()}
+
+        async def fetch_page(_url):
+            published = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds')
+            return f'<meta name="pubdate" content="{published}">'
+
+        self.bot.fetch_page = fetch_page
 
     async def asyncTearDown(self):
         self.temp.cleanup()
@@ -130,6 +140,8 @@ class Regression(unittest.IsolatedAsyncioTestCase):
         self.bot.fetch = fetch
         await self.bot.check()
         self.assertFalse(self.bot.context.calls)
+        published = datetime.now(timezone(timedelta(hours=8))) - timedelta(minutes=1)
+        self.article['date'] = published.isoformat(timespec='seconds')
         data.insert(0, self.article)
         self.bot.context.fail = True
         await self.bot.check()
